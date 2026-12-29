@@ -1,0 +1,72 @@
+---
+import { capabilityRows } from "../data/ledger-content";
+---
+
+<section class="ledger-section" id="capabilities" aria-labelledby="capabilities-heading">
+  <div class="section-bar">
+    <h2 id="capabilities-heading">Capabilities and post-handover ownership</h2>
+    <span class="section-meta">Operations • Software • Managed runtime</span>
+  </div>
+
+  <p class="section-intro">
+    Engagements combine one-time process discovery and custom application implementation with optional ongoing hosting, backups, and technical maintenance so small organizations do not need an internal engineering department to keep a system running.
+  </p>
+
+  <div class="split-ledger">
+    <div class="ledger-table-wrap">
+      <table class="ledger-table ledger-table--stacked">
+        <thead>
+          <tr>
+            <th scope="col">Service area</th>
+            <th scope="col">Operational bottleneck</th>
+            <th scope="col">Delegate Ops deliverable</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            capabilityRows.map((row) => (
+              <tr>
+                <td data-label="Service area"><strong>{row.domain}</strong></td>
+                <td data-label="Operational bottleneck" style="color: var(--bi-text-muted);">{row.operationalProblem}</td>
+                <td data-label="Delegate Ops deliverable">{row.whatDelegateOpsDelivers}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ownership-box" aria-label="Responsibility split after handover">
+      <div class="ownership-head">
+        <h3>Who owns what after deployment</h3>
+      </div>
+
+      <div class="ownership-cols">
+        <div class="ownership-group">
+          <h4>Client management &amp; operational staff</h4>
+          <ul class="clean-list">
+            <li>Initiating and approving daily transactions, budgets, and orders.</li>
+            <li>Deciding which employees hold viewer, encoder, or approver permissions.</li>
+            <li>Reviewing financial statements, audit trails, and operational reports.</li>
+          </ul>
+        </div>
+
+        <div class="ownership-group">
+          <h4>Delegate Ops (under managed service arrangement)</h4>
+          <ul class="clean-list">
+            <li>Running Linux containers, reverse proxies, TLS domains, and object storage.</li>
+            <li>Maintaining PostgreSQL databases, schema migrations, and scheduled backups.</li>
+            <li>Applying security updates, monitoring availability, and troubleshooting issues.</li>
+          </ul>
+        </div>
+
+        <div class="ownership-group">
+          <h4>Additional scoped modules</h4>
+          <ul class="clean-list">
+            <li>New business-unit workflows, third-party integrations, or major redesigns are scoped separately once daily operations stabilize.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

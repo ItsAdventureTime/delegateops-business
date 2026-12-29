@@ -1,0 +1,59 @@
+---
+import { deliveryPhases, stewardshipFunctions } from "../data/ledger-content";
+---
+
+<section class="ledger-section" id="method" aria-labelledby="method-heading">
+  <div class="section-bar">
+    <h2 id="method-heading">Seven-phase delivery method and technical stewardship</h2>
+    <span class="section-meta">UK GDS whole-problem approach • NIST SP 1300 SMB reference</span>
+  </div>
+
+  <p class="section-intro">
+    Reconstructed from documented client deliveries. Work begins with existing staff handoffs and exceptions before database tables or screens are designed, following the UK Government Digital Service principle of solving the whole operational problem rather than shipping isolated screens.
+  </p>
+
+  <div class="phase-grid" role="list" aria-label="Seven-phase delivery sequence">
+    {
+      deliveryPhases.map((item) => (
+        <div class="phase-cell" role="listitem">
+          <span class="phase-index">{item.phase}</span>
+          <h3 class="phase-title">{item.title}</h3>
+          <p class="phase-desc">{item.detail}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div id="stewardship" style="margin-top: 38px;">
+    <div class="band-header">
+      <h3>Infrastructure and operational risk stewardship</h3>
+      <span class="section-meta">Aligned with NIST CSF 2.0 Small Business Quick-Start Guide (SP 1300)</span>
+    </div>
+    <p class="band-note">
+      Software needs regular maintenance after launch. Ongoing operations follow the six functions of NIST Special Publication 1300 as a practical reference for small businesses, without claiming a formal third-party audit or certification.
+    </p>
+
+    <div class="ledger-table-wrap">
+      <table class="ledger-table ledger-table--stacked">
+        <thead>
+          <tr>
+            <th scope="col">NIST CSF 2.0 function</th>
+            <th scope="col">Business owner question</th>
+            <th scope="col">Operational practice in Delegate Ops systems</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            stewardshipFunctions.map((item) => (
+              <tr>
+                <td class="mono" data-label="NIST CSF 2.0"><strong>{item.nistFunction}</strong></td>
+                <td data-label="Owner question" style="color: var(--bi-text-muted);">{item.smbQuestion}</td>
+                <td data-label="Operational practice">{item.operationalPractice}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Delegate Ops 512px App Icon Dark">
+  <path id="ground" d="M 96 0 H 416 A 96 96 0 0 1 512 96 V 416 A 96 96 0 0 1 416 512 H 96 A 96 96 0 0 1 0 416 V 96 A 96 96 0 0 1 96 0 Z" fill="#11161D"/>
+  <g id="mark" transform="translate(45.2, 52) scale(3.4)">
+    <path d="M 20 18 H 32 A 2 2 0 0 1 34 20 V 100 A 2 2 0 0 1 32 102 H 20 A 2 2 0 0 1 18 100 V 20 A 2 2 0 0 1 20 18 Z M 42 18 H 78 A 20 20 0 0 1 98 38 H 42 Z M 44 50 H 80 A 2 2 0 0 1 82 52 V 68 A 2 2 0 0 1 80 70 H 44 A 2 2 0 0 1 42 68 V 52 A 2 2 0 0 1 44 50 Z M 42 82 H 98 A 20 20 0 0 1 78 102 H 42 Z" fill="#DCE2EA"/>
+    <path d="M 93 50 H 103 A 3 3 0 0 1 106 53 V 67 A 3 3 0 0 1 103 70 H 93 A 3 3 0 0 1 90 67 V 53 A 3 3 0 0 1 93 50 Z" fill="#34D399"/>
+  </g>
+</svg>

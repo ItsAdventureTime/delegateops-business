@@ -1,0 +1,381 @@
+---
+import { domainDirectory } from "../data/ledger-content";
+---
+
+<section class="ledger-section" id="practice" aria-labelledby="practice-heading">
+  <div class="section-bar">
+    <h2 id="practice-heading">Founder-led practice, domain governance, and selective inquiries</h2>
+    <span class="section-meta">Philippines • Established December 2024</span>
+  </div>
+
+  <div class="practice-grid">
+    <div>
+      <h3 style="margin-bottom: 10px;">Direct engineering and operational accountability</h3>
+      <p style="color: var(--bi-text-muted); margin-bottom: 12px;">
+        <strong>Delegate Ops Business Support Services</strong> was established in December 2024 in the Philippines by <strong>Juan Karlo de Guzman</strong> (Founder and Product Engineer). Every engagement combined business analysis, product specification, full-stack software engineering, and Linux/PostgreSQL infrastructure administration under one practitioner, without account-manager handoffs or separate agency departments.
+      </p>
+      <p style="color: var(--bi-text-muted); margin-bottom: 26px;">
+        Juan Karlo incorporates AI-assisted research, planning, and implementation review to accelerate delivery while retaining direct human ownership over business rules, database design, security boundaries, testing, and deployment. For his individual engineering background, visit <a href="https://onekarlo.com" rel="noopener noreferrer">onekarlo.com</a>.
+      </p>
+
+      <h3 style="margin-bottom: 12px;">Endorsed domain directory</h3>
+      <div class="ledger-table-wrap">
+        <table class="ledger-table ledger-table--stacked">
+          <thead>
+            <tr>
+              <th scope="col">Domain &amp; classification</th>
+              <th scope="col">Operational scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              domainDirectory.map((entry) => (
+                <tr>
+                  <td data-label="Domain & classification">
+                    <div class="mono domain-host-cell" style="margin-bottom: 6px;">
+                      {entry.url ? (
+                        <a href={entry.url} target={entry.hostname === "delegateops.business" ? undefined : "_blank"} rel={entry.hostname === "delegateops.business" ? undefined : "noopener noreferrer"}>
+                          {entry.hostname}
+                        </a>
+                      ) : (
+                        <span>{entry.hostname}</span>
+                      )}
+                    </div>
+                    <span class={`status-pill status-pill--${entry.badgeTone}`}>
+                      <span class="status-dot" aria-hidden="true" />
+                      {entry.badgeLabel}
+                    </span>
+                  </td>
+                  <td data-label="Operational scope" style="color: var(--bi-text-muted);">{entry.purpose}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="contact-ledger" id="inquire" aria-labelledby="inquire-heading">
+      <div class="contact-ledger-head">
+        <h3 id="inquire-heading">Selective inquiries</h3>
+        <span class="status-pill status-pill--ok">
+          <span class="status-dot" aria-hidden="true" />
+          Turnstile protected
+        </span>
+      </div>
+
+      <div class="contact-ledger-body">
+        <dl class="contact-dl">
+          <div class="contact-dl-row">
+            <dt>Practice name</dt>
+            <dd><strong>Delegate Ops Business Support Services</strong></dd>
+          </div>
+
+          <div class="contact-dl-row">
+            <dt>Founder</dt>
+            <dd>Juan Karlo de Guzman • Founder and Product Engineer</dd>
+          </div>
+
+          <div class="contact-dl-row">
+            <dt>Location</dt>
+            <dd>Philippines</dd>
+          </div>
+
+          <div class="contact-dl-row">
+            <dt>Availability</dt>
+            <dd style="color: var(--bi-text-muted); font-size: 0.875rem; line-height: 1.55;">
+              Juan Karlo reviews selective inquiries directly for operational workflow design, custom internal software, and technical consulting.
+            </dd>
+          </div>
+
+          <div class="contact-dl-row">
+            <dt>Direct email</dt>
+            <dd>
+              <p style="font-size: 0.84375rem; color: var(--bi-text-muted); margin-bottom: 12px;" id="turnstile-intro">
+                Complete a quick Cloudflare Turnstile check before the inquiry email address is displayed.
+              </p>
+
+              <button type="button" class="btn btn-primary" id="activate-turnstile-btn">
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 1.75L3 3.8v4.1c0 3.25 2.15 5.65 5 6.35 2.85-.7 5-3.1 5-6.35V3.8L8 1.75z" />
+                  <path d="M5.75 8.1l1.55 1.55 3.1-3.2" />
+                </svg>
+                <span>Verify with Turnstile to show email</span>
+              </button>
+
+              <div id="turnstile-widget-slot" class="turnstile-slot" hidden></div>
+
+              <div id="revealed-email-container" class="revealed-email-box" hidden>
+                <a id="revealed-email-link" class="revealed-email-link" href="#"></a>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  id="copy-email-btn"
+                  style="min-height: 36px; padding: 6px 12px; font-size: 0.78125rem;"
+                >
+                  Copy email
+                </button>
+              </div>
+
+              <p
+                id="turnstile-status-msg"
+                class="turnstile-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  interface TurnstileApi {
+    render: (
+      container: HTMLElement | string,
+      options: {
+        sitekey: string;
+        action?: string;
+        theme?: "light" | "dark" | "auto";
+        callback?: (token: string) => void;
+        "error-callback"?: () => void;
+        "expired-callback"?: () => void;
+      }
+    ) => string;
+    reset: (widgetId?: string) => void;
+    remove: (widgetId?: string) => void;
+  }
+
+  declare global {
+    interface Window {
+      turnstile?: TurnstileApi;
+    }
+  }
+
+  const activateBtn = document.getElementById(
+    "activate-turnstile-btn"
+  ) as HTMLButtonElement | null;
+  const slotEl = document.getElementById("turnstile-widget-slot");
+  const statusEl = document.getElementById("turnstile-status-msg");
+  const introEl = document.getElementById("turnstile-intro");
+  const revealedBox = document.getElementById("revealed-email-container");
+  const revealedLink = document.getElementById(
+    "revealed-email-link"
+  ) as HTMLAnchorElement | null;
+  const copyBtn = document.getElementById(
+    "copy-email-btn"
+  ) as HTMLButtonElement | null;
+
+  let scriptPromise: Promise<void> | null = null;
+  let activeWidgetId: string | null = null;
+  let cachedSiteKey = "";
+  let cachedAction = "reveal_email";
+  let isRevealed = false;
+
+  function currentTheme(): "light" | "dark" {
+    const explicit = document.documentElement.getAttribute("data-theme");
+    if (explicit === "light" || explicit === "dark") return explicit;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  function setStatus(message: string, isError = false) {
+    if (!statusEl) return;
+    if (!message) {
+      statusEl.hidden = true;
+      statusEl.textContent = "";
+      statusEl.removeAttribute("data-state");
+      return;
+    }
+    statusEl.hidden = false;
+    statusEl.textContent = message;
+    if (isError) {
+      statusEl.setAttribute("data-state", "error");
+    } else {
+      statusEl.removeAttribute("data-state");
+    }
+  }
+
+  function loadTurnstileScript(): Promise<void> {
+    if (window.turnstile) return Promise.resolve();
+    if (scriptPromise) return scriptPromise;
+
+    scriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src =
+        "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        scriptPromise = null;
+        reject(new Error("Turnstile script blocked or unreachable."));
+      };
+      document.head.appendChild(script);
+    });
+
+    return scriptPromise;
+  }
+
+  async function submitToken(token: string) {
+    setStatus("Verifying check with Cloudflare Worker...");
+    try {
+      const res = await fetch("/api/contact-reveal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      });
+
+      const data = (await res.json()) as {
+        ok?: boolean;
+        email?: string;
+        message?: string;
+      };
+
+      if (!res.ok || !data.ok || !data.email) {
+        setStatus(
+          data.message ?? "Verification did not complete. Reset and try again.",
+          true
+        );
+        if (window.turnstile && activeWidgetId) {
+          window.turnstile.reset(activeWidgetId);
+        }
+        return;
+      }
+
+      isRevealed = true;
+      if (slotEl) slotEl.hidden = true;
+      if (activateBtn) activateBtn.hidden = true;
+      if (introEl) {
+        introEl.textContent =
+          "Turnstile verification passed. Direct inquiry address:";
+      }
+      if (revealedLink) {
+        revealedLink.textContent = data.email;
+        revealedLink.href = `mailto:${data.email}`;
+      }
+      if (revealedBox) {
+        revealedBox.hidden = false;
+      }
+      setStatus("");
+    } catch {
+      setStatus(
+        "Network error while verifying token. Try again in a moment.",
+        true
+      );
+    }
+  }
+
+  function mountWidget() {
+    if (!slotEl || !window.turnstile || !cachedSiteKey || isRevealed) return;
+    if (activeWidgetId) {
+      window.turnstile.remove(activeWidgetId);
+      activeWidgetId = null;
+    }
+    slotEl.innerHTML = "";
+    slotEl.hidden = false;
+
+    activeWidgetId = window.turnstile.render(slotEl, {
+      sitekey: cachedSiteKey,
+      action: cachedAction,
+      theme: currentTheme(),
+      callback: (token: string) => {
+        void submitToken(token);
+      },
+      "error-callback": () => {
+        setStatus(
+          "Cloudflare Turnstile reported an error. Check content blockers and retry.",
+          true
+        );
+        if (activateBtn) {
+          activateBtn.hidden = false;
+          activateBtn.disabled = false;
+        }
+      },
+      "expired-callback": () => {
+        setStatus("Verification expired. Complete the check again.", true);
+      },
+    });
+  }
+
+  activateBtn?.addEventListener("click", async () => {
+    activateBtn.disabled = true;
+    setStatus("Loading Cloudflare Turnstile...");
+
+    try {
+      const cfgRes = await fetch("/api/contact-reveal", {
+        method: "GET",
+        headers: { Accept: "application/json" },
+      });
+
+      if (!cfgRes.ok) {
+        throw new Error("Could not load verification configuration.");
+      }
+
+      const cfg = (await cfgRes.json()) as {
+        configured?: boolean;
+        siteKey?: string;
+        action?: string;
+      };
+
+      if (!cfg.configured || !cfg.siteKey) {
+        activateBtn.disabled = false;
+        setStatus(
+          "Turnstile verification keys are pending setup on this environment.",
+          true
+        );
+        return;
+      }
+
+      cachedSiteKey = cfg.siteKey;
+      cachedAction = cfg.action ?? "reveal_email";
+
+      await loadTurnstileScript();
+      activateBtn.hidden = true;
+      setStatus("Complete the Turnstile check below to reveal the address.");
+      mountWidget();
+    } catch (err) {
+      activateBtn.disabled = false;
+      setStatus(
+        err instanceof Error
+          ? err.message
+          : "Unable to initialize Turnstile check.",
+        true
+      );
+    }
+  });
+
+  window.addEventListener("do:theme-changed", () => {
+    if (activeWidgetId && !isRevealed && cachedSiteKey) {
+      mountWidget();
+    }
+  });
+
+  copyBtn?.addEventListener("click", async () => {
+    const email = revealedLink?.textContent?.trim();
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = "Copied";
+      setTimeout(() => {
+        copyBtn.textContent = "Copy email";
+      }, 2000);
+    } catch {
+      setStatus("Select and copy the email address directly.");
+    }
+  });
+</script>

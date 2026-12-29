@@ -1,0 +1,93 @@
+---
+import BrandLockup from "./BrandLockup.astro";
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand-home-link" href="#top" aria-label="Delegate Ops Business Support Services — Return to top">
+      <BrandLockup />
+    </a>
+
+    <nav class="ledger-nav" aria-label="Primary ledger sections">
+      <a href="#work">Systems</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#method">Method</a>
+      <a href="#practice">Practice</a>
+      <a href="#inquire" class="nav-cta">Inquire</a>
+    </nav>
+
+    <button
+      type="button"
+      class="theme-toggle"
+      id="theme-toggle-btn"
+      aria-label="Toggle between Swiss Cool Platinum light surface and Graphite Ledger dark surface"
+    >
+      <svg
+        width="14"
+        height="14"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="8" cy="8" r="5.5" />
+        <path d="M8 2.5v11" />
+        <path d="M8 4.5l3.5 3.5" />
+        <path d="M8 8l3.5 3.5" />
+      </svg>
+      <span id="theme-toggle-label">Theme</span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("theme-toggle-btn");
+  const label = document.getElementById("theme-toggle-label");
+  const root = document.documentElement;
+  const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+  function getResolvedTheme(): "light" | "dark" {
+    const explicit = root.getAttribute("data-theme");
+    if (explicit === "light" || explicit === "dark") return explicit;
+    return darkMedia.matches ? "dark" : "light";
+  }
+
+  function syncThemeLabel() {
+    const current = getResolvedTheme();
+    if (label) {
+      label.textContent = current === "dark" ? "Graphite" : "Platinum";
+    }
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(current === "dark"));
+    }
+    window.dispatchEvent(
+      new CustomEvent("do:theme-changed", { detail: { theme: current } })
+    );
+  }
+
+  btn?.addEventListener("click", () => {
+    const next = getResolvedTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem("do-theme", next);
+    } catch (_e) {}
+    syncThemeLabel();
+  });
+
+  darkMedia.addEventListener("change", () => {
+    try {
+      const saved = localStorage.getItem("do-theme");
+      if (saved !== "light" && saved !== "dark") {
+        root.removeAttribute("data-theme");
+        syncThemeLabel();
+      }
+    } catch (_e) {
+      syncThemeLabel();
+    }
+  });
+
+  syncThemeLabel();
+</script>

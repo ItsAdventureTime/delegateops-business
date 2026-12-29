@@ -1,0 +1,7 @@
+# Local development secrets for Cloudflare Workers (copy to .dev.vars — never commit .dev.vars)
+# Uses Cloudflare's official dummy Turnstile test keys for local verification:
+# https://developers.cloudflare.com/turnstile/troubleshooting/testing/
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+CONTACT_EMAIL=example-local-test@delegateops.business
+TURNSTILE_HOSTNAMES=delegateops.business,www.delegateops.business,localhost,127.0.0.1

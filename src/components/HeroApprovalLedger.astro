@@ -1,0 +1,185 @@
+---
+import { approvalWorkflows } from "../data/ledger-content";
+---
+
+<section class="hero-section" id="overview" aria-labelledby="hero-thesis-heading">
+  <div class="swiss-grid hero-grid">
+    <div class="hero-intro-block">
+      <h1 id="hero-thesis-heading">
+        Understand the work.<br />Build the system.
+      </h1>
+      <p class="tagline-line">Delegate Better. Operate Smarter.</p>
+      <p class="hero-lead">
+        Small businesses often manage critical daily tasks across disconnected spreadsheets, paper forms, and chat threads. Delegate Ops studies how a team of four to nine people handles requests, approvals, inventory, and billing first, builds software around those responsibilities, and maintains the servers and backups afterward.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">Inspect documented systems</a>
+        <a class="btn btn-secondary" href="#inquire">Selective inquiries</a>
+      </div>
+    </div>
+
+    <div class="hero-ledger-col">
+      <div class="approval-sheet" aria-label="Interactive Operational Approval Ledger">
+        <div class="approval-sheet-head">
+          <span class="approval-sheet-title">Operational workflow &amp; approval trace</span>
+          <span class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Illustrative workflow trace
+          </span>
+        </div>
+
+        <div class="workflow-tablist" role="tablist" aria-label="Select operational industry trace">
+          {
+            approvalWorkflows.map((wf, idx) => (
+              <button
+                type="button"
+                role="tab"
+                class="workflow-tab"
+                id={`wf-tab-${wf.id}`}
+                aria-selected={idx === 0 ? "true" : "false"}
+                aria-controls={`wf-panel-${wf.id}`}
+                tabindex={idx === 0 ? 0 : -1}
+                data-wf-tab={wf.id}
+              >
+                {wf.tabLabel}
+              </button>
+            ))
+          }
+        </div>
+
+        {
+          approvalWorkflows.map((wf, idx) => (
+            <div
+              role="tabpanel"
+              class="workflow-panel"
+              id={`wf-panel-${wf.id}`}
+              aria-labelledby={`wf-tab-${wf.id}`}
+              hidden={idx !== 0}
+              data-wf-panel={wf.id}
+            >
+              <div class="workflow-context">
+                <h3>{wf.systemName}</h3>
+                <span class="section-meta">{wf.rows.length} workflow gates</span>
+              </div>
+              <p class="workflow-problem" style="margin-bottom: 14px;">{wf.problemSummary}</p>
+
+              <div class="ledger-table-wrap">
+                <table class="ledger-table approval-trace-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Step</th>
+                      <th scope="col">Responsible role</th>
+                      <th scope="col">Operational action &amp; artifact</th>
+                      <th scope="col">Gate status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {wf.rows.map((row) => (
+                      <tr>
+                        <td class="mono trace-cell-step">{row.step}</td>
+                        <td class="trace-cell-role"><strong>{row.actor}</strong></td>
+                        <td class="trace-cell-action">
+                          <div>{row.action}</div>
+                          <div class="table-submeta mono">{row.record}</div>
+                        </td>
+                        <td class="trace-cell-status">
+                          <span class={`status-pill status-pill--${row.statusTone}`}>
+                            <span class="status-dot" aria-hidden="true" />
+                            {row.statusLabel}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="workflow-footer">
+                <span>{wf.auditOutcome}</span>
+                <a class="workflow-jump" href={wf.dossierAnchor} data-dossier-jump={wf.dossierAnchor}>
+                  <span>Open {wf.systemName} dossier</span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M4 6l4 4 4-4" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <dl class="fact-register hero-facts-block" aria-label="Practice summary facts">
+      <div class="fact-item">
+        <dt>Practice model</dt>
+        <dd>Founder-led operations &amp; software</dd>
+      </div>
+      <div class="fact-item">
+        <dt>Established &amp; base</dt>
+        <dd>Dec 2024 • Philippines</dd>
+      </div>
+      <div class="fact-item">
+        <dt>Commercial record</dt>
+        <dd>1 client engagement • 4 systems</dd>
+      </div>
+      <div class="fact-item">
+        <dt>Typical team size</dt>
+        <dd>4–9 management &amp; ops users</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<script>
+  const tabs = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-wf-tab]")
+  );
+  const panels = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-wf-panel]")
+  );
+
+  function activateTab(nextTab: HTMLButtonElement, focusTab = false) {
+    const targetId = nextTab.dataset.wfTab;
+    for (const tab of tabs) {
+      const isMatch = tab === nextTab;
+      tab.setAttribute("aria-selected", String(isMatch));
+      tab.tabIndex = isMatch ? 0 : -1;
+    }
+    for (const panel of panels) {
+      panel.hidden = panel.dataset.wfPanel !== targetId;
+    }
+    if (focusTab) {
+      nextTab.focus();
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab, false));
+    tab.addEventListener("keydown", (event) => {
+      let targetIndex = -1;
+      if (event.key === "ArrowRight") {
+        targetIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        targetIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        targetIndex = 0;
+      } else if (event.key === "End") {
+        targetIndex = tabs.length - 1;
+      }
+      if (targetIndex >= 0) {
+        event.preventDefault();
+        activateTab(tabs[targetIndex], true);
+      }
+    });
+  });
+</script>

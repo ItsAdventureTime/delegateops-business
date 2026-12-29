@@ -1,0 +1,97 @@
+---
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/600.css";
+import "@fontsource/ibm-plex-sans/700.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/600.css";
+import "../styles/ledger.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = "Delegate Ops Business Support Services — Understand the work. Build the system.",
+  description = "Founder-led business operations and custom software practice in the Philippines. Workflow mapping, operational applications, and managed infrastructure for small and medium-sized teams.",
+  canonicalPath = "/",
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, "https://delegateops.business").toString();
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Delegate Ops Business Support Services",
+  alternateName: "Delegate Ops",
+  slogan: "Delegate Better. Operate Smarter.",
+  url: "https://delegateops.business",
+  logo: "https://delegateops.business/logo/png/logo-icon-512.png",
+  foundingDate: "2024-12",
+  founder: {
+    "@type": "Person",
+    name: "Juan Karlo de Guzman",
+    jobTitle: "Founder and Product Engineer",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "PH",
+  },
+};
+---
+
+<!DOCTYPE html>
+<html lang="en" id="top">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Synchronous zero-FOUC theme resolution: supports ?theme=light|dark preview, respects manual override, otherwise follows OS prefers-color-scheme -->
+    <script is:inline>
+      (function () {
+        try {
+          var param = new URLSearchParams(window.location.search).get("theme");
+          if (param === "light" || param === "dark") {
+            document.documentElement.setAttribute("data-theme", param);
+            return;
+          }
+          var saved = localStorage.getItem("do-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          } else {
+            document.documentElement.removeAttribute("data-theme");
+          }
+        } catch (_e) {}
+      })();
+    </script>
+
+    <!-- Favicons & App Icons -->
+    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/logo/png/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/logo/png/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="512x512" href="/logo/png/logo-icon-512.png" />
+    <meta name="theme-color" content="#ECEFF2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11161D" media="(prefers-color-scheme: dark)" />
+
+    <!-- OpenGraph & Social Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Delegate Ops Business Support Services" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content="https://delegateops.business/logo/png/logo-icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-ledger">Skip to main content</a>
+    <slot />
+  </body>
+</html>

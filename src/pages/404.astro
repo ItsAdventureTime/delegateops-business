@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import BrandLockup from "../components/BrandLockup.astro";
+---
+
+<BaseLayout
+  title="404 — Entry Not Found • Delegate Ops Business Support Services"
+  description="The requested address does not match a page in the Delegate Ops ledger."
+  canonicalPath="/404"
+>
+  <div class="ledger-shell" style="max-width: 780px; margin-top: 40px;">
+    <header class="site-header" style="position: static;">
+      <div class="header-inner">
+        <a class="brand-home-link" href="/" aria-label="Delegate Ops Business Support Services — Home">
+          <BrandLockup />
+        </a>
+        <span class="status-pill status-pill--warn">HTTP 404</span>
+      </div>
+    </header>
+
+    <main id="main-ledger" class="ledger-section">
+      <h1 style="font-size: var(--text-h1); margin-bottom: 12px;">
+        Page not found in this ledger
+      </h1>
+      <p style="color: var(--bi-text-muted); margin-bottom: 24px;">
+        The address you requested does not match an active page on <code>delegateops.business</code>. All practice capabilities, documented system dossiers, and selective inquiry details live on the main ledger sheet.
+      </p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <a class="btn btn-primary" href="/">Open main practice ledger</a>
+        <a class="btn btn-secondary" href="/#work">View documented systems</a>
+        <a class="btn btn-secondary" href="/#inquire">Selective inquiries</a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div><strong>Delegate Ops Business Support Services</strong></div>
+      <div class="mono">Philippines • delegateops.business</div>
+    </footer>
+  </div>
+</BaseLayout>

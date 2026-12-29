@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140" role="img" aria-label="Misuse Example 1: Filled Workflow Channels">
+  <path id="ground" d="M 8 0 H 232 A 8 8 0 0 1 240 8 V 132 A 8 8 0 0 1 232 140 H 8 A 8 8 0 0 1 0 132 V 8 A 8 8 0 0 1 8 0 Z" fill="#EAD4D4"/>
+  <g transform="translate(68, 18) scale(0.86)">
+    <path d="M 18 18 H 84 A 22 22 0 0 1 106 40 V 80 A 22 22 0 0 1 84 102 H 18 Z" fill="#0F172A"/>
+  </g>
+  <path d="M 18 18 L 222 122 M 222 18 L 18 122" stroke="#881616" stroke-width="3"/>
+</svg>

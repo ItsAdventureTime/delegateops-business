@@ -1,0 +1,33 @@
+{
+  "name": "delegateops-business",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Official website for Delegate Ops Business Support Services (delegateops.business) on Cloudflare Workers",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "sync:assets": "node ./scripts/sync-assets.mjs",
+    "predev": "npm run sync:assets",
+    "dev": "astro dev",
+    "prebuild": "npm run sync:assets",
+    "build": "astro build",
+    "preview": "cf preview",
+    "deploy": "cf deploy",
+    "check": "astro check",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@fontsource/ibm-plex-sans": "^6.0.1",
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "cf": "^1.4.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
