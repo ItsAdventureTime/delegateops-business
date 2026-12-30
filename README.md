@@ -1,51 +1,40 @@
 # Delegate Ops Business Support Services
 
-This repository contains the [Delegate Ops website](https://delegateops.business), its logo files and the standards for publishing project stories. Juan Karlo de Guzman founded the practice in the Philippines in December 2024.
+[Visit the website](https://delegateops.business/) · [Explore the projects](https://delegateops.business/#work) · [Run a local copy](docs/maintenance.md#run-a-local-copy)
 
-## Editing the site
+**What did that shipment cost?** Follow one trip from the first cash request to the client’s bill. Scroll or choose **Who approves it?** to follow the truck through the port gate. Open the drawing at any stop to see the record the team uses.
 
-- Start with [the company profile](docs/company-profile.md) for project facts and [the brand guidelines](docs/brand-guidelines.md) for names, voice and demo labels.
-- Edit the examples and project descriptions in [ledger-content.ts](src/data/ledger-content.ts). Each example needs to link to its matching project. Keep the four Bridge applications together and list Iron District separately.
-- Each chapter needs a short stage label, a record, a responsible person and a question that person checks. The four stages correspond to the drawing states in [StoryIllustration.astro](src/components/StoryIllustration.astro) and [ledger.css](src/styles/ledger.css). Keep the project IDs stable so links from the example records keep working.
-- A link such as [the third logistics step](https://delegateops.business/#story-pimascor-3) opens that step with its example record visible. Select a different stage to compare records. Press Escape to return to the illustration. With scripts disabled, each story appears in full.
-- [index.astro](src/pages/index.astro) orders the sections. [BaseLayout.astro](src/layouts/BaseLayout.astro) sets page metadata, loads IBM Plex locally and restores the reader’s theme. The [404 page](src/pages/404.astro) uses the same layout.
-- Check [DESIGN.md](DESIGN.md) and the [brand bible](docs/brand-bible.html) before changing [site styles](src/styles/ledger.css). Open the brand bible from its directory to see the logo and print examples.
-- The source artwork lives in `assets/logo/`. Development and build commands copy it to `public/logo/`. Edit the originals. Edit [field-notes.css](tokens/field-notes.css) for website and brand bible colors. The other exports in `tokens/` cover the original application palette and print references.
+You can jump straight to a step on the route. The last step opens the project. From there, follow the links to services, the handover process and contact details. On a phone, use **Menu** to skip ahead.
 
-## Local checks
+[![A truck waits at the port gate above four stops from Budget to Billing](docs/homepage.png)](https://delegateops.business/#overview)
 
-Run these commands from the repository root with the project launcher. Install from the lockfile when dependencies change. Build before testing so the privacy checks can inspect generated files.
+## Explore a workflow
 
-```sh
-jk-sbx-project implement 'timeout 180 npm ci'
-jk-sbx-project implement 'timeout 180 npm run check'
-jk-sbx-project implement 'timeout 180 npx cf build'
-jk-sbx-project implement 'timeout 180 npm test'
-jk-sbx-project publish 3000 'npm run dev -- --host 0.0.0.0 --port 3000'
-```
+| Question | Project | Example record |
+| --- | --- | --- |
+| Do the receipts add up? | [PIMASCOR](https://delegateops.business/#work-pimascor) | [Expense reconciliation](https://delegateops.business/#story-pimascor-3) |
+| Which lot went to the clinic? | [Accustandard](https://delegateops.business/#work-accustandard) | [Delivery record](https://delegateops.business/#story-accustandard-4) |
+| Who approved the extra repair? | [Le Mans Service Plus](https://delegateops.business/#work-le-mans) | [Additional work](https://delegateops.business/#story-le-mans-3) |
+| What can the crew bill for? | [Padang ERP Lite](https://delegateops.business/#work-padang) | [Progress claim](https://delegateops.business/#story-padang-4) |
 
-Open [localhost:3000](http://localhost:3000). Use `?theme=light` or `?theme=dark` to inspect a theme without changing the saved preference. Stop the local server with `jk-sbx-project stop`.
+I’m Juan Karlo de Guzman. I founded Delegate Ops in the Philippines in December 2024. I built these four apps for four companies through one client. Bridge Consulting Inc. handled the contract. Bridge PH reviewed the accounting workflows.
 
-Check the examples with a keyboard and on a narrow screen. Confirm the project links open the right stories and the demo labels stay visible. Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
+## Try the demos
 
-## Contact verification
+The [PIMASCOR demo](https://pimascor.delegateops.business) uses sample data and separate sign-in details. It simulates email delivery.
 
-For local verification, copy `.dev.vars.example` to the ignored `.dev.vars` and use the test values. The browser gets the public configuration from `GET /api/contact-reveal`. The Worker checks the token on `POST /api/contact-reveal` before returning the address. Keep the address out of source, static HTML, client scripts and test output.
+[Iron District](https://irondistrict.delegateops.business) is a free storefront demo I built separately for a college class. It takes no real orders or payments.
 
-## Cloudflare Workers Builds
+## Inside this repository
 
-The site uses Astro with `@astrojs/cloudflare` and Workers Static Assets. For GitHub builds, connect `ItsAdventureTime/delegateops-business` in Workers & Pages and use these settings.
+This repository contains the public website and its brand assets. Astro generates the pages. The stories use TypeScript, SVG and CSS. A Cloudflare Worker verifies contact requests before returning the inquiry address.
 
-| Setting | Value |
+| If you want to… | Start here |
 | --- | --- |
-| Production branch | `main` |
-| Build | `npx cf build` |
-| Production deployment | `npx cf deploy --prebuilt` |
-| Preview deployment | `npx cf previews deploy` |
+| Read about the work | [Company profile](docs/company-profile.md) |
+| Edit a story or run the tests | [Maintenance guide](docs/maintenance.md) |
+| See how the site loads on small and large screens | [Performance comparison](docs/performance.md) |
+| Understand the layout and motion | [Design guide](DESIGN.md) · [Product brief](PRODUCT.md) |
+| Use the logo, colors or writing guidelines | [Brand guidelines](docs/brand-guidelines.md) · [Brand bible](docs/brand-bible.html) |
 
-Set these values in the Worker’s Variables and Secrets settings.
-
-- `TURNSTILE_SITE_KEY`: Cloudflare Turnstile widget site key for `delegateops.business`
-- `TURNSTILE_SECRET_KEY`: Cloudflare Turnstile secret key validated by `POST /api/contact-reveal`
-- `CONTACT_EMAIL`: Inquiry email address returned only after server-side Turnstile verification passes
-- `TURNSTILE_HOSTNAMES` *(optional override)*: Comma-separated allowed hostnames (defaults in `cloudflare.config.ts` to `delegateops.business,www.delegateops.business,localhost,127.0.0.1`)
+For the visual guide, open `docs/brand-bible.html` in a browser from a local checkout. GitHub displays the HTML source.

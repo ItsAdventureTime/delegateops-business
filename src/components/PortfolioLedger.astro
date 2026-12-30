@@ -1,5 +1,7 @@
 ---
+import NextSection from "./NextSection.astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
+import ProjectMark from "./ProjectMark.astro";
 import WorkflowSpecimen from "./WorkflowSpecimen.astro";
 ---
 
@@ -8,8 +10,8 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
     <div class="project-intro">
       <h2 id="work-title">Custom software for four businesses</h2>
       <div>
-        <p>I’m Juan Karlo de Guzman. I built these four applications for one client in July and August 2026.</p>
-        <p>Bridge Consulting Inc. handled the contract. Bridge PH reviewed the accounting workflows.</p>
+        <p>I’m Juan Karlo de Guzman. Pick a project to see what I built and explore the sample records.</p>
+        <p>I built all four apps through one client in July and August 2026. Bridge Consulting Inc. handled the contract. Bridge PH reviewed the accounting workflows.</p>
       </div>
     </div>
     <div class="project-header">
@@ -21,14 +23,17 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
         {item === educationalDemo && <h3 class="education">Classroom project</h3>}
         <details id={"work-" + item.id} data-dossier-details>
           <summary>
-            <span class="project-name">{item.name}{item !== educationalDemo && <small>{item.industry}</small>}</span>
+            <span class="project-name">
+              <ProjectMark id={item.id} />
+              <span>{item.name}{item !== educationalDemo && <small>{item.industry}</small>}</span>
+            </span>
             <span>{item.summary}</span>
             <span class="toggle" aria-hidden="true"></span>
           </summary>
           <div class="project-body">
             <div>
               {item.story.map((paragraph) => <p>{paragraph}</p>)}
-              <p class="disclosure"><strong>{item.demo ? "Demo limits" : "Scope"}</strong> {item.disclosure}</p>
+              <p class="disclosure"><strong>{item.demo ? "Before you try it" : "Project scope"}</strong> {item.disclosure}</p>
               {item.demo && (
                 <div class="demo">
                   <span>{item.demo.label}</span>
@@ -38,15 +43,16 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
             </div>
             <div>
               {"chapters" in item && <WorkflowSpecimen project={item} />}
-              <h4>Features</h4>
+              <h4>What I built</h4>
               <ul>{item.features.map((feature) => <li>{feature}</li>)}</ul>
-              <h4>Technology</h4>
+              <h4>Tools I used</h4>
               <p>{item.stack.join(", ")}</p>
             </div>
           </div>
         </details>
       </>
     ))}
+    <NextSection href="#capabilities" label="See how I can help" />
   </div>
 </section>
 

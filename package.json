@@ -9,9 +9,7 @@
   },
   "scripts": {
     "sync:assets": "node ./scripts/sync-assets.mjs",
-    "predev": "npm run sync:assets",
     "dev": "astro dev",
-    "prebuild": "npm run sync:assets",
     "build": "astro build",
     "preview": "cf preview",
     "deploy": "cf deploy",
@@ -20,8 +18,8 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
+    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^6.0.1",
-    "@fontsource/ibm-plex-sans": "^6.0.1",
     "astro": "^7.5.4"
   },
   "devDependencies": {

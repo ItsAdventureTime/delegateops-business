@@ -6,12 +6,12 @@ A business owner should be able to follow a shipment from a cash request to a cl
 
 Use the master [logo files](assets/logo/) and IBM Plex across the website, documents and demos. Keep the three bars, open channels and emerald block intact. Follow the [brand guidelines](docs/brand-guidelines.md) for sizes, clear space and editorial boundaries.
 
-- Keep navigation visible. On narrow screens, put the section links below the compact lockup, theme switch and Contact link.
+- Keep the main links within reach and underline the current section. On phones, put the links in Menu and keep Contact visible. At short viewport heights, let the header and drawing scroll away to leave room for the text.
 - Lead with what Delegate Ops builds and a question from daily work. Set the question beside a large illustration on sea glass. Place the decision and next action within reach of each other. Let the drawing fill the column without a frame.
-- Show four industry choices. Native radios support arrow keys. Each story has four named steps and one counter. Reserve room for the longest passage to keep the controls steady.
-- Make the drawing a button. It opens a sample record with an owner, a question and a written status. Escape closes it. Keep it open across steps so readers can compare decisions.
+- Show four industry links. The selected story has four passages in reading order. Give each one a step count and a question that leads down the page. The final link opens the matching project.
+- Keep the drawing beside the passages on desktop and above them on phones. Put four named stops below it so readers can move in either direction. Make the drawing a button. It opens a sample record with an owner, a question and a written status. Escape closes it. Keep it open across steps so readers can compare decisions.
 - Link each example to its project. Put the industry and purpose in the closed summary. Put implementation details and limits inside, with the disclosure before each demo link. Separate the college project from commercial work.
-- Group services by task. Distinguish client responsibilities from maintenance. Close with the founder and a verified email reveal. Keep the same navigation choices on the error page where applicable.
+- End each section with a link to the next one. Group services by task. Distinguish client responsibilities from maintenance. Close with the founder and a verified email reveal. Keep the same navigation choices on the error page where applicable.
 
 ## Screen palette
 
@@ -38,12 +38,28 @@ Use the master [logo files](assets/logo/) and IBM Plex across the website, docum
 
 The dark project index uses the dark palette in either screen theme. Underline links in prose. Reserve violet for keyboard focus. Pair action fills with their matching foreground. Leave space between a control and its focus outline. Use the system theme until the reader picks one.
 
-## Typography and motion
+## Typography
 
-Use self-hosted IBM Plex Sans at 400, 600 and 700. Set body text at 17–20px with 1.55 line spacing. Cap prose at 68 characters per line where possible. Use IBM Plex Mono for the step count and record annotations. Use tabular figures.
+Use one self-hosted IBM Plex Sans variable font at 400, 600 and 700. Use the regular weight of IBM Plex Mono for annotations. Set body text at 17–20px with 1.55 line spacing. Cap prose at 68 characters per line where possible. Use tabular figures for the step count.
 
-Move the truck, scanner, car lift or crane only when the reader changes steps. Show the final state immediately under reduced motion. Do not autoplay. With scripting disabled, expose every passage in reading order. Keep direct links to steps and project summaries stable.
+## How a story moves
+
+As readers reach Approval, the gate lifts and the truck moves forward. A check appears on the cargo label. The receipt and bill join it at the next two stops. In the other stories, the scanner, workshop lift and crane show what changes.
+
+Readers can scroll, follow the next question or choose a stop. The line below the drawing marks their progress through the story. The line under the header tracks the whole page in browsers that support scroll timelines. Keep both clear of keyboard focus.
+
+- Give the equipment 550ms to settle. Use 340ms for the step marker and 240ms or less for content changes. A reader can interrupt any transition.
+- The drawings have depth. As the reader moves through the story, the road moves farther than the hills. Near Contact, the ship passes the quay as the harbor comes into view. Keep the copy and controls out of these layers.
+- An open record stays open across steps. Its title, owner, review question and status must make sense without the drawing. Escape returns to the drawing.
+- Honor the device’s reduced-motion setting. Otherwise, let readers turn motion off above the story. Keep every state legible with the transitions removed.
+- Keep the four steps in reading order without JavaScript. Check direct links in both directions between steps and projects.
+
+Follow [W3C guidance on in-page navigation](https://www.w3.org/WAI/tutorials/page-structure/in-page-navigation/) for jump links. Check [focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) under the header. [Chrome’s guide to scroll-driven stories](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling) explains the animation technique.
+
+The [Chrome guide to parallax](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects) covers the layering technique. The [W3C guidance on interaction animation](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) explains why readers need a way to turn it off.
 
 ## Release checks
+
+Keep the opening question and controls in place while the page loads. Follow the [rendering checks](docs/performance.md) when changing fonts, illustrations or styles.
 
 Check 320px, tablet and desktop layouts. Test both themes, keyboard focus, text zoom, print and reduced motion. Aim for 44px controls, 4.5:1 for body copy and 3:1 for focus against its surroundings. Avoid pure white, near-white glare, black, yellowed paper, gradients, decorative blur, glows and uppercase labels above headings.

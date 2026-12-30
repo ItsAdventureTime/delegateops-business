@@ -1,11 +1,9 @@
 ---
-import "@fontsource/ibm-plex-sans/400.css";
-import "@fontsource/ibm-plex-sans/600.css";
-import "@fontsource/ibm-plex-sans/700.css";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/600.css";
+import plexSans from "@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2?url";
+import "@fontsource/ibm-plex-mono/latin-400.css";
 import "../../tokens/field-notes.css";
 import "../styles/ledger.css";
+import "../styles/motion.css";
 
 interface Props {
   title?: string;
@@ -15,7 +13,7 @@ interface Props {
 
 const {
   title = "Delegate Ops | Custom software for small businesses in the Philippines",
-  description = "Follow a shipment from budget to billing. See how Juan Karlo de Guzman built software for logistics, medical supplies, auto repair and construction.",
+  description = "What did that shipment cost? Who approved the extra repair? Explore four small business software projects by Juan Karlo de Guzman in the Philippines.",
   canonicalPath = "/",
 } = Astro.props;
 
@@ -47,14 +45,19 @@ const orgSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" href={plexSans} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Synchronous zero-FOUC theme resolution: supports ?theme=light|dark preview, respects manual override, otherwise follows OS prefers-color-scheme -->
+    <!-- Choose the story layout and theme before the first paint. -->
     <script is:inline>
+      document.documentElement.classList.add("js");
       (function () {
         try {
+          if (localStorage.getItem("do-motion") === "off") {
+            document.documentElement.dataset.motion = "off";
+          }
           var param = new URLSearchParams(window.location.search).get("theme");
           if (param === "light" || param === "dark") {
             document.documentElement.setAttribute("data-theme", param);

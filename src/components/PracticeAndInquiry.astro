@@ -1,13 +1,15 @@
 ---
+import NextSection from "./NextSection.astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
+import Harbor from "./Harbor.astro";
 ---
 
 <section id="practice" class="wrap split">
   <h2>About Delegate Ops</h2>
   <div>
     <p>I’m Juan Karlo de Guzman, Founder and Product Engineer. I started Delegate Ops in the Philippines in December 2024.</p>
-    <p>I sit down with the people who do the work. I also write the software and answer their questions after handover.</p>
-    <p>I use AI tools for research, planning and code review. I decide how to handle business rules, data access, testing and deployment.</p>
+    <p>I work directly with the people who’ll use the software. I write it myself and answer their questions after handover.</p>
+    <p>I use AI tools for research, planning and code review. I’m responsible for the business rules, data access, testing and deployment.</p>
     <a href="https://onekarlo.com">My engineering background</a>
     <details>
       <summary>Delegate Ops websites <span class="toggle" aria-hidden="true"></span></summary>
@@ -15,16 +17,18 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
       {[...commercialSystems, educationalDemo].map(({ demo }) => demo && (
         <p><a href={demo.url}>{new URL(demo.url).hostname}</a><br />{demo.label}</p>
       ))}
-      <p>sign.delegateops.business previously hosted Documenso for document signing. It’s a historical listing only.</p>
+      <p>sign.delegateops.business previously hosted Documenso for document signing. This listing is for reference only.</p>
     </details>
+    <NextSection href="#inquire" label="Tell me about your project" />
   </div>
 </section>
 <section id="inquire" class="contact">
   <div class="wrap split">
-    <h2>Contact me</h2>
+    <h2>What’s slowing you down?</h2>
     <div>
-      <p>Where does the work stall? Tell me what happened and who’s waiting. I read each inquiry myself. Availability depends on the project.</p>
-      <p id="turnstile-intro">Cloudflare Turnstile checks for bots before showing my address.</p>
+      <p>One recent example is enough. Tell me where the work stopped and who’s waiting for an answer.</p>
+      <p>I read each inquiry myself. Availability depends on the project. Please leave out passwords and private records.</p>
+      <p id="turnstile-intro">Cloudflare Turnstile checks for bots before you see my email address.</p>
       <noscript>Enable JavaScript to run the check and see my email address.</noscript>
       <button type="button" class="button" id="activate-turnstile-btn" hidden>Show email address</button>
       <div id="turnstile-widget-slot" hidden></div>
@@ -35,6 +39,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
       <p id="turnstile-status-msg" role="status" aria-live="polite" hidden></p>
     </div>
   </div>
+  <Harbor />
 </section>
 
 <script>
@@ -118,7 +123,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
       script.onload = () => resolve();
       script.onerror = () => {
         scriptPromise = null;
-        reject(new Error("Turnstile script blocked or unreachable."));
+        reject(new Error("The bot check couldn’t load. Check your connection or content blocker."));
       };
       document.head.appendChild(script);
     });
@@ -198,7 +203,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
       },
       "error-callback": () => {
         setStatus(
-          "Cloudflare Turnstile reported an error. Check content blockers and retry.",
+          "The bot check failed. Check your content blocker and try again.",
           true
         );
         if (activateBtn) {
@@ -207,7 +212,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
         }
       },
       "expired-callback": () => {
-        setStatus("Verification expired. Complete the check again.", true);
+        setStatus("The check timed out. Please try again.", true);
       },
     });
   }
@@ -215,7 +220,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
   if (activateBtn) activateBtn.hidden = false;
   activateBtn?.addEventListener("click", async () => {
     activateBtn.disabled = true;
-    setStatus("Loading the verification check…");
+    setStatus("Loading the bot check…");
 
     try {
       const cfgRes = await fetch("/api/contact-reveal", {
@@ -224,7 +229,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
       });
 
       if (!cfgRes.ok) {
-        throw new Error("Could not load verification configuration.");
+        throw new Error("The bot check couldn’t load. Please try again later.");
       }
 
       const cfg = (await cfgRes.json()) as {
@@ -236,7 +241,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
       if (!cfg.configured || !cfg.siteKey) {
         activateBtn.disabled = false;
         setStatus(
-          "Email verification is unavailable on this site. Please try again later.",
+          "I can’t show my email address right now. Please try again later.",
           true
         );
         return;
@@ -255,7 +260,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
       setStatus(
         err instanceof Error
           ? err.message
-          : "Unable to initialize Turnstile check.",
+          : "The bot check couldn’t start. Please try again.",
         true
       );
     }
@@ -277,7 +282,7 @@ import { commercialSystems, educationalDemo } from "../data/ledger-content";
         copyBtn.textContent = "Copy email";
       }, 2000);
     } catch {
-      setStatus("Select and copy the email address directly.");
+      setStatus("Select the address and copy it manually.");
     }
   });
 </script>

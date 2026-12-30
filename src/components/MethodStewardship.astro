@@ -1,20 +1,21 @@
 ---
+import NextSection from "./NextSection.astro";
 const phases = [
-  "Follow a transaction with the people who handle it, usually four to nine regular users.",
-  "Map the approvals, costs, exceptions and reports.",
-  "Review the proposed forms and screens with staff.",
-  "Build the database, permissions, application rules and interface.",
-  "Check calculations, access and failure cases with client reviewers.",
-  "Set up hosting and backups, then hand over the software and instructions.",
-  "Maintain the agreed services and plan any changes with the client.",
+  "Your team walks me through one transaction. I usually meet with four to nine people who use the system regularly.",
+  "We map the costs and approvals, including exceptions and what needs to appear in reports.",
+  "Your staff review the proposed forms and screens.",
+  "I build the database and screens, then set up permissions and business rules.",
+  "Your reviewers and I check the calculations, test access and see what happens when a request fails.",
+  "I set up hosting and backups, then hand over the software and instructions.",
+  "If you choose ongoing support, I maintain the services we agree on.",
 ];
 
 const practices = [
   ["Govern", "Agree on who sets access rules and who maintains the application."],
-  ["Identify", "List the containers, PostgreSQL databases, file storage, domains and external services the application uses."],
+  ["Identify", "List the containers, databases, file storage, domains and outside services your app relies on."],
   ["Protect", "Limit access by role, use TLS, keep credentials separate and encrypt offsite backups."],
-  ["Detect", "Check availability, error logs and the history of changes to business records."],
-  ["Respond", "Isolate the affected service, preserve the logs and tell the client what happened."],
+  ["Detect", "Check whether the app is online. Review errors and changes to business records."],
+  ["Respond", "Isolate the affected service, preserve the logs and tell you what happened."],
   ["Recover", "Schedule backups and test the steps for restoring records and attachments."],
 ];
 ---
@@ -23,17 +24,18 @@ const practices = [
   <div class="wrap split">
     <h2>Who runs the system?</h2>
     <div>
-      <p><strong>Your team</strong> controls the records. You decide who enters transactions, approves them and reviews reports.</p>
-      <p><strong>With managed support,</strong> I maintain the Linux containers, PostgreSQL databases, files and backups. We agree separately on new features and integrations.</p>
+      <p><strong>You control your records.</strong> You decide who can enter an expense, approve a payment or read a report.</p>
+      <p><strong>I can look after the software.</strong> Managed support covers Linux containers, PostgreSQL databases, files and backups. We agree separately on new features and integrations.</p>
       <details>
-        <summary>From first meeting to handover <span class="toggle" aria-hidden="true"></span></summary>
+        <summary>How a project works <span class="toggle" aria-hidden="true"></span></summary>
         <ol>{phases.map((phase) => <li>{phase}</li>)}</ol>
       </details>
       <details id="stewardship">
         <summary>How I maintain the system <span class="toggle" aria-hidden="true"></span></summary>
-        <p>I use the six functions in the NIST CSF 2.0 Small Business Quick-Start Guide (SP 1300) as a reference. Following the guide doesn’t certify the application or replace an independent audit.</p>
+        <p>I use the six functions in the NIST CSF 2.0 Small Business Quick-Start Guide (SP 1300) to plan maintenance. Using the guide doesn’t certify the app or replace an independent audit.</p>
         <dl>{practices.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
       </details>
+      <NextSection href="#practice" label="Meet the founder" />
     </div>
   </div>
 </section>

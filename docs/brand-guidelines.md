@@ -10,15 +10,20 @@ Older records from 2025 and 2026 contain the single-word spelling `DelegateOps` 
 
 ### Writing for a quick scan
 
-Put the business question first. Give each step one decision, an owner and a record. Write headings that still tell the story when someone skips the paragraphs.
+Start with a question a business owner might ask at work. “Which lot went to the clinic?” gives readers a reason to follow the delivery.
 
-> **Finance checks the receipts**
+- **Let the headings carry the story.** Read them on their own. Can you tell what changed and where to find the answer?
+- **Give each step one decision.** Use one or two short sentences. Put the person, question and status in the example record.
+- **Write as the founder.** Use “I” for the work Juan Karlo did and “you” for a decision the reader can make. Name the person responsible when roles matter.
+- **Make the next step clear.** Write the next question as a link to the passage that answers it. End the story with a link that names the project. Explain demo limits before the visitor opens it.
+
+For example, a reader checking a cash advance needs to know what finance does when the numbers differ.
+
+> **Do the receipts add up?**
 >
-> Finance matches receipts to the cash advance. The reviewer checks any gap before closing the trip.
+> Finance matches receipts to the advance. If the totals differ, the team checks why.
 
-Aim for one or two sentences per step. Use familiar verbs. A button can ask the next question, such as “What goes on the bill?” Keep the project link visible throughout. Describe what a demo simulates before readers open it.
-
-Use [ONS guidance on structuring content](https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content) and [W3C guidance on succinct text](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o3p05-succinct-text/) when revising a story.
+The [Microsoft voice guide](https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human) covers conversational phrasing. The [Australian Government Style Manual](https://www.stylemanual.gov.au/blog/basics-plain-language) explains how readers scan a page. Use [W3C’s writing tips](https://www.w3.org/WAI/tips/writing/) to check headings and link text.
 
 ### Claims and accuracy rules
 
@@ -79,6 +84,12 @@ Use [Field notes](../tokens/field-notes.css) for new public pages. The [brand bi
 For printed proposals, use the clean horizontal signature and the full business name. Show scope, delivery, handover and optional support separately. Include the owner and date. Keep the statement readable in a single ink.
 
 The print reference is Swiss Cool Platinum (`#ECEFF2`). Gallery Matte Chalk (`#EDEDEB`) and Sage Quartz Mist (`#E9EFEC`) are alternatives. Use CIELAB D50 values from [the original palette](../tokens/palette.json) and request a proof on the intended stock.
+
+### Drawing a workflow
+
+Draw the object that changes hands. A receipt, a shipment or a work order gives the reader something to follow. Label the record and put the decision in words. The illustration can show approval with a check mark, but the record must also say “Approved”.
+
+Use the same object in the small project illustration. Keep the background quieter than the foreground. Let the route below the drawing show which step the reader has reached. Limit parallax to the scenery. A reader who switches off motion should see the same decision and the same next action.
 
 ## 4. Domain boundaries and demo disclosures
 

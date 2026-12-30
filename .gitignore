@@ -1,27 +1,33 @@
-# Dependencies & build artifacts
+# Installs and generated output
 node_modules/
-dist/
-.astro/
-.cloudflare/
-.wrangler/
+/dist/
+/.astro/
+/.cloudflare/
+/.wrangler/
+/coverage/
 
-# Generated public mirror of canonical assets/logo/
-public/logo/
+# scripts/sync-assets.mjs recreates these from assets/logo/.
+/public/logo/
 
-# Local secrets & environment variables (NEVER commit)
-.dev.vars
+# Local environment files, including per-environment Cloudflare secrets
 .env
 .env.*
+.dev.vars
+.dev.vars.*
 !.env.example
 !.dev.vars.example
 
-# Impeccable local/ephemeral runtime directories
-.impeccable/config.local.json
-.impeccable/hook.cache.json
-.impeccable/review/
-.impeccable/mocks/
-.impeccable/build/
+# Local workspace and review files
+/.serena/
+/anti-slop/audit-*.md
+/anti-slop/follow-up-*.md
+/.impeccable/config.local.json
+/.impeccable/hook.cache.json
+/.impeccable/questions/
+/.impeccable/review/
+/.impeccable/mocks/
+/.impeccable/build/
 
-# OS & editor files
+# OS files and logs
 .DS_Store
 *.log

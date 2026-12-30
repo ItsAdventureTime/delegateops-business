@@ -1,8 +1,7 @@
-import { copyFile, mkdir } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
 
-const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const rootDir = process.cwd();
 const srcDir = resolve(rootDir, "assets/logo");
 const destDir = resolve(rootDir, "public/logo");
 
@@ -28,3 +27,24 @@ await Promise.all(
     copyFile(resolve(srcDir, relPath), resolve(destDir, relPath))
   )
 );
+
+// Keep the published originals intact. The masthead needs only the ink area.
+// An embedded SVG inherits the color scheme of its <img> element.
+for (const [source, name, viewBox] of [
+  ["logo-horizontal-clean", "masthead", "34 26 460 92"],
+  ["logo-compact", "masthead-compact", "22 16 392 68"],
+]) {
+  const svg = await readFile(resolve(srcDir, source + ".svg"), "utf8");
+  const artwork = svg.slice(svg.indexOf('<g id="mark"'));
+  if (!artwork.includes('id="wordmark"')) throw new Error("Missing logo artwork in " + source);
+  await writeFile(resolve(destDir, name + ".svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">
+  <style>
+    #descriptor { fill: #3d5260; }
+    @media (prefers-color-scheme: dark) {
+      #mark path:first-child, #wordmark { fill: #dce2ea; }
+      #mark path:last-child { fill: #34d399; }
+      #descriptor { fill: #bbd0d6; }
+    }
+  </style>
+  ${artwork}`);
+}

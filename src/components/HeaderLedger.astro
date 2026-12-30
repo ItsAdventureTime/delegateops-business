@@ -1,15 +1,21 @@
 ---
 import BrandLockup from "./BrandLockup.astro";
+const destinations = [
+  ["overview", "Stories"], ["work", "Projects"], ["capabilities", "Services"],
+  ["method", "Process"], ["practice", "About"],
+];
 ---
 
-<header class="wrap masthead">
+<header class="page-head">
+  <div class="wrap masthead">
   <a href="#top" aria-label="Delegate Ops home"><BrandLockup /></a>
   <p class="practice-line">Custom software for small businesses<br />Philippines</p>
-  <nav aria-label="Main">
-    <a href="#work">Projects</a>
-    <a href="#capabilities">Services</a>
-    <a href="#method">Process</a>
-    <a href="#practice">About</a>
+  <button type="button" id="jump-menu" aria-controls="page-links" aria-expanded="false" hidden>
+    Menu
+    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 6 5 5 5-5"/></svg>
+  </button>
+  <nav id="page-links" aria-label="Main">
+    {destinations.map(([id, name]) => <a data-section href={"#" + id}>{name}</a>)}
   </nav>
   <button type="button" id="theme-toggle-btn" aria-label="Dark mode" hidden>
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
@@ -17,10 +23,33 @@ import BrandLockup from "./BrandLockup.astro";
       <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
     </svg>
   </button>
-  <a href="#inquire" class="button">Contact</a>
+  <a data-section href="#inquire" class="button">Contact</a>
+  </div>
 </header>
 
 <script>
+  const menu = document.querySelector<HTMLButtonElement>("#jump-menu")!;
+  const header = menu.closest("header")!;
+  menu.hidden = false;
+  function closeMenu() {
+    menu.setAttribute("aria-expanded", "false");
+  }
+  menu.addEventListener("click", () => {
+    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", event => {
+    if (!menu.contains(event.target as Node)) closeMenu();
+  });
+  header.addEventListener("focusout", event => {
+    if (!header.contains(event.relatedTarget as Node | null)) closeMenu();
+  });
+  header.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menu.focus();
+    }
+  });
+
   const btn = document.getElementById("theme-toggle-btn");
   const root = document.documentElement;
   const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");

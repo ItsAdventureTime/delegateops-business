@@ -19,6 +19,32 @@ const wheelId = `wheel-${projectId}`;
         <circle transform={`rotate(${angle})`} cy="10" r="1.25" stroke="none" fill="currentColor" />)}
     </g>
   </defs>
+  <g stroke="none" class="horizon">
+    <path d="M-140 244V133l60-11 35 3 64-30 38 6 75-25 39 5 82-27 33 11 28-4 122 58 66-21 39 8 40-31 99 18v151Z" />
+    <path d="M-140 244V94l79 27 43-5 92 28 122-31 39 14 75-11 96-28 92 43 78-14 82 20v107Z" />
+  </g>
+  <g class="weather" stroke="none">
+    <path d="M-56 36h30a20 20 0 0 1 32-10 31 31 0 0 1 59 3h23l13 7Z" />
+    <path d="M334 12h18a13 13 0 0 1 23-8 22 22 0 0 1 41 2h18l12 6Z" />
+    <path d="M497 64h31a18 18 0 0 1 28-10 27 27 0 0 1 50 3h34l12 7Z" />
+  </g>
+  {["accustandard","le-mans"].includes(projectId) && (
+    <g class="warehouse">
+      <path d="M-90 244V-90h750v334" class="wall" stroke="none" />
+      {Array.from({length: 10}, (_, i) => (
+        <path transform={`translate(${i * 76 - 86} 0)`} d="M0 244V-55h6v299M0 9h76M6 9l70-47M6 12l70 62" />
+      ))}
+      <path d="M-86 74H650M-86 80H650" />
+      {[50,280,510].map(x => (
+        <g transform={`translate(${x} 0)`}>
+          <path d="M0 10v20m-23 7 7-8h32l7 8Z" class="ink" />
+          <path d="M-16 40h32" stroke-width="4" class="lamp" />
+        </g>
+      ))}
+    </g>
+  )}
+  <path d="M-100 244H660v400H-100Z" class="road" stroke="none" />
+  <path class="lane" d="M-145 273H730" stroke-width="4" stroke-dasharray="64 54" />
   {projectId === "padang" && (
     <g stroke="none">
       <circle class="sun" cx="393" cy="70" r="56" />
@@ -27,12 +53,16 @@ const wheelId = `wheel-${projectId}`;
   )}
   {projectId === "pimascor" && (
     <g stroke="none">
-      <circle class="sun" cx="407" cy="84" r="61" />
+      <circle class="sun port-sun" cx="423" cy="62" r="78" />
+      <g class="port-city" fill="var(--soft)">
+        <path d="M-50 225v-54H4v-41h18v-14h18v35h11V92h23v38h23v-18h33v55h118v-34h80V88h27v28h28v72h102V97h19V55h24v65h12V82h21v99h84v44Z" />
+        <path stroke="var(--paper)" stroke-width="7" stroke-dasharray="2 8" d="M62 97v52m275-52v49m176-83v82m37-55v52" />
+      </g>
       <path class="skyline" d="M7 242v-62h34v-31h38v41h96v-19h171v27h70v-36h50l43-19v23h30v76Z" />
-      <path class="ink" d="M49 72q10-6 19 2 9-10 19-6-11 1-18 11-9-8-20-7zm53-23q9-4 15 2 6-7 14-4-9 2-14 9-7-7-15-7z"/>
+      <path class="ink birds" d="M49 72q10-6 19 2 9-10 19-6-11 1-18 11-9-8-20-7zm53-23q9-4 15 2 6-7 14-4-9 2-14 9-7-7-15-7z"/>
     </g>
   )}
-  <path d="M5 244H550M66 254h90m12 0h19m196 0h88m9 0h9" class="ground" />
+  <path d="M-100 244H660M66 254h90m12 0h19m196 0h88m9 0h9" class="ground" />
 
   {projectId === "pimascor" && (
     <>
@@ -40,6 +70,15 @@ const wheelId = `wheel-${projectId}`;
         <path d="M8 235h15v-57h32v-22h21v22h12v-40h9v40h18v-19l52-17v74m247 14h35v-88l32-19v20l33-20v47h24v63" />
         <path d="M138 71L235 22l150 42v7H138zM230 33v158h29V36M230 61l29-25m-29 45 29-23m-29 48 29-23m-29 48 29-23M145 71v20m12-20v20m-19 0h27l-9 10h-9zM298 71v30m32-30v30" />
         <path d="M44 105h38m-17 9h43m348-20h37m-19 8h45" />
+      </g>
+      <g class="port-gate">
+        <path class="paper" d="M527 242v-59h19v59z" />
+        <path class="ink" d="M532 208h9v16h-9z" />
+        <g class="barrier">
+          <path class="paper" d="M435 178h106v10H435Z"/>
+          <path stroke="var(--bi-link)" stroke-width="6" stroke-dasharray="9 9" d="M437 183h95"/>
+        </g>
+        <circle cx="536" cy="183" r="7" class="solid" />
       </g>
       <g class="machine">
         <path d="M57 209h302v16H57zM349 216h139v10H349z" class="metal" />
@@ -53,6 +92,24 @@ const wheelId = `wheel-${projectId}`;
           ))}
           <path d="M61 105h15v7H61zm264 0h15v7h-15zM61 194h15v7H61zm264 0h15v7h-15z" class="ink" />
         </g>
+        <g class="freight-label" stroke-width="1.8">
+          <path d="M89 129h78v45H89Z" class="paper"/>
+          <path d="M98 139h22m-22 6h16m-16 10h2m4 0h6m4 0h1m4 0h1m-22 5h22" />
+          <path d="M130 135h30v32h-30Z" class="solid"/>
+          <path d="m136 151 6 6 12-13" stroke="var(--paper)" stroke-width="4" class="signed"/>
+        </g>
+        <g class="trip-files">
+          <g class="expense-slip">
+            <path class="paper" d="M203 116h45v67l-5-4-6 4-6-4-6 4-6-4-6 4-5-4-5 4Z"/>
+            <path d="M212 126h26m-26 11h11m6 0h9m-26 8h11m6 0h9m-26 10h26m-13 13h13"/>
+          </g>
+          <g class="bill">
+            <path class="paper" d="M261 116h56v70h-56Z"/>
+            <path d="M270 127h24m-24 8h14m-14 11h38m-38 8h38m-38 9h18"/>
+            <circle class="solid" cx="305" cy="174" r="13"/>
+            <path d="m299 174 4 4 8-9" stroke="var(--paper)" stroke-width="3"/>
+          </g>
+        </g>
         <g class="cab">
           <path d="M358 209v-90q0-10 10-10h63q11 0 15 10l22 48 17 7v43h-32l-9-16h-40l-16 16h-30z" class="solid" />
           <path d="M375 123h53q5 0 8 6l16 36h-77z" class="paper" />
@@ -60,9 +117,13 @@ const wheelId = `wheel-${projectId}`;
           <path d="M463 178h22v18h-22zM462 205h29v13h-29zM343 147h8v62h-8z" class="paper" />
           <path d="M470 182h15m-15 5h15m-27-26 12-16h6v13h-6" />
         </g>
-        {[94, 143, 306, 424].map(x => <use href={`#${wheelId}`} x={x} y="221" />)}
+        {[94, 143, 306, 424].map(x => (
+          <g transform={`translate(${x} 221)`}>
+            <use class="tyre" href={`#${wheelId}`} />
+          </g>
+        ))}
       </g>
-      <path d="M533 201v41m-10-41h20l-10-18z" class="paper" />
+      <path class="ground" d="M513 244h43" />
       <path d="M11 217h24m-18 9h10" class="accent" />
     </>
   )}
@@ -106,7 +167,8 @@ const wheelId = `wheel-${projectId}`;
         <path d="M19 244V105h110V85h277v20h122v139M171 85V52h172v33M189 52v33m32-33v33m32-33v33m32-33v33m32-33v33M129 98h277m-277 9h277m-277 9h277" />
         <path d="M27 235v-61h60v61zm1-46h58m-58 15h58m-58 15h58m402 16v-96h20v96" />
       </g>
-      <path d="M89 243h393m-327-2 105-42m135 42-105-42M260 199h30" stroke-width="5" class="accent" />
+      <path d="M89 243h393" stroke-width="5" class="accent" />
+      <path d="M155 243l105-42m135 42-105-42M260 201h30" stroke-width="5" class="lift accent" />
       <g class="car">
         <path d="M80 198h404v9H80z" class="metal" />
         <path d="M95 155l18-32 62-9 57-40q7-5 21-5h74q14 0 26 11l57 43 51 11 21 24v21H87v-20z" class="wash"/>

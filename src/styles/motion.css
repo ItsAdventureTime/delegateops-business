@@ -1,0 +1,141 @@
+/* Native scrolling moves the reader. The drawing follows the visible passage. */
+#motion-switch {
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--bi-text-muted);
+  text-decoration: none;
+  font-size: .9375rem;
+  z-index: 1;
+}
+#motion-switch:hover { text-decoration: underline; }
+#motion-switch[aria-pressed="true"] svg { color: var(--bi-accent); }
+#motion-switch[aria-pressed="false"] svg { opacity: .6; }
+.project-mark { flex: none; width: clamp(3.5rem,6.5vw,6.5rem); height: auto; color: var(--bi-text); }
+.project-mark .dark-fill { fill: var(--bi-background); }
+.project-mark .tint { fill: var(--bi-link); stroke: var(--bi-background); }
+.project-mark .accent-fill { fill: var(--bi-accent); stroke: var(--bi-background); }
+#work-accustandard .detail { stroke: var(--bi-background); }
+.harbor { display: block; height: auto; width: 100%; overflow: hidden; }
+.harbor .distant-port { opacity: .25; }
+.harbor .ripples { opacity: .45; }
+.contact { overflow: clip; }
+.contact .split { padding-bottom: clamp(1.5rem, 3vw, 3rem); }
+.process ol { list-style: decimal-leading-zero; }
+.process li { padding-left: .625rem; }
+.process li::marker { color: var(--bi-accent); font: 400 1rem var(--font-mono); }
+@media (min-width: 48.01rem) and (max-width: 62rem) {
+  .story-picker { column-gap: clamp(.5rem,1.8vw,1.125rem); }
+  #motion-switch svg { display: none; }
+}
+@media (max-width: 48rem) {
+  #motion-switch { top: .4rem; }
+  .harbor { width: 175%; max-width: none; margin-inline-start: -37.5%; }
+  .project-mark { width: 3.25rem; }
+}
+@media (min-width: 49rem) and (min-height: 40rem) {
+  .services-intro { position: sticky; top: calc(var(--bar) + 2rem); }
+}
+@media print {
+  #motion-switch, .harbor, .paperwork { display: none; }
+  .services-intro { position: static; }
+}
+
+@keyframes read-page {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes file-in {
+  from { opacity: .6; transform: translateX(-.6rem); }
+}
+@keyframes change-case {
+  from { opacity: .72; transform: translateX(1rem); }
+}
+@keyframes mark-record {
+  from { stroke-dashoffset: 60; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes drift {
+  from { transform: translateX(var(--from, 0)); }
+  to { transform: translateX(var(--to, 0)); }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :where(html:not([data-motion="off"])) {
+    scroll-behavior: smooth;
+    --arrival: cubic-bezier(.16, 1, .3, 1);
+    & .drawing :is(.machine,.tyre,.lift,.car,.hood,.parcel,.load,.scan,.floor) {
+      transition: transform .55s var(--arrival), opacity .24s ease;
+    }
+    & .barrier { transition: transform .48s var(--arrival); }
+    & .port-gate { transition: transform .65s var(--arrival); }
+    & .trip-files > g { transition: transform .45s var(--arrival), opacity .25s ease-out; }
+    & .signed { transition: stroke-dashoffset .28s .12s ease-out; }
+    & .cargo .wash { transition: fill .24s; }
+    & .stages::after { transition: transform .34s var(--arrival); }
+    & :is(.advance,.next-section) svg { transition: translate .15s ease-out; }
+    & :is(.advance,.next-section):hover svg { translate: 0 3px; }
+    & [data-story][data-current] .drawing { animation: change-case .45s var(--arrival); }
+    & .record > div:not([hidden]) { animation: file-in .22s var(--arrival); }
+    & details[open] > :not(summary) { animation: file-in .24s var(--arrival); }
+    & .toggle::after { transition: transform .2s var(--arrival); }
+    & details[open] > summary .toggle::after, & .inspect[aria-expanded="true"] .toggle::after { display: block; transform: rotate(0); }
+    & .button, & .story-picker a, & .project-name { transition: color .14s, background-color .14s, border-color .14s; }
+    & .project-mark .detail { transition: transform .32s var(--arrival); }
+    & #work-pimascor summary:is(:hover,:focus-visible) .detail { transform: translateX(5px); }
+    & #work-accustandard summary:is(:hover,:focus-visible) .detail { transform: translateY(9px); }
+    & :is(#work-le-mans,#work-padang,#work-iron-district) summary:is(:hover,:focus-visible) .detail { transform: translateY(-5px); }
+  }
+  @supports (animation-timeline: scroll(root)) {
+    html:not([data-motion="off"]) .page-head .masthead::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 3px;
+      transform-origin: left;
+      background: var(--bi-accent);
+      animation: read-page 1ms linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  /* A named timeline keeps the scroll reference on a stationary parent. */
+  @supports (view-timeline: --scene) and (animation-range: exit) {
+    :where(html:not([data-motion="off"])) {
+      & [data-story] { view-timeline: --scene; }
+      & .drawing :is(.horizon,.weather,.birds,.lane,.warehouse,.skyline,.distance,.port-city,.port-sun) {
+        animation: drift 1ms linear both;
+        animation-timeline: --scene;
+        animation-range: contain;
+      }
+      & .horizon { --to: -18px; }
+      & .port-city { --to: -65px; }
+      & .port-sun { --to: 32px; }
+      & .weather { --to: 34px; }
+      & .birds { --to: 55px; }
+      & .lane { --to: -130px; }
+      & :is(.warehouse,.skyline,.distance) { --to: -26px; }
+
+      & .services { view-timeline: --service; }
+      & .paperwork .seal-check {
+        stroke-dasharray: 60;
+        animation: mark-record 1ms linear both;
+        animation-timeline: --service;
+        animation-range: entry 45% entry 85%;
+      }
+      & .contact { view-timeline: --port; }
+      & .harbor :is(.distant-port,.quay,.vessel,.ripples,.gulls) {
+        animation: drift 1ms linear both;
+        animation-timeline: --port;
+        animation-range: entry 30% entry 100%;
+      }
+      & .distant-port { --from: 16px; }
+      & .quay { --from: 38px; }
+      & .vessel { --from: -98px; --to: 26px; }
+      & .ripples { --from: 48px; --to: -24px; }
+      & .gulls { --from: -42px; }
+    }
+  }
+}

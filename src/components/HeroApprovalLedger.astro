@@ -5,28 +5,34 @@ import StoryIllustration from "./StoryIllustration.astro";
 
 <section id="overview" class="wrap notes" aria-label="Business software examples">
   <h1 class="sr-only">Custom software for small businesses</h1>
-  <fieldset class="story-picker" hidden>
-    <legend>Choose a story</legend>
+  <button id="motion-switch" type="button" aria-label="Motion" hidden>
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <path d="M3 8h8a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M6 16h7a3 3 0 1 1-3 3" />
+    </svg>
+    <span>Motion</span>
+  </button>
+  <nav class="story-picker" aria-label="Choose a story">
+    <span>Choose a story</span>
     {commercialSystems.map((project, index) => (
-      <label>
-        <input type="radio" name="industry" value={project.id} checked={index === 0} />
-        <span>{project.industry}</span>
-      </label>
+      <a href={`#case-${project.id}`} aria-current={index === 0 ? "true" : undefined}>{project.industry}</a>
     ))}
-  </fieldset>
-  {commercialSystems.map((project) => (
-    <article data-story={project.id} aria-labelledby={project.id + "-title"}>
-      <p class="fallback-title">{project.industry} / {project.name}</p>
+  </nav>
+  {commercialSystems.map((project, storyIndex) => (
+    <article id={"case-" + project.id} data-story={project.id} data-current={storyIndex === 0 ? "" : undefined} aria-labelledby={project.id + "-title"}>
+      <h2 tabindex="-1" id={project.id + "-title"}>{project.question}</h2>
       <div class="spread" data-step="1">
-        <div class="plate" hidden>
+        <div class="plate">
           <button type="button" class="inspect" aria-label={"View record for " + project.name} aria-expanded="false" aria-controls={project.id + "-record"}>
             <StoryIllustration projectId={project.id} />
+            <span class="plate-caption" aria-hidden="true">
+              {project.chapters.map((chapter, i) => <span hidden={i !== 0}>{chapter.record}</span>)}
+            </span>
             <span class="inspect-label"><span>View record</span><span class="toggle" aria-hidden="true"></span></span>
           </button>
-          <div id={project.id + "-record"} class="record" aria-live="polite" aria-atomic="true" hidden>
-            <span>Example record</span>
+          <div id={project.id + "-record"} class="record" hidden>
             {project.chapters.map((chapter) => (
               <div hidden>
+                <span>Example record</span>
                 <strong>{chapter.record}</strong>
                 <p>{chapter.check}</p>
                 <p>{chapter.owner} <span class="state" data-status={chapter.status}>{chapter.status}</span></p>
@@ -34,44 +40,31 @@ import StoryIllustration from "./StoryIllustration.astro";
             ))}
           </div>
         </div>
-        <div class="story-text">
-          <h2 id={project.id + "-title"}>{project.question}</h2>
-          <div class="step-info">
-            <div class="counter" aria-hidden="true">
-              <b>01</b> of {project.chapters.length}
-            </div>
-            <span>{project.name}</span>
-          </div>
-          <div aria-live="polite" aria-atomic="true">
-            {project.chapters.map((chapter, index) => (
-              <div class="chapter" id={`passage-${project.id}-${index + 1}`}>
-                <span class="record-anchor" id={`story-${project.id}-${index + 1}`} aria-hidden="true"></span>
-                <span class="sr-only">Step {index + 1} of {project.chapters.length}.</span>
-                <h3>{chapter.title}</h3>
-                <p>{chapter.text}</p>
-              </div>
-            ))}
-          </div>
-          <div class="paging">
-            <button type="button" class="button advance" hidden>
-              <span class="prompts">
-                {project.chapters.map((chapter, i) => (
-                  <span aria-hidden={i !== 0}>{chapter.next ?? "Start again"}</span>
-                ))}
-              </span>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M3 12h17m-7-7 7 7-7 7" />
-              </svg>
-            </button>
-            <a data-dossier-jump href={"#work-" + project.id}>See the project<span class="sr-only"> for {project.name}</span></a>
-          </div>
-        </div>
+        <nav class="stages" aria-label={project.name + " story steps"}>
+          {project.chapters.map((chapter, i) => (
+            <a href={`#passage-${project.id}-${i + 1}`} aria-current={i === 0 ? "step" : undefined}>{chapter.stage}</a>
+          ))}
+        </nav>
       </div>
-      <div class="stages" role="group" aria-label={project.name + " story steps"} hidden>
-        {project.chapters.map((chapter, index) => (
-          <button type="button" aria-controls={`passage-${project.id}-${index + 1}`}>
-            {chapter.stage}
-          </button>
+      <div class="trail">
+        {project.chapters.map((chapter, i) => (
+          <div class="chapter" data-current={i === 0 ? "" : undefined} id={`passage-${project.id}-${i + 1}`} tabindex="-1">
+            <span class="record-anchor" id={`story-${project.id}-${i + 1}`}></span>
+            <div class="step-info"><span>0{i+1} / 0{project.chapters.length}</span> {chapter.stage} · {project.name}</div>
+            <h3>{chapter.title}</h3>
+            <p>{chapter.text}</p>
+            <div class="paging">
+              <a class="button advance" data-dossier-jump={!chapter.next || undefined}
+                href={chapter.next ? `#passage-${project.id}-${i + 2}` : "#work-" + project.id}>
+                {chapter.next ?? "Explore " + project.name}
+                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v17m-7-7 7 7 7-7" />
+                </svg>
+              </a>
+              {i === 0 && <a data-dossier-jump href={"#work-" + project.id}>Explore {project.name}</a>}
+              {i === project.chapters.length - 1 && <a href="#overview">Choose another story</a>}
+            </div>
+          </div>
         ))}
       </div>
     </article>
@@ -80,51 +73,70 @@ import StoryIllustration from "./StoryIllustration.astro";
 
 <script>
   const notes = document.querySelector<HTMLElement>(".notes")!;
-  const picker = notes.querySelector<HTMLFieldSetElement>(".story-picker")!;
-  const choices = Array.from(picker.querySelectorAll("input"));
+  const motion = notes.querySelector<HTMLButtonElement>("#motion-switch")!;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const root = document.documentElement;
+
+  function syncMotion() {
+    const enabled = !reduced.matches && root.dataset.motion !== "off";
+    motion.hidden = reduced.matches;
+    motion.setAttribute("aria-pressed", String(enabled));
+    motion.querySelector("span")!.textContent = enabled ? "Motion on" : "Motion off";
+  }
+
+  motion.addEventListener("click", () => {
+    const setting = root.dataset.motion === "off" ? "on" : "off";
+    root.dataset.motion = setting;
+    syncMotion();
+    try {
+      localStorage.setItem("do-motion", setting);
+    } catch {
+      // The switch still works for this visit when storage is blocked.
+    }
+  });
+  reduced.addEventListener("change", syncMotion);
+  syncMotion();
+
+  const choices = notes.querySelectorAll<HTMLAnchorElement>(".story-picker a");
   const stories = Array.from(notes.querySelectorAll<HTMLElement>("[data-story]"));
+  const masthead = document.querySelector<HTMLElement>(".page-head")!;
+  const links = Array.from(masthead.querySelectorAll<HTMLAnchorElement>("a[data-section]"));
+  const sections = links.map(link => document.getElementById(link.hash.slice(1))!);
 
   function prepareStory(story: HTMLElement) {
-    const spread = story.querySelector<HTMLElement>(".spread")!;
-    const stages = story.querySelector<HTMLElement>(".stages")!;
-    const buttons = stages.querySelectorAll("button");
-    const pages = story.querySelectorAll<HTMLElement>(".chapter");
-    const anchors = Array.from(story.querySelectorAll<HTMLElement>(".record-anchor"));
-    const count = story.querySelector<HTMLElement>(".counter b")!;
-    const inspect = story.querySelector<HTMLButtonElement>(".inspect")!;
+    const scene = story.querySelector<HTMLElement>(".spread")!;
+    const stages = scene.querySelectorAll("nav a");
+    const pages = Array.from(story.querySelectorAll<HTMLElement>(".chapter"));
+    const captions = scene.querySelectorAll<HTMLElement>(".plate-caption > span");
+    const inspect = scene.querySelector<HTMLButtonElement>(".inspect")!;
     const label = inspect.querySelector<HTMLElement>(".inspect-label span")!;
-    const projectName = story.querySelector(".step-info > span")!.textContent;
-    const record = story.querySelector<HTMLElement>(".record")!;
+    const record = scene.querySelector<HTMLElement>(".record")!;
     const entries = record.querySelectorAll<HTMLElement>("div");
-    const next = story.querySelector<HTMLButtonElement>(".advance")!;
-    const prompts = next.querySelectorAll<HTMLElement>(".prompts > span");
-    let page = 0;
+    let current = -1;
+
+    function describe() {
+      inspect.setAttribute("aria-label", label.textContent + " for " + captions[current].textContent);
+    }
 
     function inspectRecord(open: boolean) {
       record.hidden = !open;
       inspect.setAttribute("aria-expanded", String(open));
       label.textContent = open ? "Close record" : "View record";
-      inspect.setAttribute("aria-label", `${label.textContent} for ${projectName}`);
+      describe();
     }
 
-    function show(index: number) {
-      page = index;
-      spread.dataset.step = String(page + 1);
-      count.textContent = String(page + 1).padStart(2, "0");
-      pages.forEach((el, i) => {
-        el.hidden = i !== page;
-        prompts[i].setAttribute("aria-hidden", String(i !== page));
-        entries[i].hidden = i !== page;
-        buttons[i].setAttribute("aria-current", i === page ? "step" : "false");
+    function show(step: number) {
+      if (current === step) return;
+      current = step;
+      scene.dataset.step = String(step + 1);
+      scene.style.setProperty("--position", String(step));
+      pages.forEach((page, i) => {
+        page.toggleAttribute("data-current", i === step);
+        captions[i].hidden = entries[i].hidden = i !== step;
+        if (i === step) stages[i].setAttribute("aria-current", "step");
+        else stages[i].removeAttribute("aria-current");
       });
-      next.classList.toggle("restart", page === pages.length - 1);
-    }
-
-    function turn(index: number) {
-      show(index);
-      if (location.hash.startsWith("#story-")) {
-        history.replaceState(history.state, "", "#" + anchors[index].id);
-      }
+      describe();
     }
 
     inspect.addEventListener("click", () => inspectRecord(record.hasAttribute("hidden")));
@@ -134,57 +146,88 @@ import StoryIllustration from "./StoryIllustration.astro";
         inspect.focus();
       }
     });
-    next.addEventListener("click", () => turn((page + 1) % pages.length));
-    buttons.forEach((button, index) => {
-      button.addEventListener("click", () => turn(index));
-    });
     show(0);
-    stages.hidden = false;
-    next.hidden = false;
-    story.querySelector<HTMLElement>(".plate")!.hidden = false;
-    return { anchors, show, inspectRecord };
+    return { scene, pages, show, inspectRecord };
   }
 
   const readers = stories.map(prepareStory);
-  function choose(index: number) {
-    choices[index].checked = true;
-    stories.forEach((story, i) => { story.hidden = i !== index; });
+  const stacked = matchMedia("(max-width: 48rem) and (min-height: 39.01rem)");
+  let active = 0;
+  let selected = -1;
+  let frame = 0;
+
+  // Read the visible chapter without changing the reader's focus, scroll or history.
+  function track() {
+    frame = 0;
+    const { pages, scene, show } = readers[active];
+    const top = Math.max(0, masthead.getBoundingClientRect().bottom);
+    const marker = top + (innerHeight - top) * .39;
+    let section = 0;
+    sections.forEach((el, i) => {
+      if (el.getBoundingClientRect().top <= marker) section = i;
+    });
+    if (innerHeight + scrollY >= root.scrollHeight - 2) section = links.length - 1;
+    if (section !== selected) {
+      selected = section;
+      links.forEach((link, i) => {
+        if (i === selected) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+
+    if (section === 0) {
+      // On a phone the pinned picture covers the top part of the reading area.
+      // Switch when most of the remaining space belongs to the new chapter.
+      const sceneBottom = scene.getBoundingClientRect().bottom;
+      const line = stacked.matches ? sceneBottom + (innerHeight - sceneBottom) * .64 : marker;
+      let step = 0;
+      pages.forEach((page, i) => {
+        if (page.getBoundingClientRect().top <= line) step = i;
+      });
+      show(step);
+    }
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(track);
   }
 
-  function followRecord() {
-    const hash = location.hash.slice(1);
-    if (!hash.startsWith("story-")) return;
-    readers.forEach((reader, index) => {
-      const chapter = reader.anchors.findIndex(el => el.id === hash);
-      if (chapter === -1) return;
-      choose(index);
-      reader.show(chapter);
+  function follow(hash: string) {
+    const target = document.getElementById(hash.slice(1));
+    const story = target?.closest<HTMLElement>("[data-story]");
+    if (!target || !story) return;
+    const index = stories.indexOf(story);
+    if (index < 0) return;
+    const switched = active !== index;
+    active = index;
+    stories.forEach((item, i) => {
+      item.toggleAttribute("data-current", i === index);
+      if (i === index) choices[i].setAttribute("aria-current", "true");
+      else choices[i].removeAttribute("aria-current");
+    });
+    const reader = readers[index];
+    if (target === story) reader.inspectRecord(false);
+    if (target.classList.contains("record-anchor")) {
       reader.inspectRecord(true);
-      const title = stories[index].querySelector("h2")!;
-      title.tabIndex = -1;
-      title.focus({ preventScroll: true });
-      stories[index].scrollIntoView({ block: "start" });
-    });
+      target.closest<HTMLElement>(".chapter")?.focus({ preventScroll: true });
+    }
+    // A hash from another case can point into an article that was hidden at load.
+    if (switched) {
+      const chapter = target.closest<HTMLElement>(".chapter");
+      (chapter ?? story.querySelector("h2")!).focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: "instant" });
+    }
+    schedule();
   }
-
-  choices.forEach((choice, index) => {
-    choice.addEventListener("change", () => {
-      choose(index);
-      if (location.hash.startsWith("#story-")) {
-        history.replaceState(history.state, "", "#overview");
-      }
-    });
-  });
-  choose(Math.max(0, choices.findIndex(choice => choice.checked)));
-  picker.hidden = false;
-  document.querySelectorAll<HTMLAnchorElement>(".records a").forEach(link => {
+  document.querySelectorAll<HTMLAnchorElement>(".records a, .story-picker a").forEach(link => {
     link.addEventListener("click", event => {
-      if (link.hash === location.hash) {
-        event.preventDefault();
-        followRecord();
-      }
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      follow(link.hash);
     });
   });
-  window.addEventListener("hashchange", followRecord);
-  followRecord();
+  window.addEventListener("hashchange", () => follow(location.hash));
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  new ResizeObserver(schedule).observe(document.body);
+  follow(location.hash);
+  track();
 </script>

@@ -1,3 +1,5 @@
+// Cloudflare runs Astro directly and skips npm's prebuild script.
+import "./scripts/sync-assets.mjs";
 import { defineConfig } from "astro/config";
 import cloudflare from "@astrojs/cloudflare";
 
@@ -11,5 +13,7 @@ export default defineConfig({
   adapter: cloudflare({
     imageService: "passthrough",
   }),
+  // The site has one main page. Send its small stylesheet with the HTML.
+  build: { inlineStylesheets: "always" },
   compressHTML: true,
 });

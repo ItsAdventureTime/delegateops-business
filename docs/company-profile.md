@@ -1,6 +1,6 @@
 # Delegate Ops Business Support Services
 
-Juan Karlo de Guzman founded Delegate Ops in the Philippines in December 2024. As Founder and Product Engineer, he worked with staff who requested purchases, approved expenses and prepared bills. He wrote the applications and managed their servers.
+Juan Karlo de Guzman founded Delegate Ops in the Philippines in December 2024. As Founder and Product Engineer, he worked directly with the people who requested purchases, approved expenses and prepared bills. He wrote the software and managed the servers.
 
 This profile covers work through August 2026.
 
@@ -14,13 +14,17 @@ PIMASCOR keeps each trip’s budget, approval, cash release and receipts with th
 
 Staff settle advances, prepare statements and allocate payments. The shipment history includes credit memos and supporting files.
 
-Planning through handover took about two weeks against a one-month schedule for this project. The [synthetic demo workspace](https://pimascor.delegateops.business) uses separate credentials and simulates email delivery.
+The project schedule allowed a month. Staff tried the prototype in the first week and reviewed fixes in the second. Planning through handover took about two weeks.
+
+The [synthetic demo workspace](https://pimascor.delegateops.business) uses sample data and separate credentials. It simulates email delivery.
 
 **Technology** · React, TypeScript, Vite, Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Cloudflare R2 and Docker Compose.
 
 ### Accustandard
 
-A distributor needs to know which lot reached a clinic. Staff scan barcodes or QR codes at receiving and record the lot, serial number and expiry date. They can trace a delivery back through the sales order, inspection and supplier purchase order. The system also handles quotations, stock adjustments and collections.
+When a clinic asks about a batch, staff can trace the delivery back to the sales order, inspection and supplier purchase order.
+
+At receiving, staff scan barcodes or QR codes and record the lot, serial number and expiry date. They also use the app for quotes, stock adjustments and collections.
 
 Some screens simulate staff roles. The QuickBooks export queue is a simulation. The case study makes no claim of medical certification.
 
@@ -28,15 +32,19 @@ Some screens simulate staff roles. The QuickBooks export queue is a simulation. 
 
 ### Le Mans Service Plus
 
-The owner approves extra work before the mechanic fits a part. The job history shows who inspected the car, which technician worked on it and what the parts cost. Staff record quality checks, billing and release.
+The owner approves extra work before the mechanic fits a part. At pickup, the advisor can show when the owner agreed to the price.
 
-The case study describes a working local application. It does not establish that public routing, external file storage or production authentication were live.
+The job history shows who inspected the car, which technician worked on it and what the parts cost. Staff record quality checks, billing and release.
+
+The case study documents a working local app. Public routing, external file storage and production sign-in remain unverified.
 
 **Technology** · Next.js, React, TypeScript, Go, PostgreSQL and `sqlc`.
 
 ### Padang ERP Lite
 
-A project manager can compare purchases and completed work with the original estimate for each work package. The records cover contracts, changes in scope, progress claims, retention, payables and project margin.
+A project manager can compare purchases and completed work with the original estimate for each work package. The progress claim shows how much the client owes now and how much they hold back as retention.
+
+The records also cover contracts, changes in scope, payables and project margin.
 
 The preview shows dashboards and read-only registers. Editing, approvals, payment posting, uploads and QuickBooks exports remain incomplete in the preview.
 
@@ -44,7 +52,9 @@ The preview shows dashboards and read-only registers. Editing, approvals, paymen
 
 ## Classroom project
 
-Juan Karlo built [Iron District](https://irondistrict.delegateops.business) free of charge for a college Information Systems class, separately from the Bridge engagement. This educational storefront demo lets students browse fitness equipment and try a cart in an installable web app hosted on Cloudflare. It takes no real orders or payments.
+Juan Karlo built [Iron District](https://irondistrict.delegateops.business) free of charge for a college Information Systems class, separately from the Bridge engagement.
+
+Students can browse fitness equipment, change quantities and review a sample order. Cloudflare hosts the installable storefront. It takes no real orders or payments.
 
 ## How the work proceeded
 

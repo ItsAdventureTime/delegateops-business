@@ -1,16 +1,41 @@
 ---
+import NextSection from "./NextSection.astro";
 const services = [
-  ["Workflow mapping", "I follow a request with your staff and document who approves it, including exceptions."],
-  ["Custom applications", "I build forms, reports and permissions around those decisions. A mechanic can propose a repair. The owner approves it."],
-  ["Automation", "An approval can alert the next person or generate a document, such as a vehicle gate pass."],
-  ["Hosting and support", "Under a maintenance agreement, I monitor the service, install updates and test backup restores."],
-  ["Technical consulting", "I compare software, plan migrations and help staff troubleshoot their workspaces remotely."],
+  ["Find where work stalls", "We follow a request that took too long. Who had it, and what did they need to move it along?"],
+  ["Build forms for each role", "I build forms and reports around each person’s job. A mechanic can add a repair to an estimate. The owner decides whether to approve it."],
+  ["Cut repeat work", "I can set up a reminder for the next person or generate a gate pass once the car is ready for release."],
+  ["Keep the software running", "With a maintenance agreement, I monitor the app, install updates and test whether I can restore your backups."],
+  ["Choose software that fits", "I can help you compare options, plan a move or troubleshoot a workspace remotely."],
 ];
 ---
 
 <section id="capabilities" class="wrap services">
-  <h2>Software and support</h2>
+  <div class="services-intro">
+    <h2>How I can help</h2>
+    <svg class="paperwork" viewBox="0 0 380 224" width="380" height="224" aria-hidden="true"
+      stroke="var(--bi-text)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <g class="receipt">
+        <path fill="var(--bi-surface)" d="M13 42h95v136l-8-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6-7 6Z"/>
+        <path stroke-width="5" d="M29 59h30m-30 63h19m24 0h18"/>
+        <path d="M29 78h32m17 0h12m-61 10h32m17 0h12m-61 10h32m17 0h12M29 109h61"/>
+        <path stroke="var(--bi-link)" stroke-width="14" stroke-dasharray="3 2 1 2 2 3" d="M29 145h61"/>
+      </g>
+      <path stroke-dasharray="3 6" d="M113 113h49m106 0h54" />
+      <path d="m132 107 6 6-6 6m153-12 6 6-6 6"/>
+      <g class="ledger-book">
+        <path d="M152 29h84l31 32v132H152Z" fill="var(--bi-link)" />
+        <path d="M236 29v32h31" fill="var(--bi-surface-alt)" />
+        <path stroke="var(--bi-on-link)" d="M170 52h35M170 63h21m-21 21h77v58h-77Zm0 18h77m-77 20h77m-19-38v57m-40-57v57"/>
+        <path stroke="var(--bi-on-link)" stroke-width="5" d="M170 161h39m15 0h23"/>
+      </g>
+      <g class="seal">
+        <circle cx="338" cy="113" r="35" fill="var(--bi-accent)"/>
+        <path d="m321 113 12 12 22-26" class="seal-check" stroke="var(--bi-on-accent)" stroke-width="6"/>
+      </g>
+    </svg>
+  </div>
   <dl>
     {services.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
   </dl>
+  <NextSection href="#method" label="How a project works" />
 </section>
