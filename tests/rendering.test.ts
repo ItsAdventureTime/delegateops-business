@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
+import { commercialSystems } from "../src/data/ledger-content";
 
 const assets = ".cloudflare/output/v1/workers/default/assets";
 const built = existsSync(join(assets, "index.html"));
@@ -38,6 +39,22 @@ describe.skipIf(!built)("Compiled website", () => {
     }
   });
 
+  it("ships the matching example and project link inside every chapter", () => {
+    const html = read("index.html").toString();
+    for (const { id, chapters } of commercialSystems) {
+      chapters.forEach((chapter, index) => {
+        const passage = html.split(`id="passage-${id}-${index + 1}"`)[1]
+          .split(/class="chapter"|<\/article>/)[0];
+        const example = passage.split('<div class="example">')[1].split("</div>")[0];
+        expect(example).not.toContain("hidden");
+        for (const value of [chapter.record, chapter.check, chapter.owner, chapter.status]) {
+          expect(example).toContain(value);
+        }
+        expect(passage).toContain(`href="#work-${id}"`);
+      });
+    }
+  });
+
   it("gives every navigation link a unique destination", () => {
     const html = read("index.html").toString();
     const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
@@ -61,13 +78,30 @@ describe.skipIf(!built)("Compiled website", () => {
     }
   });
 
-  it("keeps the initial homepage under 105 KiB with either masthead", () => {
+  it("keeps the moving mark faithful to the five shapes in the master", () => {
+    const master = readFileSync("assets/logo/logo-mark.svg", "utf8");
+    const shapes = [...master.matchAll(/ d="([^"]+)"/g)].flatMap(match => match[1].split(/ (?=M )/));
+    expect(shapes).toHaveLength(5);
+    for (const page of ["index.html", "404.html"]) {
+      const marks = read(page).toString().match(/<svg class="ledger-mark"[\s\S]*?<\/svg>/g) ?? [];
+      expect(marks).toHaveLength(page === "index.html" ? 2 : 1);
+      for (const mark of marks) {
+        expect([...mark.matchAll(/ d="([^"]+)"/g)].map(match => match[1])).toEqual(shapes);
+      }
+    }
+  });
+
+  it("keeps the homepage under 90 KiB at first load and 105 KiB with both fonts", () => {
     const html = read("index.html").toString();
     const fonts = new Set(html.match(/\/_astro\/[\w.-]+\.woff2/g));
     expect(fonts.size).toBe(2);
     const fontBytes = [...fonts].reduce((sum, font) => sum + read(font).length, 0);
     const logo = Math.max(compressed("logo/masthead.svg"), compressed("logo/masthead-compact.svg"));
     expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/);
-    expect(compressed("index.html") + fontBytes + logo).toBeLessThan(105 * 1024);
+    const earlyFonts = [...html.matchAll(/<link rel="preload" href="([^"]+\.woff2)"/g)];
+    expect(earlyFonts).toHaveLength(1);
+    const base = compressed("index.html") + logo;
+    expect(base + read(earlyFonts[0][1]).length).toBeLessThan(90 * 1024);
+    expect(base + fontBytes).toBeLessThan(105 * 1024);
   });
 });

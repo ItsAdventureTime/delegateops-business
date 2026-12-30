@@ -6,7 +6,7 @@ A business owner should be able to follow a shipment from a cash request to a cl
 
 Use the master [logo files](assets/logo/) and IBM Plex across the website, documents and demos. Keep the three bars, open channels and emerald block intact. Follow the [brand guidelines](docs/brand-guidelines.md) for sizes, clear space and editorial boundaries.
 
-- Keep the main links within reach and underline the current section. On phones, put the links in Menu and keep Contact visible. At short viewport heights, let the header and drawing scroll away to leave room for the text.
+- Keep the main links within reach and underline the current section. On phones, put the links in Menu and keep Contact visible. On landscape phones, keep the record beside the text. On short portrait screens, shrink the drawing. When there’s too little room for both, show the record inside its chapter.
 - Lead with what Delegate Ops builds and a question from daily work. Set the question beside a large illustration on sea glass. Place the decision and next action within reach of each other. Let the drawing fill the column without a frame.
 - Show four industry links. The selected story has four passages in reading order. Give each one a step count and a question that leads down the page. The final link opens the matching project.
 - Keep the drawing beside the passages on desktop and above them on phones. Put four named stops below it so readers can move in either direction. Make the drawing a button. It opens a sample record with an owner, a question and a written status. Escape closes it. Keep it open across steps so readers can compare decisions.
@@ -40,7 +40,15 @@ The dark project index uses the dark palette in either screen theme. Underline l
 
 ## Typography
 
-Use one self-hosted IBM Plex Sans variable font at 400, 600 and 700. Use the regular weight of IBM Plex Mono for annotations. Set body text at 17–20px with 1.55 line spacing. Cap prose at 68 characters per line where possible. Use tabular figures for the step count.
+Use the self-hosted IBM Plex Sans variable font for the page, including navigation and record links. Keep IBM Plex Mono inside open records and detailed lists. Set body text at 17–20px with 1.55 line spacing. Cap prose at 68 characters per line where possible. Use tabular figures for the step count.
+
+## How the mark moves
+
+Keep the wordmark and the space it occupies still. The three horizontal bars arrive 65ms apart. The emerald block follows, and the mark settles within 650ms. Hover or focus the home link to see the bars move a little to the right.
+
+The large mark in About uses the same five shapes. As it enters the screen, each piece covers a different distance. Keep the spine still and let the original gaps guide the final alignment. The illustrated panels repeat the curve of the upper bar. Square stops on the route echo the approval block.
+
+Finish with the original mark whenever motion is disabled. See [Chrome’s parallax guide](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects) for the layered movement and [W3C guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) for the controls.
 
 ## How a story moves
 
@@ -52,11 +60,9 @@ Readers can scroll, follow the next question or choose a stop. The line below th
 - The drawings have depth. As the reader moves through the story, the road moves farther than the hills. Near Contact, the ship passes the quay as the harbor comes into view. Keep the copy and controls out of these layers.
 - An open record stays open across steps. Its title, owner, review question and status must make sense without the drawing. Escape returns to the drawing.
 - Honor the device’s reduced-motion setting. Otherwise, let readers turn motion off above the story. Keep every state legible with the transitions removed.
-- Keep the four steps in reading order without JavaScript. Check direct links in both directions between steps and projects.
+- Keep all four steps and their records in reading order without JavaScript. Link to the project from every step. A shared record link should reopen the same decision.
 
 Follow [W3C guidance on in-page navigation](https://www.w3.org/WAI/tutorials/page-structure/in-page-navigation/) for jump links. Check [focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) under the header. [Chrome’s guide to scroll-driven stories](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling) explains the animation technique.
-
-The [Chrome guide to parallax](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects) covers the layering technique. The [W3C guidance on interaction animation](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) explains why readers need a way to turn it off.
 
 ## Release checks
 

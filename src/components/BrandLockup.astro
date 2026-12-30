@@ -1,12 +1,36 @@
-<picture class="brand-lockup">
-  <source media="(max-width: 540px)" srcset="/logo/masthead-compact.svg" width="142" height="25" />
-  <img src="/logo/masthead.svg" width="224" height="45" alt="Delegate Ops Business Support Services" />
-</picture>
+---
+import BrandMark from "./BrandMark.astro";
+---
+<span class="signature">
+  <picture class="brand-lockup">
+    <source media="(max-width: 540px)" srcset="/logo/masthead-compact.svg" width="142" height="25" />
+    <img src="/logo/masthead.svg" width="224" height="45" alt="Delegate Ops Business Support Services" />
+  </picture>
+  <BrandMark />
+</span>
 
 <style>
+  .signature { display: block; position: relative; }
   .brand-lockup, img { display: block; }
   img { height: auto; aspect-ratio: 460 / 92; }
+  /* Keep the original wordmark and descriptor. Overlay the moving mark in the
+     exact master coordinates, accounting for the two cropped viewBoxes. */
+  .brand-lockup { clip-path: inset(0 0 0 21%); }
+  .signature :global(.ledger-mark) {
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    left: calc(-14 / 460 * 100%);
+    width: calc(120 / 460 * 100%);
+    height: auto;
+    pointer-events: none;
+  }
   @media (max-width: 540px) {
     img { width: clamp(7.5rem, 40vw, 11rem); aspect-ratio: 392 / 68; }
+    .brand-lockup { clip-path: inset(0 0 0 18%); }
+    .signature :global(.ledger-mark) {
+      left: calc(-10 / 392 * 100%);
+      width: calc(88 / 392 * 100%);
+    }
   }
 </style>

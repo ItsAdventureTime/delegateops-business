@@ -43,6 +43,14 @@ The mark sits on a `120 × 120` coordinate grid and uses two solid colors:
 
 The rows represent studying the work, building the application and maintaining it. Preserve the gaps in single-color printing.
 
+### Motion on the website
+
+Keep the name still. Let the three bars slide toward the spine in order, then bring the emerald block into place. Leave the channels open throughout. Use the original paths and finish at the original coordinates.
+
+In About, the pieces travel different distances as the reader scrolls. The rounded edge of each illustration echoes the top of the D. The current stop on the route repeats the emerald block. Pair that color with a visible outline and the name of the stop.
+
+When motion is off, show the complete mark immediately. Use the static lockups in documents and printed material.
+
 ### Choosing the right logo file
 
 | File | When to use it | Minimum width |
@@ -78,7 +86,7 @@ Use [Field notes](../tokens/field-notes.css) for new public pages. The [brand bi
 - Set body copy in slate on cool paper. Place illustrations and the contact section on sea glass.
 - Use cobalt for actions and underline text links. Mark the active step in emerald with a thicker rule. Reserve violet for keyboard focus.
 - Always spell out Approved, Pending review or Needs revision. An illustration can use the same colors without implying a live transaction.
-- Use IBM Plex Sans for titles and body copy. Use IBM Plex Mono for figures and record labels. Keep paragraphs under 68ch when the layout allows.
+- Use IBM Plex Sans for titles, body copy and navigation. Set the step count in tabular figures. Reserve IBM Plex Mono for annotations inside records and detailed lists. Keep paragraphs under 68ch when the layout allows.
 - Avoid white glare, sepia, pure black, gradients, glows and decorative blur. Check text and controls against each actual surface, following [GOV.UK’s functional color guidance](https://design-system.service.gov.uk/styles/colour/).
 
 For printed proposals, use the clean horizontal signature and the full business name. Show scope, delivery, handover and optional support separately. Include the owner and date. Keep the statement readable in a single ink.
@@ -89,7 +97,7 @@ The print reference is Swiss Cool Platinum (`#ECEFF2`). Gallery Matte Chalk (`#E
 
 Draw the object that changes hands. A receipt, a shipment or a work order gives the reader something to follow. Label the record and put the decision in words. The illustration can show approval with a check mark, but the record must also say “Approved”.
 
-Use the same object in the small project illustration. Keep the background quieter than the foreground. Let the route below the drawing show which step the reader has reached. Limit parallax to the scenery. A reader who switches off motion should see the same decision and the same next action.
+Use the same object in the small project illustration. Keep the background quieter than the foreground. Let the route below the drawing show which step the reader has reached. Keep parallax within the artwork. Leave text and controls in place. A reader who switches off motion should see the same decision and the same next action.
 
 ## 4. Domain boundaries and demo disclosures
 

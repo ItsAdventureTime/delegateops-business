@@ -44,6 +44,23 @@
   .services-intro { position: static; }
 }
 
+/* The spine anchors the mark. The channels stay open as the bars settle. */
+@keyframes assemble {
+  from { opacity: .45; transform: translateX(12px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes confirm {
+  from { opacity: .5; transform: translateX(16px) scale(.7); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pass {
+  from { transform: translate(-34px, -6px); }
+  to { transform: translate(34px, 4px); }
+}
+@keyframes track-mark {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-3px); }
+}
 @keyframes read-page {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -67,6 +84,16 @@
   :where(html:not([data-motion="off"])) {
     scroll-behavior: smooth;
     --arrival: cubic-bezier(.16, 1, .3, 1);
+    & .signature .bar { animation: assemble .48s var(--arrival) var(--lag, 0ms) backwards; }
+    & .signature .approval { animation: confirm .46s var(--arrival) .19s backwards; }
+    & .signature .bar, & .signature .approval {
+      transition: translate .32s var(--arrival) var(--lag, 0ms);
+    }
+    & a:is(:hover,:focus-visible) .signature .bar { translate: 4px 0; }
+    & a:is(:hover,:focus-visible) .signature .approval { translate: 7px 0; }
+    & .story-picker a::after { transition: transform .24s var(--arrival); }
+    & .masthead nav a, & .next-section { transition: color .16s; }
+    & .next-section:is(:hover,:focus-visible) { color: var(--bi-accent); }
     & .drawing :is(.machine,.tyre,.lift,.car,.hood,.parcel,.load,.scan,.floor) {
       transition: transform .55s var(--arrival), opacity .24s ease;
     }
@@ -85,11 +112,18 @@
     & details[open] > summary .toggle::after, & .inspect[aria-expanded="true"] .toggle::after { display: block; transform: rotate(0); }
     & .button, & .story-picker a, & .project-name { transition: color .14s, background-color .14s, border-color .14s; }
     & .project-mark .detail { transition: transform .32s var(--arrival); }
+    & .projects .project-mark { transition: translate .3s var(--arrival); }
+    & .projects summary:is(:hover,:focus-visible) .project-mark { translate: .25rem 0; }
     & #work-pimascor summary:is(:hover,:focus-visible) .detail { transform: translateX(5px); }
     & #work-accustandard summary:is(:hover,:focus-visible) .detail { transform: translateY(9px); }
     & :is(#work-le-mans,#work-padang,#work-iron-district) summary:is(:hover,:focus-visible) .detail { transform: translateY(-5px); }
   }
   @supports (animation-timeline: scroll(root)) {
+    html:not([data-motion="off"]) .page-head .ledger-mark {
+      animation: track-mark 1ms linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
     html:not([data-motion="off"]) .page-head .masthead::after {
       content: "";
       position: absolute;
@@ -100,6 +134,15 @@
       animation: read-page 1ms linear both;
       animation-timeline: scroll(root);
     }
+  }
+  /* Older engines can still show depth at each stop without a scroll handler. */
+  @supports not ((view-timeline: --scene) and (animation-range: exit)) {
+    :where(html:not([data-motion="off"])) .drawing :is(.horizon,.weather,.lane,.warehouse,.skyline) {
+      transform: translateX(calc(var(--position, 0) * var(--shift, -5px)));
+      transition: transform .55s var(--arrival);
+    }
+    .drawing .weather { --shift: 10px; }
+    .drawing .lane { --shift: -40px; }
   }
   /* A named timeline keeps the scroll reference on a stationary parent. */
   @supports (view-timeline: --scene) and (animation-range: exit) {
@@ -119,6 +162,36 @@
       & :is(.warehouse,.skyline,.distance) { --to: -26px; }
 
       & .services { view-timeline: --service; }
+      & .paperwork :is(.receipt,.ledger-book), & .handoff .transfer {
+        animation: pass 1ms linear both;
+        animation-timeline: --service;
+        animation-range: entry 20% entry 85%;
+      }
+      & .paperwork .receipt { animation-name: drift; --from: -12px; }
+      & .paperwork .ledger-book { animation-name: drift; --from: 10px; }
+      & .process { view-timeline: --handover; }
+      & .handoff .transfer {
+        animation-timeline: --handover;
+        animation-range: entry 15% cover 82%;
+      }
+      & .handoff .signoff {
+        animation: confirm 1ms var(--arrival) both;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation-timeline: --handover;
+        animation-range: entry 50% entry 90%;
+      }
+      & .founder { view-timeline: --founder; }
+      & .founder .bar, & .founder .approval {
+        animation: drift 1ms var(--arrival) both;
+        animation-timeline: --founder;
+        animation-range: entry 25% cover 48%;
+        transform-box: view-box;
+      }
+      & .founder .upper { --from: 23px; }
+      & .founder .middle { --from: 12px; }
+      & .founder .lower { --from: 32px; }
+      & .founder .approval { --from: 40px; }
       & .paperwork .seal-check {
         stroke-dasharray: 60;
         animation: mark-record 1ms linear both;

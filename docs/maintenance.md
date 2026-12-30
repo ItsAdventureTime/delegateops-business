@@ -50,9 +50,9 @@ Before publishing, read the [writing guide](brand-guidelines.md#writing-for-a-qu
 
 Keep each chapter’s stage, owner, decision and record together. Keep the IDs stable. For example, [the third logistics step](https://delegateops.business/#story-pimascor-3) opens the expense record. Readers can change steps with the record open or press Escape to return to the illustration.
 
-[HeroApprovalLedger.astro](../src/components/HeroApprovalLedger.astro) renders all four passages for each industry. The question links point to `#passage-…`. Links from the projects use `#story-…` to open the matching record. The browser handles scrolling and history. Scrolling by hand only updates the drawing and the highlighted links.
+[HeroApprovalLedger.astro](../src/components/HeroApprovalLedger.astro) renders all four passages for each industry. The question links point to `#passage-…` while the drawing is visible. Open a record and they switch to `#story-…`. Sharing that address lets a reader reopen the same record. Closing it restores the passage address. The browser handles scrolling and history. Scrolling by hand only updates the drawing and the highlighted links.
 
-If you reorder sections, update the links in [HeaderLedger.astro](../src/components/HeaderLedger.astro) and the [next section links](../src/components/NextSection.astro) in the affected sections. Keep the header links in page order. Without JavaScript all four stories appear in full.
+If you reorder sections, update the links in [HeaderLedger.astro](../src/components/HeaderLedger.astro) and the [next section links](../src/components/NextSection.astro) in the affected sections. Keep the header links in page order. Without JavaScript all four stories appear in full, with each example below its explanation. The same example supplies the interactive preview.
 
 ## Change the layout or artwork
 
@@ -66,9 +66,13 @@ If you reorder sections, update the links in [HeaderLedger.astro](../src/compone
 | Update the small project drawings | [ProjectMark.astro](../src/components/ProjectMark.astro) |
 | Change the port shown below Contact and on the [404 page](../src/pages/404.astro) | [Harbor.astro](../src/components/Harbor.astro) |
 
-The final position of a truck, lift or crane comes from `data-step` in the layout stylesheet. [motion.css](../src/styles/motion.css) handles transitions and scroll effects. Browsers without [view timelines](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-timeline) show still scenery.
+[HeroApprovalLedger.astro](../src/components/HeroApprovalLedger.astro) measures section and chapter positions when the layout changes. During a scroll it compares the current position with those measurements. After changing the layout, expand a project, resize the window and try the route links again. Check that the picture matches the step you’re reading.
+
+The final position of a truck, lift or crane comes from `data-step` in the layout stylesheet. [motion.css](../src/styles/motion.css) handles transitions and scroll effects. Browsers without [view timelines](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-timeline) move the scenery at each stop. Motion off keeps it still.
 
 Edit the [source logos](../assets/logo/) and check the [design rules](../DESIGN.md). Astro loads [sync-assets.mjs](../scripts/sync-assets.mjs) when it reads the project configuration. The script copies the public artwork and produces two transparent mastheads with light and dark colors. Run `npm run sync:assets` to refresh them separately.
+
+[BrandLockup.astro](../src/components/BrandLockup.astro) keeps the lettering from those files. [BrandMark.astro](../src/components/BrandMark.astro) reads the original mark at build time so the bars and approval block can move independently. If the artwork changes, check the five shapes in the rendering test and compare both headers with the originals at 540px and 541px.
 
 Open [brand-bible.html](brand-bible.html) from your checkout so its relative links work. Keep the [README screenshot](homepage.png) up to date when the opening story changes. It shows the light theme at 1440 × 836 and stays out of the public assets.
 
@@ -78,12 +82,15 @@ Try the following checks with a keyboard and on a narrow screen.
 
 1. Scroll from Budget to Approval. The gate should lift, the truck should move and Approval should become the current stop. Go back with the Budget link and try **Who approves it?**.
 2. Open the record, advance to Receipts and press Escape. Choose Billing and follow the project link. Return through Expense reconciliation. Check Back and Forward.
-3. Switch motion off and reload. The browser saves this preference under `do-motion` when local storage is available. Scroll down to Contact and check that the ship stays still.
+3. Focus the home link and check that the bars move while the name stays still. Scroll to About and check that the pieces settle into the original mark. Switch motion off and reload. The browser saves your choice under `do-motion` when local storage is available. Scroll down to Contact and check that the ship stays still.
 4. With system reduced motion enabled, check that the switch disappears. The full story and project links should still work.
 5. On a phone, open Menu and choose Services. Follow the links through Process and About to Contact. Try the same route using only the keyboard. Make sure the header and the drawing leave the focused link visible.
+6. At 812 × 375, open [Stock hold](https://delegateops.business/#story-accustandard-3). Check that the record sits beside the third step. Advance to Dispatch and reload. The delivery record should still be open.
+7. At 320 × 560, open [Expense reconciliation](https://delegateops.business/#story-pimascor-3). Check the record above the passage. At 320 × 480 it should appear inside the passage instead.
+8. Press Tab on the last link in Menu. Check that the menu closes and the theme button has focus. Press Escape in the open menu to return to the Menu button.
 5. Check both demo labels and the limits shown above their links.
 
-Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
+Check [W3C’s sticky content example](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110.html) and [disclosure navigation pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) when changing the header. Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
 
 ## Contact verification
 

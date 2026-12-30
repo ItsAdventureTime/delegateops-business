@@ -30,6 +30,7 @@ const destinations = [
 <script>
   const menu = document.querySelector<HTMLButtonElement>("#jump-menu")!;
   const header = menu.closest("header")!;
+  const navigation = document.getElementById("page-links")!;
   menu.hidden = false;
   function closeMenu() {
     menu.setAttribute("aria-expanded", "false");
@@ -41,7 +42,8 @@ const destinations = [
     if (!menu.contains(event.target as Node)) closeMenu();
   });
   header.addEventListener("focusout", event => {
-    if (!header.contains(event.relatedTarget as Node | null)) closeMenu();
+    const next = event.relatedTarget;
+    if (next instanceof Node && !menu.contains(next) && !navigation.contains(next)) closeMenu();
   });
   header.addEventListener("keydown", event => {
     if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {

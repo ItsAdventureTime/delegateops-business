@@ -4,7 +4,9 @@
 
 **What did that shipment cost?** Follow one trip from the first cash request to the client’s bill. Scroll or choose **Who approves it?** to follow the truck through the port gate. Open the drawing at any stop to see the record the team uses.
 
-You can jump straight to a step on the route. The last step opens the project. From there, follow the links to services, the handover process and contact details. On a phone, use **Menu** to skip ahead.
+Jump to any stop or open the project from any step. To share a decision, open its record and copy the address from your browser. From there, follow the links to services, the handover process and contact details. On a phone, use **Menu** to skip ahead.
+
+The square that marks your place on the route comes from the logo. Prefer a still page? Choose **Motion off** above the story. If your device already requests reduced motion, the site follows that setting.
 
 [![A truck waits at the port gate above four stops from Budget to Billing](docs/homepage.png)](https://delegateops.business/#overview)
 

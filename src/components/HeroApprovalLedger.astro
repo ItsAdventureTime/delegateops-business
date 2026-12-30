@@ -1,6 +1,12 @@
 ---
 import { commercialSystems } from "../data/ledger-content";
 import StoryIllustration from "./StoryIllustration.astro";
+
+// Each question ends in a two-word phrase, such as “shipment cost?”.
+function headline(question: string) {
+  const words = question.split(" ");
+  return [words.slice(0, -2).join(" ") + " ", words.slice(-2).join(" ")];
+}
 ---
 
 <section id="overview" class="wrap notes" aria-label="Business software examples">
@@ -19,7 +25,7 @@ import StoryIllustration from "./StoryIllustration.astro";
   </nav>
   {commercialSystems.map((project, storyIndex) => (
     <article id={"case-" + project.id} data-story={project.id} data-current={storyIndex === 0 ? "" : undefined} aria-labelledby={project.id + "-title"}>
-      <h2 tabindex="-1" id={project.id + "-title"}>{project.question}</h2>
+      <h2 tabindex="-1" id={project.id + "-title"}>{headline(project.question).map((part, i) => i ? <em>{part}</em> : part)}</h2>
       <div class="spread" data-step="1">
         <div class="plate">
           <button type="button" class="inspect" aria-label={"View record for " + project.name} aria-expanded="false" aria-controls={project.id + "-record"}>
@@ -29,16 +35,7 @@ import StoryIllustration from "./StoryIllustration.astro";
             </span>
             <span class="inspect-label"><span>View record</span><span class="toggle" aria-hidden="true"></span></span>
           </button>
-          <div id={project.id + "-record"} class="record" hidden>
-            {project.chapters.map((chapter) => (
-              <div hidden>
-                <span>Example record</span>
-                <strong>{chapter.record}</strong>
-                <p>{chapter.check}</p>
-                <p>{chapter.owner} <span class="state" data-status={chapter.status}>{chapter.status}</span></p>
-              </div>
-            ))}
-          </div>
+          <div id={project.id + "-record"} class="record" aria-live="polite" aria-atomic="true" hidden></div>
         </div>
         <nav class="stages" aria-label={project.name + " story steps"}>
           {project.chapters.map((chapter, i) => (
@@ -53,6 +50,12 @@ import StoryIllustration from "./StoryIllustration.astro";
             <div class="step-info"><span>0{i+1} / 0{project.chapters.length}</span> {chapter.stage} · {project.name}</div>
             <h3>{chapter.title}</h3>
             <p>{chapter.text}</p>
+            <div class="example">
+              <span>Example record</span>
+              <strong>{chapter.record}</strong>
+              <p>{chapter.check}</p>
+              <p>{chapter.owner} <span class="state" data-status={chapter.status}>{chapter.status}</span></p>
+            </div>
             <div class="paging">
               <a class="button advance" data-dossier-jump={!chapter.next || undefined}
                 href={chapter.next ? `#passage-${project.id}-${i + 2}` : "#work-" + project.id}>
@@ -61,7 +64,7 @@ import StoryIllustration from "./StoryIllustration.astro";
                   <path d="M12 3v17m-7-7 7 7 7-7" />
                 </svg>
               </a>
-              {i === 0 && <a data-dossier-jump href={"#work-" + project.id}>Explore {project.name}</a>}
+              {chapter.next && <a data-dossier-jump href={"#work-" + project.id}>Explore {project.name}</a>}
               {i === project.chapters.length - 1 && <a href="#overview">Choose another story</a>}
             </div>
           </div>
@@ -106,19 +109,30 @@ import StoryIllustration from "./StoryIllustration.astro";
   function prepareStory(story: HTMLElement) {
     const scene = story.querySelector<HTMLElement>(".spread")!;
     const stages = scene.querySelectorAll("nav a");
+    const stepLinks = story.querySelectorAll<HTMLAnchorElement>('a[href^="#passage-"]');
     const pages = Array.from(story.querySelectorAll<HTMLElement>(".chapter"));
     const captions = scene.querySelectorAll<HTMLElement>(".plate-caption > span");
     const inspect = scene.querySelector<HTMLButtonElement>(".inspect")!;
     const label = inspect.querySelector<HTMLElement>(".inspect-label span")!;
     const record = scene.querySelector<HTMLElement>(".record")!;
-    const entries = record.querySelectorAll<HTMLElement>("div");
+    // Each chapter owns its record. Only the open preview needs a copy.
+    const entries = story.querySelectorAll<HTMLElement>(".chapter > .example");
     let current = -1;
 
     function describe() {
       inspect.setAttribute("aria-label", label.textContent + " for " + captions[current].textContent);
     }
 
-    function inspectRecord(open: boolean) {
+    function inspectRecord(open: boolean, updateAddress = false) {
+      if (open === !record.hidden) return;
+      // Keep native link behavior, including Back and opening a stop in another tab.
+      const prefix = open ? "#story-" : "#passage-";
+      for (const link of stepLinks) link.hash = link.hash.replace(/^#(story|passage)-/, prefix);
+      if (updateAddress) {
+        const hash = prefix + pages[current].id.slice("passage-".length);
+        history.replaceState(history.state, "", hash);
+      }
+      if (open) record.replaceChildren(entries[current].cloneNode(true));
       record.hidden = !open;
       inspect.setAttribute("aria-expanded", String(open));
       label.textContent = open ? "Close record" : "View record";
@@ -128,22 +142,23 @@ import StoryIllustration from "./StoryIllustration.astro";
     function show(step: number) {
       if (current === step) return;
       current = step;
+      if (!record.hidden) record.replaceChildren(entries[step].cloneNode(true));
       scene.dataset.step = String(step + 1);
       scene.style.setProperty("--position", String(step));
       pages.forEach((page, i) => {
         page.toggleAttribute("data-current", i === step);
-        captions[i].hidden = entries[i].hidden = i !== step;
+        captions[i].hidden = i !== step;
         if (i === step) stages[i].setAttribute("aria-current", "step");
         else stages[i].removeAttribute("aria-current");
       });
       describe();
     }
 
-    inspect.addEventListener("click", () => inspectRecord(record.hasAttribute("hidden")));
+    inspect.addEventListener("click", () => inspectRecord(record.hasAttribute("hidden"), true));
     story.addEventListener("keydown", event => {
       if (event.key === "Escape" && !record.hidden) {
-        inspectRecord(false);
-        inspect.focus();
+        inspectRecord(false, true);
+        inspect.focus({ preventScroll: true });
       }
     });
     show(0);
@@ -151,47 +166,66 @@ import StoryIllustration from "./StoryIllustration.astro";
   }
 
   const readers = stories.map(prepareStory);
-  const stacked = matchMedia("(max-width: 48rem) and (min-height: 39.01rem)");
   let active = 0;
   let selected = -1;
   let frame = 0;
 
-  // Read the visible chapter without changing the reader's focus, scroll or history.
+  // Cache document coordinates, not viewport positions. Reading every heading
+  // while scrolling used to force a layout after updating the navigation.
+  let sectionTops: number[] = [];
+  let chapterTops: number[] = [];
+  let sectionLine = 0;
+  let chapterLine = 0;
+  let end = 0;
+  let dirty = true;
+
+  function measure() {
+    const y = scrollY;
+    const top = (el: HTMLElement) => el.getBoundingClientRect().top + y;
+    const { pages, scene } = readers[active];
+    const bar = getComputedStyle(masthead).position === "sticky" ? masthead.offsetHeight : 0;
+    const height = innerHeight;
+    sectionTops = sections.map(top);
+    chapterTops = pages.map(top);
+    sectionLine = bar + (height - bar) * .39;
+    chapterLine = sectionLine;
+    // CSS owns the breakpoints. Only a pinned scene above the text covers it.
+    if (getComputedStyle(scene).position === "sticky" &&
+        getComputedStyle(stories[active]).display === "block") {
+      const bottom = bar + scene.offsetHeight;
+      chapterLine = bottom + (height - bottom) * .64;
+    }
+    end = root.scrollHeight - height - 2;
+    dirty = false;
+  }
+
+  function current(tops: number[], line: number) {
+    let i = tops.length - 1;
+    while (i > 0 && tops[i] > line) i--;
+    return i;
+  }
+
   function track() {
     frame = 0;
-    const { pages, scene, show } = readers[active];
-    const top = Math.max(0, masthead.getBoundingClientRect().bottom);
-    const marker = top + (innerHeight - top) * .39;
-    let section = 0;
-    sections.forEach((el, i) => {
-      if (el.getBoundingClientRect().top <= marker) section = i;
-    });
-    if (innerHeight + scrollY >= root.scrollHeight - 2) section = links.length - 1;
+    if (dirty) measure();
+    const y = scrollY;
+    const section = y >= end ? links.length - 1 : current(sectionTops, y + sectionLine);
     if (section !== selected) {
+      if (selected >= 0) links[selected].removeAttribute("aria-current");
       selected = section;
-      links.forEach((link, i) => {
-        if (i === selected) link.setAttribute("aria-current", "location");
-        else link.removeAttribute("aria-current");
-      });
+      links[selected].setAttribute("aria-current", "location");
     }
-
-    if (section === 0) {
-      // On a phone the pinned picture covers the top part of the reading area.
-      // Switch when most of the remaining space belongs to the new chapter.
-      const sceneBottom = scene.getBoundingClientRect().bottom;
-      const line = stacked.matches ? sceneBottom + (innerHeight - sceneBottom) * .64 : marker;
-      let step = 0;
-      pages.forEach((page, i) => {
-        if (page.getBoundingClientRect().top <= line) step = i;
-      });
-      show(step);
-    }
+    if (section === 0) readers[active].show(current(chapterTops, y + chapterLine));
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(track);
   }
+  function invalidate() {
+    dirty = true;
+    schedule();
+  }
 
-  function follow(hash: string) {
+  function follow(hash: string, initial = false) {
     const target = document.getElementById(hash.slice(1));
     const story = target?.closest<HTMLElement>("[data-story]");
     if (!target || !story) return;
@@ -205,18 +239,19 @@ import StoryIllustration from "./StoryIllustration.astro";
       else choices[i].removeAttribute("aria-current");
     });
     const reader = readers[index];
-    if (target === story) reader.inspectRecord(false);
-    if (target.classList.contains("record-anchor")) {
-      reader.inspectRecord(true);
-      target.closest<HTMLElement>(".chapter")?.focus({ preventScroll: true });
+    const chapter = target.closest<HTMLElement>(".chapter");
+    const recordLink = target.classList.contains("record-anchor");
+    if (initial || switched) {
+      // Land on a shared step before tracking scroll. Otherwise a smooth page
+      // load can briefly show and announce records from earlier chapters.
+      reader.show(chapter ? reader.pages.indexOf(chapter) : 0);
     }
-    // A hash from another case can point into an article that was hidden at load.
-    if (switched) {
-      const chapter = target.closest<HTMLElement>(".chapter");
+    reader.inspectRecord(recordLink);
+    if (recordLink || switched) {
       (chapter ?? story.querySelector("h2")!).focus({ preventScroll: true });
-      target.scrollIntoView({ behavior: "instant" });
     }
-    schedule();
+    if (initial || switched) target.scrollIntoView({ behavior: "instant" });
+    invalidate();
   }
   document.querySelectorAll<HTMLAnchorElement>(".records a, .story-picker a").forEach(link => {
     link.addEventListener("click", event => {
@@ -226,8 +261,13 @@ import StoryIllustration from "./StoryIllustration.astro";
   });
   window.addEventListener("hashchange", () => follow(location.hash));
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
-  new ResizeObserver(schedule).observe(document.body);
-  follow(location.hash);
-  track();
+  window.addEventListener("resize", invalidate);
+  const observer = new ResizeObserver(invalidate);
+  for (const region of [document.body, masthead, ...sections]) observer.observe(region);
+  for (const { scene, pages } of readers) {
+    observer.observe(scene);
+    pages.forEach(page => observer.observe(page));
+  }
+  follow(location.hash, true);
+  invalidate();
 </script>
