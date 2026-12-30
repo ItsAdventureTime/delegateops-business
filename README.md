@@ -1,5 +1,7 @@
 # Delegate Ops Business Support Services
 
+I build custom websites and web apps. I welcome projects from businesses worldwide.
+
 [Visit the website](https://delegateops.business/) · [Explore the projects](https://delegateops.business/#work) · [Run a local copy](docs/maintenance.md#run-a-local-copy)
 
 **What did that shipment cost?** Follow one trip from the first cash request to the client’s bill. Scroll or choose **Who approves it?** to follow the truck through the port gate. Open the drawing at any stop to see the record the team uses.

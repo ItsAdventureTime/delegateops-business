@@ -114,7 +114,7 @@ describe("Brand, privacy, and hard-ban guardrails", () => {
     const builtFiles = collectFiles(scanRoot, [".html", ".js", ".mjs", ".css"]);
     expect(builtFiles.length).toBeGreaterThan(0);
 
-    let sawPhilippines = false;
+    let sawFoundingHistory = false;
     let sawSyntheticBadge = false;
     let sawEducationalBadge = false;
 
@@ -135,7 +135,10 @@ describe("Brand, privacy, and hard-ban guardrails", () => {
       );
 
       if (file.endsWith(".html")) {
-        if (content.includes("Philippines")) sawPhilippines = true;
+        if (content.includes("started Delegate Ops in the Philippines")) sawFoundingHistory = true;
+        const marketing = content.match(/<title>.*?<\/title>|<meta\b[^>]*>|<header\b[^>]*>.*?<\/header>|<h1\b[^>]*>.*?<\/h1>/gis);
+        expect((marketing ?? []).join(" ")).not.toMatch(/Philippines|Philippine businesses/i);
+        expect(content).not.toContain('"areaServed":"PH"');
         if (content.includes("Synthetic demo workspace"))
           sawSyntheticBadge = true;
         if (content.includes("Educational storefront demo"))
@@ -143,7 +146,7 @@ describe("Brand, privacy, and hard-ban guardrails", () => {
       }
     }
 
-    expect(sawPhilippines).toBe(true);
+    expect(sawFoundingHistory).toBe(true);
     expect(sawSyntheticBadge).toBe(true);
     expect(sawEducationalBadge).toBe(true);
   });

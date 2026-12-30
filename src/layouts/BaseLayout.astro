@@ -4,6 +4,7 @@ import "@fontsource/ibm-plex-mono/latin-400.css";
 import "../../tokens/field-notes.css";
 import "../styles/ledger.css";
 import "../styles/motion.css";
+import ChartBackdrop from "../components/ChartBackdrop.astro";
 
 interface Props {
   title?: string;
@@ -12,8 +13,8 @@ interface Props {
 }
 
 const {
-  title = "Delegate Ops | Custom software for small businesses in the Philippines",
-  description = "What did that shipment cost? Who approved the extra repair? Explore four small business software projects by Juan Karlo de Guzman in the Philippines.",
+  title = "Delegate Ops | Custom websites and web apps",
+  description = "Juan Karlo de Guzman builds websites and web apps for businesses. See how four teams track shipments, medical supplies, repairs and construction costs.",
   canonicalPath = "/",
 } = Astro.props;
 
@@ -92,6 +93,7 @@ const orgSchema = {
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   </head>
   <body>
+    <ChartBackdrop />
     <a class="skip-link" href="#main-ledger">Skip to main content</a>
     <slot />
   </body>

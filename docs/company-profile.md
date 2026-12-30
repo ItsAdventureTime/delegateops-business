@@ -1,5 +1,7 @@
 # Delegate Ops Business Support Services
 
+Delegate Ops builds custom websites and web apps and welcomes inquiries from businesses worldwide.
+
 Juan Karlo de Guzman founded Delegate Ops in the Philippines in December 2024. As Founder and Product Engineer, he worked directly with the people who requested purchases, approved expenses and prepared bills. He wrote the software and managed the servers.
 
 This profile covers work through August 2026.

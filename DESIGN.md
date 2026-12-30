@@ -13,6 +13,12 @@ Use the master [logo files](assets/logo/) and IBM Plex across the website, docum
 - Link each example to its project. Put the industry and purpose in the closed summary. Put implementation details and limits inside, with the disclosure before each demo link. Separate the college project from commercial work.
 - End each section with a link to the next one. Group services by task. Distinguish client responsibilities from maintenance. Close with the founder and a verified email reveal. Keep the same navigation choices on the error page where applicable.
 
+## The chart behind the stories
+
+Two banks of depth contours frame the page. A dashed route leads from a paper plane to a compass. The chart is fictional. It connects the stories to the port scene without suggesting a service area. Keep the business location in the founding story and address, away from the service heading and search previews.
+
+The chart is anchored to the small viewport, so a phone's browser bars do not resize it as the reader starts scrolling. The two banks move in opposite directions throughout the page and reverse with the scroll; the plane follows the dashed route and the compass turns a quarter turn over the page. The route dashes travel gently while motion is enabled. Choosing a story shifts the banks as a new course is selected, whether by touch, keyboard or pointer. Projects, Process and Contact use solid paper so readers can focus on details. With reduced motion or Motion off, the chart scrolls away with the opening scene. Hide it in print and forced colors.
+
 ## Screen palette
 
 [tokens/field-notes.css](tokens/field-notes.css) supplies the public website and [brand bible](docs/brand-bible.html). Ratios below compare text against the page in each theme. Test other pairings separately. Dividers carry no information on their own.
@@ -48,6 +54,8 @@ Keep the wordmark and the space it occupies still. The three horizontal bars arr
 
 The large mark in About uses the same five shapes. As it enters the screen, each piece covers a different distance. Keep the spine still and let the original gaps guide the final alignment. The illustrated panels repeat the curve of the upper bar. Square stops on the route echo the approval block.
 
+At the port, the check appears on the shipment label, the signal changes and the barrier lifts. The truck starts moving after the gate begins to clear. Keep the check and the raised arm visible with motion off. The distant hills move less than the harbor buildings, and the lane markings move fastest.
+
 Finish with the original mark whenever motion is disabled. See [Chrome’s parallax guide](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects) for the layered movement and [W3C guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) for the controls.
 
 ## How a story moves
@@ -56,10 +64,14 @@ As readers reach Approval, the gate lifts and the truck moves forward. A check a
 
 Readers can scroll, follow the next question or choose a stop. The line below the drawing marks their progress through the story. The line under the header tracks the whole page in browsers that support scroll timelines. Keep both clear of keyboard focus.
 
+The layout expands to 100rem. Give the illustration just over half the available width on desktop and keep passage text within 43ch. On short laptops, tighten the space above the question so the route stays visible. On phones and portrait tablets, size the scene against both the width and the [small viewport height](https://web.dev/blog/viewport-units) so the browser toolbar has room.
+
 - Give the equipment 550ms to settle. Use 340ms for the step marker and 240ms or less for content changes. A reader can interrupt any transition.
 - The drawings have depth. As the reader moves through the story, the road moves farther than the hills. Near Contact, the ship passes the quay as the harbor comes into view. Keep the copy and controls out of these layers.
 - An open record stays open across steps. Its title, owner, review question and status must make sense without the drawing. Escape returns to the drawing.
 - Honor the device’s reduced-motion setting. Otherwise, let readers turn motion off above the story. Keep every state legible with the transitions removed.
+- The current chapter has a rust or apricot marker. The others stay muted. Opening a record brings the paperwork in from the left. Closing it restores the same scene and stage.
+- On the Services illustration, the receipt, ledger and seal approach at different speeds. The next-section link gathers them toward the handoff. Opening a Process disclosure moves its document and signoff; opening an About disclosure shifts the mark. Project marks respond when their details open, and the harbor vessel moves when the email control is focused or the address is revealed. The story drawing also responds to focus or hover without moving the button. These responses work with the existing touch and keyboard controls; keep text and hit areas still. Follow [Chrome’s parallax guidance](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects) and use native scroll timelines for depth.
 - Keep all four steps and their records in reading order without JavaScript. Link to the project from every step. A shared record link should reopen the same decision.
 
 Follow [W3C guidance on in-page navigation](https://www.w3.org/WAI/tutorials/page-structure/in-page-navigation/) for jump links. Check [focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) under the header. [Chrome’s guide to scroll-driven stories](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling) explains the animation technique.

@@ -23,7 +23,7 @@ describe.skipIf(!built)("Compiled website", () => {
 
   it("selects the shipment and its first chapter before scripts run", () => {
     const html = read("index.html").toString();
-    expect(html).toContain('<h1 class="service-title">Custom software for small businesses</h1>');
+    expect(html).toContain('<h1 class="service-title">Custom websites and web apps</h1>');
     const selected = html.match(/<article\b[^>]*\bdata-current\b[^>]*>/g) ?? [];
     expect(selected).toHaveLength(1);
     expect(selected[0]).toContain('data-story="pimascor"');
@@ -116,7 +116,9 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/);
     const earlyFonts = [...html.matchAll(/<link rel="preload" href="([^"]+\.woff2)"/g)];
     expect(earlyFonts).toHaveLength(1);
-    const base = compressed("index.html") + logo;
+    const scripts = new Set(html.match(/\/_astro\/[\w.-]+\.js\b/g));
+    const scriptBytes = [...scripts].reduce((sum, path) => sum + compressed(path), 0);
+    const base = compressed("index.html") + logo + compressed("logo/field-notes.svg") + scriptBytes;
     expect(base + read(earlyFonts[0][1]).length).toBeLessThan(90 * 1024);
     expect(base + fontBytes).toBeLessThan(105 * 1024);
   });

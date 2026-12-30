@@ -17,7 +17,7 @@ function headline(question: string) {
 ---
 
 <section id="overview" class="wrap notes" aria-label="Business software examples">
-  <h1 class="service-title">Custom software for small businesses</h1>
+  <h1 class="service-title">Custom websites and web apps</h1>
   <div class="story-controls">
     <button id="motion-switch" type="button" aria-label="Motion" hidden>
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -209,13 +209,17 @@ function headline(question: string) {
     sectionTops = sections.map(top);
     chapterTops = pages.map(top);
     sectionLine = bar + (height - bar) * .39;
-    chapterLine = sectionLine;
+    let readingTop = bar;
+    let fraction = .39;
     // CSS owns the breakpoints. Only a pinned scene above the text covers it.
     if (getComputedStyle(scene).position === "sticky" &&
         getComputedStyle(stories[active]).display === "block") {
-      const bottom = bar + scene.offsetHeight;
-      chapterLine = bottom + (height - bottom) * .64;
+      readingTop += scene.offsetHeight;
+      fraction = .64;
     }
+    // A tall viewport can show two stops. Keep a link to the first one selected.
+    const spacing = Math.min(...chapterTops.slice(1).map((top, i) => top - chapterTops[i]));
+    chapterLine = readingTop + Math.min((height - readingTop) * fraction, spacing * .85);
     end = root.scrollHeight - height - 2;
     dirty = false;
   }
@@ -254,6 +258,7 @@ function headline(question: string) {
     if (index < 0) return;
     const switched = active !== index;
     active = index;
+    document.querySelector<HTMLElement>(".chart")?.style.setProperty("--story-offset", `${index * 6}px`);
     stories.forEach((item, i) => {
       item.toggleAttribute("data-current", i === index);
       if (i === index) choices[i].setAttribute("aria-current", "true");

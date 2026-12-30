@@ -10,7 +10,7 @@ const wheelId = `wheel-${projectId}`;
 <svg class="drawing" viewBox="0 0 560 270" width="560" height="270" fill="none"
   stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
   aria-hidden="true" focusable="false">
-  <defs>
+  {(projectId === "pimascor" || projectId === "le-mans") && <defs>
     <g id={wheelId}>
       <circle r="22" fill="currentColor" />
       <circle r="14" fill="var(--paper)" />
@@ -18,25 +18,26 @@ const wheelId = `wheel-${projectId}`;
       {[0, 60, 120, 180, 240, 300].map(angle =>
         <circle transform={`rotate(${angle})`} cy="10" r="1.25" stroke="none" fill="currentColor" />)}
     </g>
-  </defs>
-  {["pimascor", "padang"].includes(projectId) && (
-    <g class="port-sun">
-      <circle class="sun" cx="404" cy="55" r="60" stroke="none" />
-      <circle class="lunar-shadow" cx="426" cy="34" r="56" stroke="none" />
-      <path class="sun-lines" d="M349 79h110m-105 9h100m-92 9h84m-73 9h62" stroke-width="3" />
-      <path class="stars" d="M101 15h7m-3.5-3.5v7M318 27h8m-4-4v8M489 46h6m-3-3v6M187 3h3M65 52h3M284 10h3M484 13h3" />
-    </g>
-  )}
-  <g stroke="none" class="horizon">
-    <path d="M-140 244V133l60-11 35 3 64-30 38 6 75-25 39 5 82-27 33 11 28-4 122 58 66-21 39 8 40-31 99 18v151Z" />
-    <path d="M-140 244V94l79 27 43-5 92 28 122-31 39 14 75-11 96-28 92 43 78-14 82 20v107Z" />
-  </g>
-  <g class="weather" stroke="none">
-    <path d="M-56 36h30a20 20 0 0 1 32-10 31 31 0 0 1 59 3h23l13 7Z" />
-    <path d="M334 12h18a13 13 0 0 1 23-8 22 22 0 0 1 41 2h18l12 6Z" />
-    <path d="M497 64h31a18 18 0 0 1 28-10 27 27 0 0 1 50 3h34l12 7Z" />
-  </g>
-  {["accustandard","le-mans"].includes(projectId) && (
+  </defs>}
+  {["pimascor", "padang"].includes(projectId) ? (
+    <>
+      <g class="port-sun">
+        <circle class="sun" cx="404" cy="55" r="60" stroke="none" />
+        <circle class="lunar-shadow" cx="426" cy="34" r="56" stroke="none" />
+        <path class="sun-lines" d="M349 79h110m-105 9h100m-92 9h84m-73 9h62" stroke-width="3" />
+        <path class="stars" d="M101 15h7m-3.5-3.5v7M318 27h8m-4-4v8M489 46h6m-3-3v6M187 3h3M65 52h3M284 10h3M484 13h3" />
+      </g>
+      <g stroke="none" class="horizon">
+        <path d="M-140 244V133l60-11 35 3 64-30 38 6 75-25 39 5 82-27 33 11 28-4 122 58 66-21 39 8 40-31 99 18v151Z" />
+        <path d="M-140 244V94l79 27 43-5 92 28 122-31 39 14 75-11 96-28 92 43 78-14 82 20v107Z" />
+      </g>
+      <g class="weather" stroke="none">
+        <path d="M-56 36h30a20 20 0 0 1 32-10 31 31 0 0 1 59 3h23l13 7Z" />
+        <path d="M334 12h18a13 13 0 0 1 23-8 22 22 0 0 1 41 2h18l12 6Z" />
+        <path d="M497 64h31a18 18 0 0 1 28-10 27 27 0 0 1 50 3h34l12 7Z" />
+      </g>
+    </>
+  ) : (
     <g class="warehouse">
       <path d="M-90 244V-90h750v334" class="wall" stroke="none" />
       {Array.from({length: 10}, (_, i) => (
@@ -79,6 +80,13 @@ const wheelId = `wheel-${projectId}`;
       </g>
       <path class="quay" stroke-width="1.5" d="M-44 191h87m-56 7h30m8 0h9m-75 8h53m487-13h102m-83 9h44m-73 7h27m-14 6h78" />
       <g class="port-gate">
+        <g class="signal-post" transform="translate(7 0)">
+          <path d="M535 184v-54" stroke-width="4" />
+          <rect class="paper" x="524" y="97" width="22" height="40" rx="6" />
+          <circle class="stop-light" cx="535" cy="108" r="6" />
+          <circle class="go-light" cx="535" cy="126" r="6" />
+          <path class="gate-check" d="m532 126 2 2 4-5" stroke="var(--paper)" stroke-width="2" />
+        </g>
         <path class="paper" d="M527 242v-59h19v59z" />
         <path class="ink" d="M532 208h9v16h-9z" />
         <g class="barrier">
@@ -94,15 +102,14 @@ const wheelId = `wheel-${projectId}`;
         <g class="cargo">
           <rect x="61" y="105" width="279" height="96" rx="2" class="wash" />
           <path d="M62 112h277M62 194h277" />
-          {Array.from({length: 24}, (_, i) => (
-            <path d={`M${70 + i * 11.35} 118v70`} class="rib" />
-          ))}
+          <path class="rib" d={Array.from({length: 24}, (_, i) =>
+            `M${(70 + i * 11.35).toFixed(2)} 118v70`).join("")} />
           <path d="M61 105h15v7H61zm264 0h15v7h-15zM61 194h15v7H61zm264 0h15v7h-15z" class="ink" />
         </g>
         <g class="freight-label" stroke-width="1.8">
           <path d="M89 129h78v45H89Z" class="paper"/>
           <path d="M98 139h22m-22 6h16m-16 10h2m4 0h6m4 0h1m4 0h1m-22 5h22" />
-          <path d="M130 135h30v32h-30Z" class="solid"/>
+          <path d="M130 135h30v32h-30Z" class="stamp-pad"/>
           <path d="m136 151 6 6 12-13" stroke="var(--paper)" stroke-width="4" class="signed"/>
         </g>
         <g class="trip-files">
@@ -197,12 +204,12 @@ const wheelId = `wheel-${projectId}`;
         <path d="M8 244v-77h31v-33h54v97m294 9V138h49v-34h58v54h43v82M26 186h39m-39 20h39m402-80h17m-17 12h17" />
       </g>
       <path d="M165 243V46h26v197zM165 46l13-38 13 38M140 79 178 8l246 71" class="paper" />
-      {Array.from({length:7}, (_, i) =>
-        <path d={`M165 ${48+i*27}l26 27m-26 0 26-27`} stroke-width="1.5" />)}
+      <path d={Array.from({length:7}, (_, i) =>
+        `M165 ${48+i*27}l26 27m-26 0 26-27`).join("")} stroke-width="1.5" />
       <path d="M63 79h404v15H63zM63 94h49v27H63zM190 64h38v50h-38z" class="solid" />
       <path d="M196 69h26v22h-26z" class="paper" />
-      {Array.from({length:14}, (_, i) =>
-        <path d={`M${233+i*16} 94l8-15 8 15`} stroke="var(--paper)" stroke-width="1.3" />)}
+      <path d={Array.from({length:14}, (_, i) =>
+        `M${233+i*16} 94l8-15 8 15`).join("")} stroke="var(--paper)" stroke-width="1.3" />
       <g class="load">
         <path d="M376 51v74m13-74v74m-17 0h21l-10 12zM383 137l-42 18m42-18 42 18" />
         <path d="M325 155h116v10H325z" class="solid" />

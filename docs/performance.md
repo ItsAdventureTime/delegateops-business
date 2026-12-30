@@ -2,6 +2,21 @@
 
 The homepage starts with Logistics. All four passages are in the page when it loads. As you scroll, the drawing and current stop change. The browser handles the links between passages. With JavaScript off, readers can scroll through all 16 steps.
 
+## Story layout and first visit
+
+I compared the [previous layout](https://github.com/ItsAdventureTime/delegateops-business/commit/6c1bf57) with the wider layout in clean Chrome sessions at 1440 × 836. The opening page now uses Plex Sans for the step count and process numbers. Plex Mono loads when the example label appears.
+
+| Local build | Previous | Wider layout |
+| --- | ---: | ---: |
+| Requests on the initial visit | 6 | 5 |
+| Opening payload | 101,989 bytes | 87,800 bytes |
+| Payload with both fonts | 101,989 bytes | 102,472 bytes |
+| SVG paths in the page | 423 | 286 |
+
+The local server log identifies the requested files. The totals use gzip for HTML, the story script, the desktop logo and the SVG favicon, plus the actual WOFF2 file sizes. They exclude headers. The first view saves 14,189 bytes. Loading both fonts costs 483 bytes more than before. These are build comparisons. They do not measure field load times or frame rates.
+
+The skyline, container ribs and crane braces now use compound paths. Indoor scenes skip the outdoor layers. The [parallax effect](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects) uses CSS transforms tied to the story. The reading position accounts for the pinned drawing and the spacing between steps, so a tall screen can show the next heading without selecting it early.
+
 ## Logo and scrolling update
 
 I compared the new page with [the previous scrolling layout](https://github.com/ItsAdventureTime/delegateops-business/commit/fe6a484). I alternated five loads of each version at each window size. The local server disabled caching, compressed HTML and SVG, and delayed each response by 75 ms. Both versions included the same measurement script.
@@ -42,14 +57,14 @@ These are local measurements at two viewport sizes. The test used desktop Chrome
 
 ## What the browser loads
 
-- The homepage uses one Latin variable IBM Plex Sans file for weights 400, 600 and 700. It preloads that file. The step count uses the same font. Opening a record or a detailed list can load IBM Plex Mono.
+- The homepage preloads one Latin variable IBM Plex Sans file for weights 400, 600 and 700. Opening a record can load IBM Plex Mono.
 - The browser selects a compact or horizontal SVG masthead. The lettering stays fixed. The moving mark uses the five original shapes inline, so it needs no separate request.
 - Astro includes the styles in the HTML. This saves a blocking request on the first visit. Returning visitors download the CSS again when they fetch fresh HTML.
 - The contact check loads only after a reader requests the address. Keep third-party code out of the first render.
 
 ## Repeat the checks
 
-1. Follow the [build steps](maintenance.md#check-a-change). [rendering.test.ts](../tests/rendering.test.ts) checks the selected story, font preload, logo files and two size limits. The 90 KiB check counts compressed HTML, inline styles and scripts, the preloaded font and the larger compressed masthead. The 105 KiB check includes both fonts. Check the Network panel as well, since a new CSS rule could load another font without a preload.
+1. Follow the [build steps](maintenance.md#check-a-change). [rendering.test.ts](../tests/rendering.test.ts) checks the selected story, font preload, logo files and two size limits. The 90 KiB check counts compressed HTML with its inline styles and scripts, separate JavaScript files, the SVG favicon, the preloaded font and the larger compressed masthead. The 105 KiB check includes both fonts. Check the Network panel as well, since a new CSS rule could load another font without a preload.
 2. In Chrome DevTools, disable the cache. Record several reloads in Performance at each viewport. Inspect the largest element and the layout shift track. Check both themes and the 404 page.
-3. In Network, confirm the homepage requests a single masthead and two fonts. Check the project list, motion switch and direct record links before testing the contact flow.
+3. In Network, confirm the initial story requests one masthead and Plex Sans. Open a record to check Plex Mono. Check the project list, motion switch and direct record links before testing the contact flow.
 4. Check real visits separately when field data is available. Follow [web.dev’s LCP guidance](https://web.dev/articles/optimize-lcp), [font loading advice](https://web.dev/articles/font-best-practices) and [Core Web Vitals definitions](https://web.dev/articles/vitals).

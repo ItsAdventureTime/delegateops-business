@@ -26,7 +26,8 @@
 .contact .split { padding-bottom: clamp(1.5rem, 3vw, 3rem); }
 .process ol { list-style: decimal-leading-zero; }
 .process li { padding-left: .625rem; }
-.process li::marker { color: var(--bi-accent); font: 400 1rem var(--font-mono); }
+.process li::marker { color: var(--bi-accent); font-size: 1rem; font-weight: 600; }
+.js .chapter:not([data-current]) .step-info::after { background: var(--bi-text-muted); }
 @media (min-width: 48.01rem) and (max-width: 62rem) {
   .story-picker { column-gap: clamp(.5rem,1.8vw,1.125rem); }
   #motion-switch svg { display: none; }
@@ -37,11 +38,11 @@
   .project-mark { width: 3.25rem; }
 }
 @media (min-width: 49rem) and (min-height: 40rem) {
-  .services-intro { position: sticky; top: calc(var(--bar) + 2rem); }
+  .services-intro, .handover { position: sticky; align-self: start; top: calc(var(--bar) + 2rem); }
 }
 @media print {
   #motion-switch, .harbor, .paperwork { display: none; }
-  .services-intro { position: static; }
+  .services-intro, .handover { position: static; }
 }
 
 /* The spine anchors the mark. The channels stay open as the bars settle. */
@@ -71,6 +72,12 @@
 @keyframes change-case {
   from { opacity: .72; transform: translateX(1rem); }
 }
+@keyframes unfold {
+  from { opacity: .65; translate: 0 -.4rem; }
+}
+@keyframes select-story {
+  from { scale: .78; rotate: -10deg; }
+}
 @keyframes mark-record {
   from { stroke-dashoffset: 60; }
   to { stroke-dashoffset: 0; }
@@ -91,26 +98,78 @@
     }
     & a:is(:hover,:focus-visible) .signature .bar { translate: 4px 0; }
     & a:is(:hover,:focus-visible) .signature .approval { translate: 7px 0; }
-    & .masthead nav a, & .next-section { transition: color .16s; }
+    & .masthead nav a, & .next-section, & .site-footer a, & .split a:not(.button), & [data-dossier-jump] {
+      transition: color .16s, text-underline-offset .16s;
+    }
+    & :is(.site-footer a,.split a:not(.button),[data-dossier-jump]):is(:hover,:focus-visible) {
+      text-underline-offset: .35em;
+    }
+    & #jump-menu svg { transition: transform .2s var(--arrival); }
+    & #jump-menu[aria-expanded="true"] + nav,
+    & :is(#revealed-email-container,#turnstile-status-msg):not([hidden]) {
+      animation: unfold .2s var(--arrival);
+    }
+    & .theme-picker svg:first-of-type, & .story-picker a svg, & .toggle {
+      transition: scale .2s var(--arrival), rotate .25s var(--arrival);
+    }
+    & .theme-picker:is(:hover,:focus-within) svg:first-of-type { rotate: 24deg; }
+    & .story-picker [aria-current] svg { animation: select-story .26s var(--arrival); }
+    & :is(summary,.inspect):is(:hover,:focus-visible) .toggle,
+    & .story-picker a:is(:hover,:focus-visible) svg { scale: 1.12; }
+    & :is(.button,.story-picker a,#motion-switch,#jump-menu):active { scale: .97; }
     & .next-section:is(:hover,:focus-visible) { color: var(--bi-accent); }
     & .drawing :is(.machine,.tyre,.lift,.car,.hood,.parcel,.load,.scan,.floor) {
       transition: transform .55s var(--arrival), opacity .24s ease;
     }
-    & .barrier { transition: transform .48s var(--arrival); }
+    /* Sign the release before the gate lifts. Reversing closes it immediately. */
+    & .barrier { transition: transform .36s var(--arrival); }
+    & [data-step="2"] .barrier { transition-delay: .22s; transition-duration: .52s; }
+    & [data-step="2"] :is(.machine,.tyre) { transition-delay: .3s; }
+    & .stamp-pad { transition: fill .12s; }
+    & :is(.go-light,.stop-light,.gate-check) { transition: fill .14s .15s, opacity .14s .15s; }
     & .port-gate { transition: transform .65s var(--arrival); }
     & .trip-files > g { transition: transform .45s var(--arrival), opacity .25s ease-out; }
-    & .signed { transition: stroke-dashoffset .28s .12s ease-out; }
+    & .signed { transition: stroke-dashoffset .22s .06s ease-out; }
     & .cargo .wash { transition: fill .24s; }
     & .stages::after { transition: transform .34s var(--arrival); }
+    & .step-info::after { transition: scale .22s var(--arrival), background-color .16s; }
+    & .chapter:not([data-current]) .step-info::after { scale: 1 .35; }
+    & .stages a::before { transition: background-color .18s, border-color .18s, scale .18s; }
+    & .stages a:is(:hover,:focus-visible)::before { scale: 1.17; }
+    & .plate-caption > span:not([hidden]) { animation: file-in .22s var(--arrival); }
     & :is(.advance,.next-section) svg { transition: translate .15s ease-out; }
-    & :is(.advance,.next-section):hover svg { translate: 0 3px; }
+    & :is(.advance,.next-section):is(:hover,:focus-visible) svg { translate: 0 3px; }
     & [data-story][data-current] .drawing { animation: change-case .45s var(--arrival); }
-    & .record > div:not([hidden]) { animation: file-in .22s var(--arrival); }
+    & .record > .example { animation: file-in .22s var(--arrival); }
+    & .inspect[aria-expanded="true"] .drawing { opacity: 0; }
+    & .inspect[aria-expanded="false"] .drawing { transition: opacity .18s; }
     & details[open] > :not(summary) { animation: file-in .24s var(--arrival); }
     & .toggle::after { transition: transform .2s var(--arrival); }
     & details[open] > summary .toggle::after, & .inspect[aria-expanded="true"] .toggle::after { display: block; transform: rotate(0); }
-    & .button, & .story-picker a, & .project-name { transition: color .14s, background-color .14s, border-color .14s; }
-    & .project-mark .detail { transition: transform .32s var(--arrival); }
+    & .button, & .story-picker a, & .project-name, & #motion-switch, & #jump-menu {
+      transition: color .14s, background-color .14s, border-color .14s, scale .12s ease-out;
+    }
+    /* The illustration responds to the control without moving its hit area. */
+    & .drawing :is(.weather,.birds,.lane) { transition: translate .45s var(--arrival); }
+    & .inspect:is(:hover,:focus-visible) .drawing .weather { translate: 12px 0; }
+    & .inspect:is(:hover,:focus-visible) .drawing .birds { translate: -18px 0; }
+    & .inspect:is(:hover,:focus-visible) .drawing .lane { translate: -22px 0; }
+    & .project-mark .detail { transition: transform .32s var(--arrival), translate .45s var(--arrival); }
+    & .projects details[open] .project-mark .detail { translate: 7px 0; }
+    & .handoff :is(.transfer,.signoff), & .paperwork :is(.receipt,.ledger-book,.seal),
+    & .founder :is(.bar,.approval), & .harbor :is(.vessel,.ripples) {
+      transition: translate .55s var(--arrival), rotate .55s var(--arrival);
+    }
+    & .services:has(.next-section:is(:hover,:focus-visible)) .receipt { translate: 18px 0; }
+    & .services:has(.next-section:is(:hover,:focus-visible)) .ledger-book { translate: -12px 0; }
+    & .paperwork .seal { transform-box: fill-box; transform-origin: center; }
+    & .services:has(.next-section:is(:hover,:focus-visible)) .seal { rotate: 12deg; }
+    & .process:has(details[open]) .transfer { translate: 24px 0; }
+    & .process:has(details[open]) .signoff { translate: 0 -8px; }
+    & #practice:has(details[open]) .founder .bar { translate: 14px 0; }
+    & #practice:has(details[open]) .founder .approval { translate: 24px 0; }
+    & .contact:has(#activate-turnstile-btn:is(:hover,:focus-visible), #revealed-email-container:not([hidden])) .vessel { translate: 40px 0; }
+    & .contact:has(#activate-turnstile-btn:is(:hover,:focus-visible), #revealed-email-container:not([hidden])) .ripples { translate: -20px 0; }
     & .projects .project-mark { transition: translate .3s var(--arrival); }
     & .projects summary:is(:hover,:focus-visible) .project-mark { translate: .25rem 0; }
     & #work-pimascor summary:is(:hover,:focus-visible) .detail { transform: translateX(5px); }
@@ -152,33 +211,58 @@
         animation-timeline: --scene;
         animation-range: contain;
       }
-      & .horizon { --to: -18px; }
-      & .port-city { --to: -65px; }
-      & .port-sun { --to: 32px; }
-      & .weather { --to: 34px; }
-      & .birds { --to: 55px; }
+      & .horizon { --to: -12px; }
+      & .port-city { --to: -46px; }
+      & .port-sun { --to: -6px; }
+      & .weather { --to: 38px; }
+      & .birds { --to: 76px; }
       & .lane { --to: -130px; }
-      & :is(.warehouse,.skyline,.distance) { --to: -26px; }
+      & :is(.warehouse,.skyline) { --to: -30px; }
+      & .distance { --to: -58px; }
 
       & .services { view-timeline: --service; }
+      /* Extend each divider from the illustration as its service enters. */
+      & .services dl > div + div {
+        position: relative;
+        view-timeline: --row;
+      }
+      & .services dl > div + div::before {
+        content: "";
+        position: absolute;
+        inset: -1px auto auto 0;
+        width: 3rem;
+        height: 2px;
+        background: var(--bi-accent);
+        transform-origin: left;
+        animation: read-page auto linear both;
+        animation-timeline: --row;
+        animation-range: entry 0% entry 85%;
+      }
       & .paperwork :is(.receipt,.ledger-book), & .handoff .transfer {
         animation: pass 1ms linear both;
         animation-timeline: --service;
         animation-range: entry 20% entry 85%;
       }
-      & .paperwork .receipt { animation-name: drift; --from: -12px; }
-      & .paperwork .ledger-book { animation-name: drift; --from: 10px; }
+      & .paperwork .receipt { animation-name: drift; --from: -44px; }
+      & .paperwork .ledger-book { animation-name: drift; --from: 30px; }
+      & .paperwork .seal {
+        animation: drift 1ms linear both;
+        animation-timeline: --service;
+        animation-range: entry 30% entry 90%;
+        --from: 24px;
+      }
       & .process { view-timeline: --handover; }
+      /* The document arrives before the approval mark settles. */
       & .handoff .transfer {
         animation-timeline: --handover;
-        animation-range: entry 15% cover 82%;
+        animation-range: entry 15% entry 80%;
       }
       & .handoff .signoff {
         animation: confirm 1ms var(--arrival) both;
         transform-box: fill-box;
         transform-origin: center;
         animation-timeline: --handover;
-        animation-range: entry 50% entry 90%;
+        animation-range: entry 75% entry 100%;
       }
       & .founder { view-timeline: --founder; }
       & .founder .bar, & .founder .approval {
