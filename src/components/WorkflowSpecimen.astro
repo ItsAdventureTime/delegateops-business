@@ -1,41 +1,19 @@
 ---
-import type { SpecimenStep } from "../data/ledger-content";
+import type { Project } from "../data/ledger-content";
 
 interface Props {
-  title: string;
-  steps: SpecimenStep[];
+  project: Project;
 }
 
-const { title, steps } = Astro.props;
+const { project } = Astro.props;
 ---
 
-<div class="specimen-frame" role="region" aria-label={title}>
-  <div class="specimen-head">
-    <span class="specimen-title">{title}</span>
-    <span class="status-pill">Illustrative specimen</span>
-  </div>
-
-  <div class="specimen-steps">
-    {
-      steps.map((step, index) => (
-        <div class="specimen-step">
-          <div>
-            <div class="specimen-step-role">
-              {String(index + 1).padStart(2, "0")} • {step.role}
-            </div>
-            <div class="specimen-step-action">{step.action}</div>
-          </div>
-          <div>
-            <div class="specimen-step-record" style="margin-bottom: 6px;">
-              {step.record}
-            </div>
-            <span class={`status-pill status-pill--${step.statusTone}`}>
-              <span class="status-dot" aria-hidden="true" />
-              {step.statusLabel}
-            </span>
-          </div>
-        </div>
-      ))
-    }
-  </div>
-</div>
+<h4>Example records</h4>
+<ul class="records">
+  {project.chapters.map((step, index) => (
+    <li>
+      <a href={`#story-${project.id}-${index + 1}`}>{step.record}</a>
+      <span class="state" data-status={step.status}>{step.status}</span>
+    </li>
+  ))}
+</ul>

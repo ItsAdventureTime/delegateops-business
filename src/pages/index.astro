@@ -9,7 +9,6 @@ import PracticeAndInquiry from "../components/PracticeAndInquiry.astro";
 ---
 
 <BaseLayout>
-  <div class="ledger-shell">
     <HeaderLedger />
 
     <main id="main-ledger">
@@ -20,13 +19,8 @@ import PracticeAndInquiry from "../components/PracticeAndInquiry.astro";
       <PracticeAndInquiry />
     </main>
 
-    <footer class="site-footer">
-      <div>
-        <strong>Delegate Ops Business Support Services</strong> • Delegate Better. Operate Smarter.
-      </div>
-      <div class="mono">
-        Philippines • Established Dec 2024 • <a href="#top">Back to top</a>
-      </div>
+    <footer class="wrap site-footer">
+      <div><strong>Delegate Ops Business Support Services</strong><br />Delegate Better. Operate Smarter.</div>
+      <a href="#top">Back to top</a>
     </footer>
-  </div>
 </BaseLayout>

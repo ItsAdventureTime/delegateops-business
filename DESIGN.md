@@ -1,96 +1,49 @@
-# Design system: Delegate Ops Business Support Services
+# Field notes for Delegate Ops
 
-Visual and editorial rules for `delegateops.business`, endorsed demonstration subdomains, and commercial documents. Every interface or document built for Delegate Ops follows these tokens and constraints.
+A business owner should be able to follow a shipment from a cash request to a client’s bill. Let the reader choose another industry or go straight to the software behind the story.
 
-## 1. Identity and naming
+## Page layout
 
-- Full business name: **Delegate Ops Business Support Services**
-- Short brand name: **Delegate Ops** (two words, separated by a standard space in every heading, logo lockup, navigation bar, and paragraph)
-- Historical aliases: `DelegateOps` and `DOS` appear in older files from 2025 and 2026. Do not use them on new pages or templates.
-- Primary tagline: **Delegate Better. Operate Smarter.**
-- Operating thesis: **Understand the work. Build the system.**
+Use the master [logo files](assets/logo/) and IBM Plex across the website, documents and demos. Keep the three bars, open channels and emerald block intact. Follow the [brand guidelines](docs/brand-guidelines.md) for sizes, clear space and editorial boundaries.
 
-## 2. Aesthetic direction: Swiss & GDS Workflow Ledger
+- Keep navigation visible. On narrow screens, put the section links below the compact lockup, theme switch and Contact link.
+- Lead with what Delegate Ops builds and a question from daily work. Set the question beside a large illustration on sea glass. Place the decision and next action within reach of each other. Let the drawing fill the column without a frame.
+- Show four industry choices. Native radios support arrow keys. Each story has four named steps and one counter. Reserve room for the longest passage to keep the controls steady.
+- Make the drawing a button. It opens a sample record with an owner, a question and a written status. Escape closes it. Keep it open across steps so readers can compare decisions.
+- Link each example to its project. Put the industry and purpose in the closed summary. Put implementation details and limits inside, with the disclosure before each demo link. Separate the college project from commercial work.
+- Group services by task. Distinguish client responsibilities from maintenance. Close with the founder and a verified email reveal. Keep the same navigation choices on the error page where applicable.
 
-Delegate Ops builds operational software and workflow documentation for small and medium-sized businesses (typically teams of 4–9 management and operational users). Layouts combine the International Typographic Style (12-column grid, 4px/8px spacing steps, flush-left text, hairline rules) with UK Government Digital Service clarity (plain business language, visible approval states, high contrast, zero decorative clutter).
+## Screen palette
 
-### Hard bans
+[tokens/field-notes.css](tokens/field-notes.css) supplies the public website and [brand bible](docs/brand-bible.html). Ratios below compare text against the page in each theme. Test other pairings separately. Dividers carry no information on their own.
 
-- No pure white (`#FFFFFF`) or near-white glare (`#FAFAFA`, `#F8FAFC`) on backgrounds, cards, inputs, or negative-space logo knockouts.
-- No yellow-ochre or sepia paper tints (avoid warm hues around `75°–95°` above `0.005` chroma, which look like yellowed newsprint on modern screens).
-- No pure black (`#000000`) backgrounds or text.
-- No gradients, drop-shadow halos, glassmorphism blur decorations, or uppercase eyebrow kickers above section headings.
-- No invented staff counts, departments, offices, unverified compliance badges, or unconfirmed client-intake claims.
+| Role | Light | Dark | Contrast on page, light / dark |
+| --- | --- | --- | --- |
+| Paper | `#EDF3F3` | `#0C1E29` | — |
+| Sheet | `#F4F7F6` | `#142E3A` | — |
+| Sea glass | `#C4EFE1` | `#103F40` | — |
+| Ink | `#0F172A` | `#E3F2F3` | 15.91 / 14.81 |
+| Pencil | `#3D5260` | `#BBD0D6` | 7.27 / 10.63 |
+| Slate | `#0F172A` | `#DCE2EA` | 15.91 / 13.06 |
+| Emerald | `#065F46` | `#34D399` | 6.85 / 8.86 |
+| On emerald | `#F4F7F6` | `#0C1E29` | — |
+| Cobalt | `#2045BF` | `#A7C7FF` | 7.02 / 9.94 |
+| On cobalt | `#F4F7F6` | `#0C1E29` | — |
+| Focus | `#6724B0` | `#F5BDFF` | 7.62 / 11.03 |
+| Rule | `#ABC0C3` | `#42606A` | — |
+| Approved | `#065F46` | `#68EFBD` | 6.85 / 11.89 |
+| Review | `#794000` | `#FFCF78` | 7.35 / 11.71 |
+| Revision | `#9B2536` | `#FFA7B0` | 6.90 / 9.25 |
+| Demo | `#2045BF` | `#A7C7FF` | 7.02 / 9.94 |
 
-## 3. Color tokens (OKLCH and sRGB)
+The dark project index uses the dark palette in either screen theme. Underline links in prose. Reserve violet for keyboard focus. Pair action fills with their matching foreground. Leave space between a control and its focus outline. Use the system theme until the reader picks one.
 
-Colors are anchored in cool-neutral architectural paper (`H = 245°`, `C = 0.003–0.014`) paired with Deep Ledger Slate ink and Stewardship Emerald status verification.
+## Typography and motion
 
-### Light theme (Swiss Cool Platinum)
+Use self-hosted IBM Plex Sans at 400, 600 and 700. Set body text at 17–20px with 1.55 line spacing. Cap prose at 68 characters per line where possible. Use IBM Plex Mono for the step count and record annotations. Use tabular figures.
 
-| Role | Token | Hex | OKLCH | Contrast vs ground |
-|---|---|---|---|---|
-| Page background | `--bi-background` | `#ECEFF2` | `oklch(0.951 0.005 245)` | Ground (`rel_lum 0.871`) |
-| Card / raised surface | `--bi-surface` | `#F3F5F7` | `oklch(0.968 0.003 245)` | Subtle tonal step, below `#FFFFFF` |
-| Well / inset surface | `--bi-surface-alt` | `#E1E6EC` | `oklch(0.923 0.008 245)` | Table headers, code wells |
-| Primary ink | `--bi-text` | `#0F172A` | `oklch(0.208 0.040 265)` | `15.65:1` (WCAG AAA) |
-| Muted ink | `--bi-text-muted` | `#334155` | `oklch(0.372 0.039 257)` | `8.76:1` (WCAG AAA) |
-| Brand primary | `--bi-primary` | `#0F172A` | `oklch(0.208 0.040 265)` | `15.65:1` (WCAG AAA) |
-| Verified accent | `--bi-accent` | `#065F46` | `oklch(0.432 0.086 164)` | `6.58:1` on `#ECEFF2` (WCAG AA) |
-| Structural border | `--bi-border` | `#C5CED8` | `oklch(0.848 0.014 245)` | Hairline `1px` dividers |
-| Focus ring | `--bi-focus` | `#046C4E` | `oklch(0.468 0.095 164)` | `5.62:1` on `#ECEFF2` (`> 3:1`) |
+Move the truck, scanner, car lift or crane only when the reader changes steps. Show the final state immediately under reduced motion. Do not autoplay. With scripting disabled, expose every passage in reading order. Keep direct links to steps and project summaries stable.
 
-### Dark theme (Graphite Ledger)
+## Release checks
 
-| Role | Token | Hex | OKLCH | Contrast vs ground |
-|---|---|---|---|---|
-| Page background | `--bi-background` | `#11161D` | `oklch(0.198 0.014 245)` | Ground (`rel_lum 0.018`) |
-| Card / raised surface | `--bi-surface` | `#171E27` | `oklch(0.236 0.016 245)` | Tonal container |
-| Well / inset surface | `--bi-surface-alt` | `#0C1016` | `oklch(0.168 0.012 245)` | Inset code and data |
-| Primary ink | `--bi-text` | `#DCE2EA` | `oklch(0.908 0.011 245)` | `12.64:1` (WCAG AAA) |
-| Muted ink | `--bi-text-muted` | `#94A3B8` | `oklch(0.711 0.035 256)` | `6.82:1` (WCAG AA) |
-| Verified accent | `--bi-accent` | `#34D399` | `oklch(0.773 0.153 163)` | `9.41:1` on `#11161D` (WCAG AAA) |
-| Structural border | `--bi-border` | `#273240` | `oklch(0.312 0.022 245)` | `1px` container border |
-
-### Functional workflow states
-
-Never communicate status by color alone; pair every status color with a clear text label (`Approved`, `Pending review`, `Needs revision`, `Archived`).
-
-- Approved / healthy: `#065F46` text on `#D5EAE2` pill (light) / `#34D399` on `#112E26` (dark)
-- Pending review: `#7C3A0A` text on `#EADCC9` pill (light) / `#FBBF24` on `#2D2110` (dark)
-- Exception / rejected: `#881616` text on `#EAD4D4` pill (light) / `#F87171` on `#2E1518` (dark)
-- Synthetic or educational demo badge: `#1E3A8A` text on `#D6E0EE` pill (light)
-
-## 4. Typography
-
-Use the **IBM Plex** open-source superfamily (SIL Open Font License 1.1) with system metric fallbacks so offline documents and SVGs render cleanly without network requests.
-
-- Sans (`--font-sans`): `'IBM Plex Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif`
-- Mono (`--font-mono`): `'IBM Plex Mono', 'SF Mono', 'JetBrains Mono', 'Menlo', monospace`
-
-### Type scale and rules
-
-- Display (`--text-display`): `2.75rem` (44px), weight `700`, line-height `1.08`, tracking `-0.025em`, `text-wrap: balance`
-- Page title (`--text-h1`): `2rem` (32px), weight `600`, line-height `1.16`, tracking `-0.02em`, `text-wrap: balance`
-- Section heading (`--text-h2`): `1.375rem` (22px), weight `600`, line-height `1.25`, tracking `-0.015em`, sentence case
-- Subsection (`--text-h3`): `1.0625rem` (17px), weight `600`, line-height `1.35`
-- Body prose (`--text-body`): `1rem` (16px), weight `400`, line-height `1.55` (`1.62` on dark theme), measure `60–72ch`, `text-wrap: pretty`
-- Tables and financial numbers: set `font-variant-numeric: tabular-nums` on every table, ledger column, date, and cost figure.
-
-## 5. Logo system and spatial rules
-
-All logo files derive from `assets/logo/logo-mark.svg` (`viewBox="0 0 120 120"`), using identical `<path d="...">` coordinates across lockups:
-
-- Clear space: minimum `0.5x` mark height around standalone icons, or `1x` cap-height of the `D` in `Delegate Ops` around full lockups.
-- Minimum sizes:
-  - Full signature lockup (with descriptor and tagline): `220px` wide (`58mm` in print)
-  - Workhorse horizontal lockup (with `BUSINESS SUPPORT SERVICES`, no tagline): `160px` wide (`42mm` in print)
-  - Compact lockup (`Delegate Ops` + mark only): `110px` wide (`29mm` in print)
-  - Standalone mark and simplified favicon (`assets/logo/favicon.svg`): down to `16×16px` (`5mm` in print)
-
-## 6. Subdomain and brand boundary rules
-
-- Keep `delegateops.business` visually and editorially separate from `onekarlo.com` (career portfolio), `whoisjk.me` (personal site), and `howtoshift.work` (independent career initiative).
-- Every public demonstration subdomain under `*.delegateops.business` includes a top endorsement bar naming `Delegate Ops` alongside an explicit environment badge:
-  - `pimascor.delegateops.business`: label as `Synthetic demo workspace`
-  - `irondistrict.delegateops.business`: label as `Educational storefront demo`
+Check 320px, tablet and desktop layouts. Test both themes, keyboard focus, text zoom, print and reduced motion. Aim for 44px controls, 4.5:1 for body copy and 3:1 for focus against its surroundings. Avoid pure white, near-white glare, black, yellowed paper, gradients, decorative blur, glows and uppercase labels above headings.

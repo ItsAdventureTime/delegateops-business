@@ -1,6 +1,6 @@
-# Brand guidelines: Delegate Ops Business Support Services
+# Delegate Ops brand guidelines
 
-Practical rules for using the **Delegate Ops** name, logo, colors, typefaces, and domain disclosures across web pages, software demonstrations, and client documents.
+Use this guide when preparing a web page, demo, proposal or case study for Delegate Ops Business Support Services. The [brand bible](brand-bible.html) shows the approved artwork and print layouts.
 
 ## 1. Naming and written voice
 
@@ -8,14 +8,17 @@ Use **Delegate Ops Business Support Services** in formal headers, contracts, pro
 
 Older records from 2025 and 2026 contain the single-word spelling `DelegateOps` and the three-letter abbreviation `DOS`. Both refer to the same business, but neither should appear on new work except when quoting an archived filename or document title word for word.
 
-### How we write to clients
+### Writing for a quick scan
 
-Delegate Ops works with small and medium-sized business owners, managers, and operational staff. Write in plain English that explains how daily work moves through a company:
+Put the business question first. Give each step one decision, an owner and a record. Write headings that still tell the story when someone skips the paragraphs.
 
-1. Name the operational problem first (for example, shipment expenses tracked across separate spreadsheets, or purchase approvals buried in chat threads).
-2. State how that problem affects daily work, cash visibility, or audit history.
-3. Explain what the software or process change does and who owns each step.
-4. State clearly what Delegate Ops maintains after handover (hosting, database backups, updates, and troubleshooting) and what stays with the client's team.
+> **Finance checks the receipts**
+>
+> Finance matches receipts to the cash advance. The reviewer checks any gap before closing the trip.
+
+Aim for one or two sentences per step. Use familiar verbs. A button can ask the next question, such as “What goes on the bill?” Keep the project link visible throughout. Describe what a demo simulates before readers open it.
+
+Use [ONS guidance on structuring content](https://service-manual.ons.gov.uk/content/writing-for-users/structuring-content) and [W3C guidance on succinct text](https://www.w3.org/WAI/WCAG2/supplemental/patterns/o3p05-succinct-text/) when revising a story.
 
 ### Claims and accuracy rules
 
@@ -33,7 +36,7 @@ The mark sits on a `120 × 120` coordinate grid and uses two solid colors:
 - **Deep Ledger Slate** (`#0F172A` on light grounds, `#DCE2EA` on dark grounds) forms a left vertical audit spine (`16` units wide) and three horizontal workflow bars (`20` units tall, separated by `12`-unit row gaps). The outer right curves of the top and bottom bars (`radius 20`) trace the silhouette of a capital `D`.
 - **Stewardship Emerald** (`#065F46` on light grounds, `#34D399` on dark grounds) fills the `16 × 20` verified-status block on the middle row, separated from the middle workflow bar by an `8`-unit vertical channel.
 
-Together, the three rows stand for the three parts of the practice: understanding how a business operates, building software around real responsibilities, and running the infrastructure that keeps those systems dependable. Because every part is separated by open negative space (`8` to `12` units), the mark keeps its full structure when printed in a single color.
+The rows represent studying the work, building the application and maintaining it. Preserve the gaps in single-color printing.
 
 ### Choosing the right logo file
 
@@ -63,18 +66,19 @@ Avoid six common mistakes, including two specific to this mark:
 5. Do not stretch, skew, or rotate the lockup, or re-typeset the wordmark in an unapproved font.
 6. Do not swap the emerald approval block to low-contrast neon green or red-on-slate combinations that fail WCAG contrast.
 
-## 3. Why our backgrounds avoid pure white and sepia
+## 3. Color, type and print
 
-Pure digital white (`#FFFFFF`) creates harsh glare on modern displays, while warm yellow-ochre paper tints (`hue 75°–95°` with `chroma > 0.01`) look like aged sepia newsprint.
+Use [Field notes](../tokens/field-notes.css) for new public pages. The [brand bible](brand-bible.html) shows both themes. [DESIGN.md](../DESIGN.md) lists the pairs and contrast ratios. Keep the original exports in `tokens/` for existing application integrations and print matching.
 
-System II solves both problems with **Swiss Cool Platinum** (`#ECEFF2`, `oklch(0.951 0.005 245)`). Its lightness sits noticeably below pure white (`relative luminance 0.871` vs `1.000`), and its tiny cool-blue chroma (`0.005` at `245°`) neutralizes yellow cast so surfaces look like clean matte architectural paper.
+- Set body copy in slate on cool paper. Place illustrations and the contact section on sea glass.
+- Use cobalt for actions and underline text links. Mark the active step in emerald with a thicker rule. Reserve violet for keyboard focus.
+- Always spell out Approved, Pending review or Needs revision. An illustration can use the same colors without implying a live transaction.
+- Use IBM Plex Sans for titles and body copy. Use IBM Plex Mono for figures and record labels. Keep paragraphs under 68ch when the layout allows.
+- Avoid white glare, sepia, pure black, gradients, glows and decorative blur. Check text and controls against each actual surface, following [GOV.UK’s functional color guidance](https://design-system.service.gov.uk/styles/colour/).
 
-When an application or printed sheet needs a slightly different neutral temperature without drifting into white or sepia, only two calibrated alternatives are permitted:
+For printed proposals, use the clean horizontal signature and the full business name. Show scope, delivery, handover and optional support separately. Include the owner and date. Keep the statement readable in a single ink.
 
-- **Gallery Matte Chalk** (`#EDEDEB`, `oklch(0.946 0.002 105)`): near-achromatic matte plaster (`2`-point RGB spread).
-- **Sage Quartz Mist** (`#E9EFEC`, `oklch(0.946 0.008 164)`): cool mineral paper tinted lightly toward Stewardship Emerald.
-
-For print production, match against the CIELAB D50 values recorded in `tokens/palette.json` and request ICC-profiled CMYK or spot ink proofs from your printer for the chosen uncoated paper stock.
+The print reference is Swiss Cool Platinum (`#ECEFF2`). Gallery Matte Chalk (`#EDEDEB`) and Sage Quartz Mist (`#E9EFEC`) are alternatives. Use CIELAB D50 values from [the original palette](../tokens/palette.json) and request a proof on the intended stock.
 
 ## 4. Domain boundaries and demo disclosures
 
@@ -84,7 +88,7 @@ For print production, match against the CIELAB D50 values recorded in `tokens/pa
 - `whoisjk.me`: personal non-commercial website
 - `howtoshift.work`: independent career-support initiative for Filipinos (not a Delegate Ops product or subsidiary)
 
-When publishing or screenshotting demonstration apps under `*.delegateops.business`, show the endorsement bar and exact status label:
+When publishing or screenshotting demonstration apps under `*.delegateops.business`, keep the endorsement and status label visible together.
 
 - `pimascor.delegateops.business`: **PIMASCOR | by Delegate Ops** with badge `Synthetic demo workspace`
 - `irondistrict.delegateops.business`: **Iron District | by Delegate Ops** with badge `Educational storefront demo` (kept separate from the four commercial applications built under Bridge Consulting Inc.)

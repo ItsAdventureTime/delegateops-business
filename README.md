@@ -1,64 +1,49 @@
 # Delegate Ops Business Support Services
 
-Official brand assets, design tokens, and production web application for **Delegate Ops Business Support Services** (`Delegate Ops`), a founder-led business operations and software practice established by Juan Karlo de Guzman in the Philippines.
+This repository contains the [Delegate Ops website](https://delegateops.business), its logo files and the standards for publishing project stories. Juan Karlo de Guzman founded the practice in the Philippines in December 2024.
 
-Always write the short name as two words: **Delegate Ops**. Earlier proposals, technical configs, and certificates used `DelegateOps` or `DOS`; keep those spellings only when quoting historical filenames or records verbatim.
+## Editing the site
 
-## What is in this repository
+- Start with [the company profile](docs/company-profile.md) for project facts and [the brand guidelines](docs/brand-guidelines.md) for names, voice and demo labels.
+- Edit the examples and project descriptions in [ledger-content.ts](src/data/ledger-content.ts). Each example needs to link to its matching project. Keep the four Bridge applications together and list Iron District separately.
+- Each chapter needs a short stage label, a record, a responsible person and a question that person checks. The four stages correspond to the drawing states in [StoryIllustration.astro](src/components/StoryIllustration.astro) and [ledger.css](src/styles/ledger.css). Keep the project IDs stable so links from the example records keep working.
+- A link such as [the third logistics step](https://delegateops.business/#story-pimascor-3) opens that step with its example record visible. Select a different stage to compare records. Press Escape to return to the illustration. With scripts disabled, each story appears in full.
+- [index.astro](src/pages/index.astro) orders the sections. [BaseLayout.astro](src/layouts/BaseLayout.astro) sets page metadata, loads IBM Plex locally and restores the reader’s theme. The [404 page](src/pages/404.astro) uses the same layout.
+- Check [DESIGN.md](DESIGN.md) and the [brand bible](docs/brand-bible.html) before changing [site styles](src/styles/ledger.css). Open the brand bible from its directory to see the logo and print examples.
+- The source artwork lives in `assets/logo/`. Development and build commands copy it to `public/logo/`. Edit the originals. Edit [field-notes.css](tokens/field-notes.css) for website and brand bible colors. The other exports in `tokens/` cover the original application palette and print references.
 
-- `DESIGN.md`: Plain-text design rules for web pages, application headers, and printed business documents. Coding agents read this file directly.
-- `assets/logo/`: Vector SVGs and PNG exports for the **Swiss & GDS Workflow Ledger** mark, lockups, app tiles, favicons, and misuse examples.
-- `tokens/`: Audited sRGB, OKLCH, and CIELAB D50 color definitions (`palette.json`, `tokens.css`, `tokens.dtcg.json`, `tailwind.palette.js`, `palette.gpl`, and `swatches.html`).
-- `docs/brand-bible.html`: Self-contained interactive brand book with light and dark modes, non-sepia paper stock comparison, 16px scale checks, and print-to-PDF layout rules.
-- `docs/brand-guidelines.md`: Written manual covering naming, tone, subdomain disclosures, and document templates.
-- `docs/company-profile.md`: Public-safe historical overview of the practice, its seven-phase delivery method, and its application portfolio.
+## Local checks
 
-## Visual summary
+Run these commands from the repository root with the project launcher. Install from the lockfile when dependencies change. Build before testing so the privacy checks can inspect generated files.
 
-The mark draws the three parts of the practice on a 120-unit grid: a left vertical audit margin and three horizontal workflow bars (*operations discovery*, *working software*, and *managed infrastructure*) that form a geometric `D`, paired with a green approval block (`#065F46`) on the middle row.
-
-Background surfaces avoid both pure digital white (`#FFFFFF`) and yellow-beige sepia tints. The default light ground is **Swiss Cool Platinum** (`#ECEFF2`, `oklch(0.951 0.005 245)`), which keeps chroma low (`0.005`) and leans cool (`245°`) so pages read like matte silver-gray paper rather than aged parchment or a glaring white lightbox. Dark surfaces use **Graphite Ledger** (`#11161D`) with **Platinum Mist** ink (`#DCE2EA`).
-
-## Quick usage
-
-Import `tokens/tokens.css` in web projects to pick up semantic roles for both themes:
-
-```css
-@import "./tokens/tokens.css";
-
-body {
-  background-color: var(--bi-background);
-  color: var(--bi-text);
-  font-family: var(--font-sans);
-}
+```sh
+jk-sbx-project implement 'timeout 180 npm ci'
+jk-sbx-project implement 'timeout 180 npm run check'
+jk-sbx-project implement 'timeout 180 npx cf build'
+jk-sbx-project implement 'timeout 180 npm test'
+jk-sbx-project publish 3000 'npm run dev -- --host 0.0.0.0 --port 3000'
 ```
 
-Open `docs/brand-bible.html` in any browser to inspect all logo files, contrast ratios, subdomain headers, and A4 proposal layouts offline.
+Open [localhost:3000](http://localhost:3000). Use `?theme=light` or `?theme=dark` to inspect a theme without changing the saved preference. Stop the local server with `jk-sbx-project stop`.
 
-## Website development & Cloudflare Workers Builds
+Check the examples with a keyboard and on a narrow screen. Confirm the project links open the right stories and the demo labels stay visible. Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
 
-The root website (`https://delegateops.business`) is built with **Astro**, **`@astrojs/cloudflare`**, and **Cloudflare CLI (`cf` 1.0)** using **Cloudflare Workers Static Assets** and a server-side **Cloudflare Turnstile** email-reveal endpoint (`/api/contact-reveal`).
+## Contact verification
 
-### Local container workflow
+For local verification, copy `.dev.vars.example` to the ignored `.dev.vars` and use the test values. The browser gets the public configuration from `GET /api/contact-reveal`. The Worker checks the token on `POST /api/contact-reveal` before returning the address. Keep the address out of source, static HTML, client scripts and test output.
 
-Copy `.dev.vars.example` to `.dev.vars` (gitignored) to test the Turnstile reveal flow locally with Cloudflare's dummy test keys, then run checks inside the project container:
+## Cloudflare Workers Builds
 
-```bash
-npm test
-npm run check
-npx cf build
-```
+The site uses Astro with `@astrojs/cloudflare` and Workers Static Assets. For GitHub builds, connect `ItsAdventureTime/delegateops-business` in Workers & Pages and use these settings.
 
-### Cloudflare Workers Builds (GitHub auto-deploy)
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Build | `npx cf build` |
+| Production deployment | `npx cf deploy --prebuilt` |
+| Preview deployment | `npx cf previews deploy` |
 
-Connect `ItsAdventureTime/delegateops-business` in **Cloudflare Dashboard → Compute (Workers & Pages) → Create application → Workers → Import a repository**:
-
-- **Production branch**: `main`
-- **Build command**: `npx cf build`
-- **Deploy command**: `npx cf deploy --prebuilt`
-- **Preview command**: `npx cf previews deploy`
-
-Configure the following Worker Secrets under **Settings → Variables and Secrets**:
+Set these values in the Worker’s Variables and Secrets settings.
 
 - `TURNSTILE_SITE_KEY`: Cloudflare Turnstile widget site key for `delegateops.business`
 - `TURNSTILE_SECRET_KEY`: Cloudflare Turnstile secret key validated by `POST /api/contact-reveal`

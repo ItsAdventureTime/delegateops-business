@@ -1,59 +1,39 @@
 ---
-import { deliveryPhases, stewardshipFunctions } from "../data/ledger-content";
+const phases = [
+  "Follow a transaction with the people who handle it, usually four to nine regular users.",
+  "Map the approvals, costs, exceptions and reports.",
+  "Review the proposed forms and screens with staff.",
+  "Build the database, permissions, application rules and interface.",
+  "Check calculations, access and failure cases with client reviewers.",
+  "Set up hosting and backups, then hand over the software and instructions.",
+  "Maintain the agreed services and plan any changes with the client.",
+];
+
+const practices = [
+  ["Govern", "Agree on who sets access rules and who maintains the application."],
+  ["Identify", "List the containers, PostgreSQL databases, file storage, domains and external services the application uses."],
+  ["Protect", "Limit access by role, use TLS, keep credentials separate and encrypt offsite backups."],
+  ["Detect", "Check availability, error logs and the history of changes to business records."],
+  ["Respond", "Isolate the affected service, preserve the logs and tell the client what happened."],
+  ["Recover", "Schedule backups and test the steps for restoring records and attachments."],
+];
 ---
 
-<section class="ledger-section" id="method" aria-labelledby="method-heading">
-  <div class="section-bar">
-    <h2 id="method-heading">Seven-phase delivery method and technical stewardship</h2>
-    <span class="section-meta">UK GDS whole-problem approach • NIST SP 1300 SMB reference</span>
-  </div>
-
-  <p class="section-intro">
-    Reconstructed from documented client deliveries. Work begins with existing staff handoffs and exceptions before database tables or screens are designed, following the UK Government Digital Service principle of solving the whole operational problem rather than shipping isolated screens.
-  </p>
-
-  <div class="phase-grid" role="list" aria-label="Seven-phase delivery sequence">
-    {
-      deliveryPhases.map((item) => (
-        <div class="phase-cell" role="listitem">
-          <span class="phase-index">{item.phase}</span>
-          <h3 class="phase-title">{item.title}</h3>
-          <p class="phase-desc">{item.detail}</p>
-        </div>
-      ))
-    }
-  </div>
-
-  <div id="stewardship" style="margin-top: 38px;">
-    <div class="band-header">
-      <h3>Infrastructure and operational risk stewardship</h3>
-      <span class="section-meta">Aligned with NIST CSF 2.0 Small Business Quick-Start Guide (SP 1300)</span>
-    </div>
-    <p class="band-note">
-      Software needs regular maintenance after launch. Ongoing operations follow the six functions of NIST Special Publication 1300 as a practical reference for small businesses, without claiming a formal third-party audit or certification.
-    </p>
-
-    <div class="ledger-table-wrap">
-      <table class="ledger-table ledger-table--stacked">
-        <thead>
-          <tr>
-            <th scope="col">NIST CSF 2.0 function</th>
-            <th scope="col">Business owner question</th>
-            <th scope="col">Operational practice in Delegate Ops systems</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            stewardshipFunctions.map((item) => (
-              <tr>
-                <td class="mono" data-label="NIST CSF 2.0"><strong>{item.nistFunction}</strong></td>
-                <td data-label="Owner question" style="color: var(--bi-text-muted);">{item.smbQuestion}</td>
-                <td data-label="Operational practice">{item.operationalPractice}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+<section class="process" id="method">
+  <div class="wrap split">
+    <h2>Who runs the system?</h2>
+    <div>
+      <p><strong>Your team</strong> controls the records. You decide who enters transactions, approves them and reviews reports.</p>
+      <p><strong>With managed support,</strong> I maintain the Linux containers, PostgreSQL databases, files and backups. We agree separately on new features and integrations.</p>
+      <details>
+        <summary>From first meeting to handover <span class="toggle" aria-hidden="true"></span></summary>
+        <ol>{phases.map((phase) => <li>{phase}</li>)}</ol>
+      </details>
+      <details id="stewardship">
+        <summary>How I maintain the system <span class="toggle" aria-hidden="true"></span></summary>
+        <p>I use the six functions in the NIST CSF 2.0 Small Business Quick-Start Guide (SP 1300) as a reference. Following the guide doesn’t certify the application or replace an independent audit.</p>
+        <dl>{practices.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+      </details>
     </div>
   </div>
 </section>

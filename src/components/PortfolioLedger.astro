@@ -1,176 +1,53 @@
 ---
-import {
-  commercialSystems,
-  educationalDemo,
-  type SystemDossier,
-} from "../data/ledger-content";
+import { commercialSystems, educationalDemo } from "../data/ledger-content";
 import WorkflowSpecimen from "./WorkflowSpecimen.astro";
-
-const allGroups: {
-  heading: string;
-  meta: string;
-  note: string;
-  items: SystemDossier[];
-  defaultOpenFirst: boolean;
-}[] = [
-  {
-    heading: "Commercial business applications (July–August 2026)",
-    meta: "1 client relationship • 4 companies • 4 custom applications",
-    note: "Developed under a single commercial relationship: contracted with Bridge Consulting Inc., with accounting, financial, and operational requirements gathered and validated alongside Bridge PH across four downstream companies.",
-    items: commercialSystems,
-    defaultOpenFirst: true,
-  },
-  {
-    heading: "Educational storefront demonstration",
-    meta: "Separate academic reference • Serverless Cloudflare stack",
-    note: "Classified separately from commercial client engagements. Developed free of charge as a reference application for a university Information Systems course.",
-    items: [educationalDemo],
-    defaultOpenFirst: false,
-  },
-];
 ---
 
-<section class="ledger-section" id="work" aria-labelledby="work-heading">
-  <div class="section-bar">
-    <h2 id="work-heading">Documented application portfolio</h2>
-    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-      <span class="section-meta">5 operational dossiers</span>
-      <button
-        type="button"
-        class="btn btn-secondary"
-        id="toggle-all-dossiers"
-        style="min-height: 36px; padding: 6px 12px; font-size: 0.78125rem;"
-      >
-        Expand all dossiers
-      </button>
-    </div>
-  </div>
-
-  {
-    allGroups.map((group, groupIndex) => (
-      <div class={groupIndex > 0 ? "band-divider" : ""} style={groupIndex > 0 ? "margin-top: 36px;" : ""}>
-        <div class="band-header">
-          <h3>{group.heading}</h3>
-          <span class="section-meta">{group.meta}</span>
-        </div>
-        <p class="band-note">{group.note}</p>
-
-        <div class="dossier-stack">
-          {group.items.map((item, idx) => (
-            <details
-              class="dossier-item"
-              id={item.anchor}
-              open={group.defaultOpenFirst && idx === 0}
-              data-dossier-details
-            >
-              <summary class="dossier-summary">
-                <div>
-                  <span class="dossier-name">{item.name}</span>
-                  <span class="dossier-industry">{item.industry}</span>
-                </div>
-
-                <span class="dossier-summary-problem">{item.summaryProblem}</span>
-
-                <span class={`status-pill status-pill--${item.badgeTone}`}>
-                  <span class="status-dot" aria-hidden="true" />
-                  {item.badgeLabel}
-                </span>
-
-                <span class="dossier-chevron" aria-hidden="true">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 16 16"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M4 6l4 4 4-4" />
-                  </svg>
-                </span>
-              </summary>
-
-              <div class="dossier-body">
-                <div class="dossier-columns">
-                  <div class="dossier-prose">
-                    {item.storyParagraphs.map((paragraph) => (
-                      <p>{paragraph}</p>
-                    ))}
-
-                    {item.publicDemoUrl && (
-                      <div style="margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
-                        <a
-                          class="btn btn-accent"
-                          href={item.publicDemoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <span>Open {item.publicDemoHost}</span>
-                          <svg
-                            width="14"
-                            height="14"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.6"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            aria-hidden="true"
-                          >
-                            <path d="M5 11L11 5" />
-                            <path d="M6 5h5v5" />
-                          </svg>
-                        </a>
-                        <span class="section-meta">Endorsed badge: {item.badgeLabel}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <dl class="spec-dl">
-                    <div class="spec-row">
-                      <dt>Operational capabilities</dt>
-                      <dd>
-                        <ul class="tag-list">
-                          {item.capabilities.map((cap) => (
-                            <li class="tag-chip">{cap}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </div>
-
-                    <div class="spec-row">
-                      <dt>Documented technology</dt>
-                      <dd>
-                        <ul class="tag-list">
-                          {item.stack.map((tech) => (
-                            <li class="tag-chip">{tech}</li>
-                          ))}
-                        </ul>
-                      </dd>
-                    </div>
-
-                    <div class="spec-row">
-                      <dt>Scope &amp; demonstration status</dt>
-                      <dd style="color: var(--bi-text-muted); line-height: 1.52;">
-                        {item.scopeDisclosure}
-                      </dd>
-                    </div>
-                  </dl>
-                </div>
-
-                <WorkflowSpecimen
-                  title={item.specimenTitle}
-                  steps={item.specimenSteps}
-                />
-              </div>
-            </details>
-          ))}
-        </div>
+<section class="projects" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="project-intro">
+      <h2 id="work-title">Custom software for four businesses</h2>
+      <div>
+        <p>I’m Juan Karlo de Guzman. I built these four applications for one client in July and August 2026.</p>
+        <p>Bridge Consulting Inc. handled the contract. Bridge PH reviewed the accounting workflows.</p>
       </div>
-    ))
-  }
+    </div>
+    <div class="project-header">
+      <h3>Commercial projects</h3>
+      <button type="button" id="toggle-all-dossiers" hidden>Expand all projects</button>
+    </div>
+    {[...commercialSystems, educationalDemo].map((item) => (
+      <>
+        {item === educationalDemo && <h3 class="education">Classroom project</h3>}
+        <details id={"work-" + item.id} data-dossier-details>
+          <summary>
+            <span class="project-name">{item.name}{item !== educationalDemo && <small>{item.industry}</small>}</span>
+            <span>{item.summary}</span>
+            <span class="toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="project-body">
+            <div>
+              {item.story.map((paragraph) => <p>{paragraph}</p>)}
+              <p class="disclosure"><strong>{item.demo ? "Demo limits" : "Scope"}</strong> {item.disclosure}</p>
+              {item.demo && (
+                <div class="demo">
+                  <span>{item.demo.label}</span>
+                  <a class="button" href={item.demo.url}>Open {item.name} demo</a>
+                </div>
+              )}
+            </div>
+            <div>
+              {"chapters" in item && <WorkflowSpecimen project={item} />}
+              <h4>Features</h4>
+              <ul>{item.features.map((feature) => <li>{feature}</li>)}</ul>
+              <h4>Technology</h4>
+              <p>{item.stack.join(", ")}</p>
+            </div>
+          </div>
+        </details>
+      </>
+    ))}
+  </div>
 </section>
 
 <script>
@@ -181,10 +58,11 @@ const allGroups: {
 
   function syncToggleAllText() {
     if (!toggleAllBtn) return;
+    toggleAllBtn.hidden = false;
     const allOpen = detailsList.every((el) => el.open);
     toggleAllBtn.textContent = allOpen
-      ? "Collapse all dossiers"
-      : "Expand all dossiers";
+      ? "Collapse all projects"
+      : "Expand all projects";
   }
 
   toggleAllBtn?.addEventListener("click", () => {

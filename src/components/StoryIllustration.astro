@@ -1,0 +1,153 @@
+---
+interface Props {
+  projectId: string;
+}
+
+const { projectId } = Astro.props;
+const wheelId = `wheel-${projectId}`;
+---
+
+<svg class="drawing" viewBox="0 0 560 270" width="560" height="270" fill="none"
+  stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+  aria-hidden="true" focusable="false">
+  <defs>
+    <g id={wheelId}>
+      <circle r="22" fill="currentColor" />
+      <circle r="14" fill="var(--paper)" />
+      <circle r="6" fill="var(--soft)" />
+      {[0, 60, 120, 180, 240, 300].map(angle =>
+        <circle transform={`rotate(${angle})`} cy="10" r="1.25" stroke="none" fill="currentColor" />)}
+    </g>
+  </defs>
+  {projectId === "padang" && (
+    <g stroke="none">
+      <circle class="sun" cx="393" cy="70" r="56" />
+      <path class="skyline" d="M15 243v-59h31v-65h37v61h58v-38h32v53h54v-21h127v42h94v-79h27v-28h40v89h23v45Z" />
+    </g>
+  )}
+  {projectId === "pimascor" && (
+    <g stroke="none">
+      <circle class="sun" cx="407" cy="84" r="61" />
+      <path class="skyline" d="M7 242v-62h34v-31h38v41h96v-19h171v27h70v-36h50l43-19v23h30v76Z" />
+      <path class="ink" d="M49 72q10-6 19 2 9-10 19-6-11 1-18 11-9-8-20-7zm53-23q9-4 15 2 6-7 14-4-9 2-14 9-7-7-15-7z"/>
+    </g>
+  )}
+  <path d="M5 244H550M66 254h90m12 0h19m196 0h88m9 0h9" class="ground" />
+
+  {projectId === "pimascor" && (
+    <>
+      <g class="distance">
+        <path d="M8 235h15v-57h32v-22h21v22h12v-40h9v40h18v-19l52-17v74m247 14h35v-88l32-19v20l33-20v47h24v63" />
+        <path d="M138 71L235 22l150 42v7H138zM230 33v158h29V36M230 61l29-25m-29 45 29-23m-29 48 29-23m-29 48 29-23M145 71v20m12-20v20m-19 0h27l-9 10h-9zM298 71v30m32-30v30" />
+        <path d="M44 105h38m-17 9h43m348-20h37m-19 8h45" />
+      </g>
+      <g class="machine">
+        <path d="M57 209h302v16H57zM349 216h139v10H349z" class="metal" />
+        <path d="M54 201h291v9H54zm102 17h87v17h-87z" class="paper" />
+        <path d="M166 220v13m67-13v13m34-11h23m-235-6h-7v16h7" />
+        <g class="cargo">
+          <rect x="61" y="105" width="279" height="96" rx="2" class="wash" />
+          <path d="M62 112h277M62 194h277" />
+          {Array.from({length: 24}, (_, i) => (
+            <path d={`M${70 + i * 11.35} 118v70`} class="rib" />
+          ))}
+          <path d="M61 105h15v7H61zm264 0h15v7h-15zM61 194h15v7H61zm264 0h15v7h-15z" class="ink" />
+        </g>
+        <g class="cab">
+          <path d="M358 209v-90q0-10 10-10h63q11 0 15 10l22 48 17 7v43h-32l-9-16h-40l-16 16h-30z" class="solid" />
+          <path d="M375 123h53q5 0 8 6l16 36h-77z" class="paper" />
+          <path d="M393 123v42m18 0 25-31m-30 31 16-20M373 176h13" />
+          <path d="M463 178h22v18h-22zM462 205h29v13h-29zM343 147h8v62h-8z" class="paper" />
+          <path d="M470 182h15m-15 5h15m-27-26 12-16h6v13h-6" />
+        </g>
+        {[94, 143, 306, 424].map(x => <use href={`#${wheelId}`} x={x} y="221" />)}
+      </g>
+      <path d="M533 201v41m-10-41h20l-10-18z" class="paper" />
+      <path d="M11 217h24m-18 9h10" class="accent" />
+    </>
+  )}
+
+  {projectId === "accustandard" && (
+    <>
+      <path class="skyline" stroke="none" d="M27 242V113h494v129ZM153 113V66h225v47ZM174 66V43h59v23ZM249 66V25h67v41Z" />
+      <g class="distance">
+        <path d="M27 242V113h494v129M27 173h495M143 113v129m270-129v129M153 113V66h225v47M174 66V43h59v23m16 0V25h67v41" />
+        {Array.from({length: 3}, (_, i) => (
+          <path transform={`translate(${i * 36} 0)`} d="M36 166v-30h7v-10h15v10h6v30zM36 145h28m-28 12h28M36 235v-47h28v47zm382-68v-39h26v39zm0 68v-49h26v49z" />
+        ))}
+      </g>
+      <g class="parcel">
+        <path d="M99 119h228v124H99z" class="wash" />
+        <path d="M99 119l30-32h228l-30 32zm228 0 30-32v124l-30 32z" class="metal" />
+        <path d="M195 119l30-32h43l-30 32v35l-11-7-10 7-11-7-11 7z" class="paper" />
+        <path d="M114 210v-24m-7 7 7-7 7 7m13 17v-24m-7 7 7-7 7 7m-38 25h46" />
+        <path d="M161 175h130v54H161z" class="paper" />
+        {[0, 4, 10, 13, 19, 26, 29, 33, 41, 44, 50, 59, 65, 69, 75, 78, 85, 90, 95, 98, 105].map((x, i) =>
+          <path d={`M${173+x} 185v23`} stroke-width={i % 4 === 1 ? 4 : 1.5} />)}
+        <path d="M173 217h24m7 0h15m5 0h19m6 0h23" stroke-width="3" />
+        <path d="M153 173h146" class="scan" stroke-width="4" />
+      </g>
+      {[0, 1].map((i) => (
+        <g transform={`translate(${315 + i*77} ${i*23}) scale(${1-i*.095})`}>
+          <path d="M22 119v18q-18 8-18 25v71q0 10 10 10h59q10 0 10-10v-71q0-18-18-25v-18z" class="paper" />
+          <rect x="16" y="103" width="56" height="23" rx="3" class="metal" />
+          <path d="M23 110v9m8-9v9m8-9v9m8-9v9m8-9v9m8-9v9" />
+          <path d="M4 170h79v56H4z" class="solid" />
+          <path d="M44 183v30m-15-15h30" stroke="var(--paper)" stroke-width="8" stroke-linecap="butt" />
+        </g>
+      ))}
+    </>
+  )}
+
+  {projectId === "le-mans" && (
+    <>
+      <path class="skyline" stroke="none" d="M19 244V105h110V85h277v20h122v139ZM171 85V52h172v33Z" />
+      <g class="distance">
+        <path d="M19 244V105h110V85h277v20h122v139M171 85V52h172v33M189 52v33m32-33v33m32-33v33m32-33v33m32-33v33M129 98h277m-277 9h277m-277 9h277" />
+        <path d="M27 235v-61h60v61zm1-46h58m-58 15h58m-58 15h58m402 16v-96h20v96" />
+      </g>
+      <path d="M89 243h393m-327-2 105-42m135 42-105-42M260 199h30" stroke-width="5" class="accent" />
+      <g class="car">
+        <path d="M80 198h404v9H80z" class="metal" />
+        <path d="M95 155l18-32 62-9 57-40q7-5 21-5h74q14 0 26 11l57 43 51 11 21 24v21H87v-20z" class="wash"/>
+        <path d="M188 119l52-35q6-4 17-4h66q11 0 20 8l43 31z" class="paper" />
+        <path d="M273 80v94m-10-94-8 39m83-31 15 31m-149 2v40l6 13m146-51v51m-125-43h15m50 0h15" />
+        <path d="M92 155h44l-9-15h-23zm346-10h31l10 13h-24zM211 167h138" class="solid" stroke-width="3" />
+        <path d="M405 123l55 11 12 13-70-14z" class="hood solid"/>
+        <path d="M78 170h56v10H78zm370 0h38v10h-38z" class="paper" />
+        <use href={`#${wheelId}`} x="168" y="175" />
+        <use href={`#${wheelId}`} x="405" y="175" />
+      </g>
+      <path d="M20 242l13-44h8l13 44zm7-20h20m-17-11h14" class="solid" />
+    </>
+  )}
+
+  {projectId === "padang" && (
+    <>
+      <g class="distance">
+        <path d="M8 244v-77h31v-33h54v97m294 9V138h49v-34h58v54h43v82M26 186h39m-39 20h39m402-80h17m-17 12h17" />
+      </g>
+      <path d="M165 243V46h26v197zM165 46l13-38 13 38M140 79 178 8l246 71" class="paper" />
+      {Array.from({length:7}, (_, i) =>
+        <path d={`M165 ${48+i*27}l26 27m-26 0 26-27`} stroke-width="1.5" />)}
+      <path d="M63 79h404v15H63zM63 94h49v27H63zM190 64h38v50h-38z" class="solid" />
+      <path d="M196 69h26v22h-26z" class="paper" />
+      {Array.from({length:14}, (_, i) =>
+        <path d={`M${233+i*16} 94l8-15 8 15`} stroke="var(--paper)" stroke-width="1.3" />)}
+      <g class="load">
+        <path d="M376 51v74m13-74v74m-17 0h21l-10 12zM383 137l-42 18m42-18 42 18" />
+        <path d="M325 155h116v10H325z" class="solid" />
+      </g>
+      <path d="M223 244v-98h74v98M86 244v-79h78v79z" class="metal" />
+      <path d="M218 146h85m-79 23h73m-73 24h73m-73 24h73M249 146v97m25-97v97" />
+      {[0, 1, 2].map(i => (
+        <g class={`floor floor-${i}`} transform={`translate(313 ${218-i*30})`}>
+          <path d="M0 0h157v25H0z" class="wash" />
+          <path d="M10 25V9h32v16m20 0V9h32v16m20 0V9h32v16" class="paper"/>
+          <path d="M-5-5h167v6H-5z" class="solid" />
+        </g>
+      ))}
+      <path d="M12 241h206m-183 0v-28h110v28m-91-28v28m27-28v28m27-28v28" stroke-width="3" />
+    </>
+  )}
+</svg>

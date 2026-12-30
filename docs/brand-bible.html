@@ -1,366 +1,191 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light" data-paper="platinum">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Delegate Ops Business Support Services — Brand Bible</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Delegate Ops Business Support Services | Brand bible</title>
+  <link rel="stylesheet" href="../tokens/field-notes.css">
   <style>
-    :root {
-      /* Official Default: Swiss Cool Platinum (#ECEFF2, oklch 0.951 0.005 245) — zero pure white, zero sepia */
-      --bi-desk: #DFE4EA;
-      --bi-background: #ECEFF2;
-      --bi-surface: #F3F5F7;
-      --bi-surface-alt: #E1E6EC;
-      --bi-text: #0F172A;
-      --bi-text-muted: #334155;
-      --bi-primary: #0F172A;
-      --bi-accent: #065F46;
-      --bi-border: #C5CED8;
-      --bi-focus: #046C4E;
-      --font-sans: 'IBM Plex Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-      --font-mono: 'IBM Plex Mono', 'SF Mono', 'JetBrains Mono', 'Menlo', monospace;
+    * { box-sizing: border-box }
+    body { margin: auto; width: min(90%,74rem); background: var(--bi-background); color: var(--bi-text); font: 1.125rem/1.55 var(--font-sans); overflow-wrap: anywhere }
+    header, nav, .tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.4rem }
+    header { padding: 1.25rem 0; justify-content: space-between }
+    header img { width: 12rem }
+    a,button { color: var(--bi-link); text-underline-offset: .2em; min-height: 44px }
+    nav a { display: grid; align-items: center }
+    button { padding: .65rem 1rem; cursor: pointer; background: none; font: inherit; border: 1px solid }
+    button:hover { text-decoration: underline }
+    :focus-visible { outline: 3px solid var(--bi-focus); outline-offset: 3px }
+    h1,h2,h3 { margin: 0; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance }
+    h1 { font-size: clamp(3rem,7vw,6rem) }
+    h2 { font-size: clamp(2rem,4vw,3.75rem); margin-bottom: 1.5rem }
+    h3 { font-size: 1.5rem }
+    p { max-width: 62ch }
+    section, footer { border-top: 1px solid var(--bi-border); padding: clamp(2rem,5vw,4.5rem) 0 }
+    .cover,.pair,.logos,.swatches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem }
+    .cover { background: var(--bi-surface-alt); align-items: center; padding: 5%; grid-template-columns: 2fr 1fr }
+    .cover img { width: 85%; justify-self: center }
+    .swatches { gap: 1rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)) }
+    .swatches button { text-align: left; border-color: var(--bi-border); color: inherit; padding: 0 1rem 1rem }
+    .sample { display: block; block-size: 5rem; margin: 0 -1rem .75rem; print-color-adjust: exact }
+    code,output { font: 1rem/1.4 var(--font-mono) }
+    small,code { display: block; color: var(--bi-text-muted) }
+    figure,.sheet { margin: 0; background: var(--bi-surface); padding: clamp(1rem,3vw,2rem); color: var(--bi-text) }
+    figure { color-scheme: light }
+    .night { color-scheme: dark }
+    figure img { display: block; width: 100%; max-width: 20rem; height: 8rem; object-fit: contain; margin: 1rem auto 2rem }
+    .wrong img { height: 5rem }
+    figcaption { font-size: 1rem }
+    table { width: 100%; font-size: 1rem; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums }
+    td,th { padding: .65rem .25rem; border-bottom: 1px solid var(--bi-border) }
+    @media(max-width: 46rem) {
+      .cover,.pair,.logos { grid-template-columns: 1fr }
+      .cover img { width: 6rem; grid-row: 1; justify-self: start }
     }
-    html[data-paper="chalk"] {
-      /* Approved Alternative 1: Gallery Matte Chalk (#EDEDEB, oklch 0.946 0.002 105) */
-      --bi-desk: #E0E0DD;
-      --bi-background: #EDEDEB;
-      --bi-surface: #F4F4F2;
-      --bi-surface-alt: #E3E3E0;
-      --bi-border: #C9CAC6;
-    }
-    html[data-paper="sage"] {
-      /* Approved Alternative 2: Sage Quartz Mist (#E9EFEC, oklch 0.946 0.008 164) */
-      --bi-desk: #DCE5E0;
-      --bi-background: #E9EFEC;
-      --bi-surface: #F1F5F3;
-      --bi-surface-alt: #DEE7E2;
-      --bi-border: #C0CEC6;
-    }
-    html[data-theme="dark"] {
-      /* Composed Dark Theme: Graphite Ledger (#11161D) + Platinum Mist (#DCE2EA) */
-      --bi-desk: #0B0F14;
-      --bi-background: #11161D;
-      --bi-surface: #171E27;
-      --bi-surface-alt: #0D1117;
-      --bi-text: #DCE2EA;
-      --bi-text-muted: #94A3B8;
-      --bi-primary: #DCE2EA;
-      --bi-accent: #34D399;
-      --bi-border: #273240;
-      --bi-focus: #34D399;
-    }
-    * { box-sizing: border-box; }
-    ::selection { background: var(--bi-accent); color: #F3F5F7; }
-    body {
-      margin: 0;
-      background: var(--bi-desk);
-      color: var(--bi-text);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.55;
-      padding: 28px 20px 72px;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-    html[data-theme="dark"] body { line-height: 1.62; letter-spacing: 0.004em; }
-    .container { max-width: 1160px; margin: 0 auto; }
-    h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 600; letter-spacing: -0.02em; }
-    p, li, td { text-wrap: pretty; max-width: 70ch; }
-
-    .controls {
-      position: sticky;
-      top: 12px;
-      z-index: 20;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      background: var(--bi-background);
-      border: 1px solid var(--bi-border);
-      border-radius: 12px;
-      padding: 12px 16px;
-      margin-bottom: 24px;
-    }
-    .controls label { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--bi-text-muted); }
-    select, button {
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--bi-border);
-      background: var(--bi-surface);
-      color: var(--bi-text);
-      cursor: pointer;
-    }
-    select { border-radius: 8px; }
-    select:focus-visible, button:focus-visible { outline: 2px solid var(--bi-focus); outline-offset: 2px; }
-    button.active { background: var(--bi-text); color: var(--bi-background); border-color: var(--bi-text); }
-    .squint .sheet { filter: blur(2.2px); }
-
-    .sheet {
-      background: var(--bi-background);
-      border: 1px solid var(--bi-border);
-      border-radius: 14px;
-      padding: 36px;
-      margin-bottom: 24px;
-    }
-    .sheet-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--bi-border);
-      margin-bottom: 24px;
-    }
-    .sheet-header h1 { font-size: 28px; }
-    .sheet-header h2 { font-size: 22px; }
-    .meta-note { font-family: var(--font-mono); font-size: 12px; color: var(--bi-text-muted); font-variant-numeric: tabular-nums; }
-
-    .grid-2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .panel {
-      background: var(--bi-surface);
-      border: 1px solid var(--bi-border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .panel h3 { font-size: 16px; margin-bottom: 8px; }
-    .panel p { margin: 0 0 12px; font-size: 14px; color: var(--bi-text-muted); }
-    .panel img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--bi-border); }
-
-    table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--bi-border); vertical-align: top; }
-    th { font-family: var(--font-mono); font-size: 11.5px; color: var(--bi-text-muted); width: 32%; }
-    code { font-family: var(--font-mono); font-size: 12.5px; background: var(--bi-surface-alt); padding: 2px 6px; border-radius: 4px; }
-
-    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-top: 18px; }
-    .swatch { border: 1px solid var(--bi-border); border-radius: 10px; overflow: hidden; background: var(--bi-surface); }
-    .swatch-chip { height: 56px; border-bottom: 1px solid var(--bi-border); }
-    .swatch-body { padding: 10px 12px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.45; }
-
-    .badge {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: #D6E0EE;
-      color: #1E3A8A;
-    }
-    .badge.ok { background: #D5EAE2; color: #065F46; }
-    .badge.warn { background: #EADCC9; color: #7C3A0A; }
-
-    .doc-specimen {
-      background: var(--bi-surface);
-      border: 1px solid var(--bi-border);
-      border-top: 5px solid var(--bi-primary);
-      border-radius: 8px;
-      padding: 24px;
-    }
-    .doc-specimen h3 { font-size: 17px; margin-bottom: 4px; }
-
     @media print {
-      .controls { display: none; }
-      body { padding: 0; background: #ECEFF2; }
-      .sheet { page-break-inside: avoid; margin-bottom: 16px; }
+      @page { size: A4; margin: 14mm }
+      body { width: 100%; font-size: 10pt }
+      nav,.tools,header button { display: none }
+      h2 { font-size: 24pt }
+      section { break-before: page; padding: 1rem 0 }
+      .cover { break-before: auto }
+      figure,.sheet,.swatches button,tr { break-inside: avoid }
+      .swatches { grid-template-columns: repeat(3,1fr) }
+      .sample { height: 2rem }
+      .night { print-color-adjust: exact }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="controls">
-      <label for="paperSelect">Light paper stock:</label>
-      <select id="paperSelect">
-        <option value="platinum">Swiss Cool Platinum (#ECEFF2 — Default)</option>
-        <option value="chalk">Gallery Matte Chalk (#EDEDEB — Neutral)</option>
-        <option value="sage">Sage Quartz Mist (#E9EFEC — Emerald Tint)</option>
-      </select>
-      <button type="button" id="themeBtn">Dark Graphite (#11161D)</button>
-      <button type="button" id="squintBtn">Squint Blur Test</button>
-      <button type="button" onclick="window.print()">Print / Save PDF</button>
-    </div>
-
-    <!-- Sheet 1: Identity overview -->
-    <section class="sheet">
-      <div class="sheet-header">
-        <h1>Delegate Ops Business Support Services</h1>
-        <span class="meta-note">Swiss &amp; GDS Workflow Ledger • Brand Bible</span>
+  <header>
+    <strong>Delegate Ops Business Support Services</strong>
+    <nav aria-label="Brand guide"><a href="#color">Color</a><a href="#mark">Logo</a><a href="#voice">Writing</a><a href="#use">Applications</a></nav>
+    <button id="mode" hidden>Switch theme</button>
+  </header>
+  <main>
+    <section class="cover">
+      <div>
+        <h1>Brand bible</h1>
+        <p>Delegate Better. Operate Smarter.</p>
+        <p>Show the work through the people who do it. Start with a decision they make every day.</p>
+        <a href="brand-guidelines.md">Editorial and production guidelines</a>
       </div>
-      <div class="grid-2">
-        <div class="panel">
-          <img src="../assets/logo/logo-full.svg" alt="Delegate Ops Business Support Services Primary Signature Lockup" style="margin-bottom: 14px;" />
-          <p style="margin-bottom: 0;">All wordmarks in <code>assets/logo/</code> are outlined directly from SIL Open Font License 1.1 <strong>IBM Plex Sans</strong> and <strong>IBM Plex Mono</strong> paths so they render identically on every operating system without installed fonts.</p>
-        </div>
-        <table>
-          <tr><th>Preferred name</th><td><strong>Delegate Ops Business Support Services</strong></td></tr>
-          <tr><th>Short name</th><td><strong>Delegate Ops</strong> (always two words with a space)</td></tr>
-          <tr><th>Archived spellings</th><td><code>DelegateOps</code>, <code>DOS</code> (historical records only)</td></tr>
-          <tr><th>Tagline</th><td><strong>Delegate Better. Operate Smarter.</strong></td></tr>
-          <tr><th>Operating thesis</th><td><strong>Understand the work. Build the system.</strong></td></tr>
-          <tr><th>Founder</th><td>Juan Karlo de Guzman (Founder and Product Engineer)</td></tr>
-          <tr><th>Base &amp; domain</th><td>Philippines • <code>delegateops.business</code></td></tr>
-        </table>
-      </div>
+      <img src="../assets/logo/logo-mark.svg" alt="Three slate rows form a D with an emerald block on the middle row" style="background:#c4efe1;padding:10%">
     </section>
-
-    <!-- Sheet 2: Logo lockups and minimum sizes -->
-    <section class="sheet">
-      <div class="sheet-header">
-        <h2>Logo versions, clear space, and minimum sizes</h2>
-        <span class="meta-note">Canonical 120×120 grid • Pure &lt;path&gt; outlines</span>
-      </div>
-      <div class="grid-3" style="margin-bottom: 18px;">
-        <div class="panel">
-          <h3>Workhorse horizontal</h3>
-          <p>For proposals, invoices, and standard headers. Minimum width: <code>160px</code> / <code>42mm</code>.</p>
-          <img src="../assets/logo/logo-horizontal-clean.svg" alt="Horizontal Clean Lockup" />
-        </div>
-        <div class="panel">
-          <h3>Stacked lockup</h3>
-          <p>For centered covers and square frames. Minimum width: <code>150px</code> / <code>40mm</code>.</p>
-          <img src="../assets/logo/logo-stacked.svg" alt="Stacked Lockup" />
-        </div>
-        <div class="panel">
-          <h3>Reversed dark &amp; 1-color</h3>
-          <p>For Graphite Ledger (<code>#11161D</code>) headers and single-ink printing or stamps.</p>
-          <img src="../assets/logo/logo-dark.svg" alt="Dark Reversed Lockup" style="margin-bottom: 10px;" />
-          <img src="../assets/logo/logo-mono-ink.svg" alt="One-Color Print Lockup" />
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="panel">
-          <h3>Compact &amp; 16px favicon</h3>
-          <p>Use <code>logo-compact.svg</code> below <code>160px</code> and pixel-snapped <code>favicon.svg</code> at <code>16×16px</code>.</p>
-          <img src="../assets/logo/logo-compact.svg" alt="Compact Lockup" style="margin-bottom: 12px;" />
-          <div style="display:flex;align-items:center;gap:18px;">
-            <img src="../assets/logo/logo-icon.svg" alt="64px App Icon" style="width:64px;height:64px;" />
-            <img src="../assets/logo/favicon.svg" alt="32px Favicon" style="width:32px;height:32px;border-radius:4px;" />
-            <img src="../assets/logo/favicon.svg" alt="16px Favicon" style="width:16px;height:16px;border-radius:2px;" />
-            <span class="meta-note">64px / 32px / 16px</span>
-          </div>
-        </div>
-        <div class="panel">
-          <h3>Misuse: closing workflow gaps</h3>
-          <p>Never merge the left audit spine, workflow rows, or emerald status block.</p>
-          <img src="../assets/logo/misuse-1-filled-gaps.svg" alt="Misuse Filled Gaps" />
-        </div>
-        <div class="panel">
-          <h3>Misuse: removing the word space</h3>
-          <p>Never join the name into <code>DelegateOps</code> on new pages or documents.</p>
-          <img src="../assets/logo/misuse-2-unspaced-name.svg" alt="Misuse Unspaced Name" />
-        </div>
-      </div>
-    </section>
-
-    <!-- Sheet 3: Color architecture without pure white or sepia -->
-    <section class="sheet">
-      <div class="sheet-header">
-        <h2>Color palette without pure white or yellow sepia</h2>
-        <span class="meta-note">Audited WCAG 2.2 AA/AAA &amp; CVD • tokens/palette.json</span>
-      </div>
-      <p>Warm yellow-beige backgrounds (<code>hue 75°–95°</code> above <code>0.01</code> chroma) look like yellowed newsprint, while pure white (<code>#FFFFFF</code>) causes harsh screen glare. <strong>Swiss Cool Platinum</strong> (<code>#ECEFF2</code>, <code>oklch(0.951 0.005 245)</code>) keeps chroma at <code>0.005</code> on a cool <code>245°</code> slate axis so pages look like fresh silver-gray paper.</p>
-      <img src="../assets/logo/paper-calibration-board.svg" alt="Paper Calibration Comparison" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--bi-border);margin: 14px 0 6px;" />
-
+    <section id="color">
+      <h2>Color by purpose</h2>
+      <p>Cobalt marks an action. Emerald shows where you are in a story. Keep text links underlined and name every status. Use pale rules only to separate items.</p>
+      <div class="tools"><span>Choose a swatch to copy its hex value.</span><output id="feedback" aria-live="polite"></output></div>
       <div class="swatches">
-        <div class="swatch"><div class="swatch-chip" style="background:#ECEFF2;"></div><div class="swatch-body"><strong>Swiss Cool Platinum</strong><br/>#ECEFF2 • rgb(236, 239, 242)<br/>oklch(0.951 0.005 245)<br/>Light page ground</div></div>
-        <div class="swatch"><div class="swatch-chip" style="background:#F3F5F7;"></div><div class="swatch-body"><strong>Matte Pearl</strong><br/>#F3F5F7 • rgb(243, 245, 247)<br/>oklch(0.968 0.003 245)<br/>Elevated card surface</div></div>
-        <div class="swatch"><div class="swatch-chip" style="background:#0F172A;"></div><div class="swatch-body"><strong>Deep Ledger Slate</strong><br/>#0F172A • rgb(15, 23, 42)<br/>15.65:1 on #ECEFF2 (AAA)<br/>Primary text &amp; mark</div></div>
-        <div class="swatch"><div class="swatch-chip" style="background:#065F46;"></div><div class="swatch-body"><strong>Stewardship Emerald</strong><br/>#065F46 • rgb(6, 95, 70)<br/>6.58:1 on #ECEFF2 (AA)<br/>Verified approval block</div></div>
-        <div class="swatch"><div class="swatch-chip" style="background:#11161D;"></div><div class="swatch-body"><strong>Graphite Ledger</strong><br/>#11161D • rgb(17, 22, 29)<br/>12.64:1 vs #DCE2EA (AAA)<br/>Dark theme ground</div></div>
+        <button data-role="background" disabled><span class="sample" style="background:var(--bi-background)"></span>Paper<code>#EDF3F3 / #0C1E29</code><small>Page</small></button>
+        <button data-role="surface" disabled><span class="sample" style="background:var(--bi-surface)"></span>Sheet<code>#F4F7F6 / #142E3A</code><small>Example records</small></button>
+        <button data-role="surface-alt" disabled><span class="sample" style="background:var(--bi-surface-alt)"></span>Sea glass<code>#C4EFE1 / #103F40</code><small>Illustration and contact</small></button>
+        <button data-role="text" disabled><span class="sample" style="background:var(--bi-text)"></span>Ink<code>#0F172A / #E3F2F3</code><small>Headings and body</small></button>
+        <button data-role="text-muted" disabled><span class="sample" style="background:var(--bi-text-muted)"></span>Pencil<code>#3D5260 / #BBD0D6</code><small>Supporting copy</small></button>
+        <button data-role="primary" disabled><span class="sample" style="background:var(--bi-primary)"></span>Slate<code>#0F172A / #DCE2EA</code><small>Logo</small></button>
+        <button data-role="accent" disabled><span class="sample" style="background:var(--bi-accent)"></span>Emerald<code>#065F46 / #34D399</code><small>Logo and story progress</small></button>
+        <button data-role="on-accent" disabled><span class="sample" style="background:var(--bi-on-accent)"></span>On emerald<code>#F4F7F6 / #0C1E29</code><small>Selected text</small></button>
+        <button data-role="link" disabled><span class="sample" style="background:var(--bi-link)"></span>Cobalt<code>#2045BF / #A7C7FF</code><small>Links and buttons</small></button>
+        <button data-role="on-link" disabled><span class="sample" style="background:var(--bi-on-link)"></span>On cobalt<code>#F4F7F6 / #0C1E29</code><small>Button text</small></button>
+        <button data-role="focus" disabled><span class="sample" style="background:var(--bi-focus)"></span>Focus<code>#6724B0 / #F5BDFF</code><small>Keyboard outline</small></button>
+        <button data-role="border" disabled><span class="sample" style="background:var(--bi-border)"></span>Rule<code>#ABC0C3 / #42606A</code><small>Dividers only</small></button>
+        <button data-role="success" disabled><span class="sample" style="background:var(--bi-success)"></span>Approved<code>#065F46 / #68EFBD</code><small>Approved record</small></button>
+        <button data-role="warning" disabled><span class="sample" style="background:var(--bi-warning)"></span>Review<code>#794000 / #FFCF78</code><small>Pending review</small></button>
+        <button data-role="danger" disabled><span class="sample" style="background:var(--bi-danger)"></span>Revision<code>#9B2536 / #FFA7B0</code><small>Needs revision or error</small></button>
+        <button data-role="info" disabled><span class="sample" style="background:var(--bi-info)"></span>Demo<code>#2045BF / #A7C7FF</code><small>Demo label</small></button>
       </div>
+      <p><a href="../tokens/field-notes.css">Screen colors</a> · <a href="../DESIGN.md">Contrast ratios</a> · <a href="../assets/logo/paper-calibration-board.svg">Print samples</a></p>
     </section>
-
-    <!-- Sheet 4: Typography and numerical tables -->
-    <section class="sheet">
-      <div class="sheet-header">
-        <h2>Typography and tabular numbers</h2>
-        <span class="meta-note">IBM Plex Sans &amp; IBM Plex Mono • SIL OFL-1.1</span>
+    <section id="mark">
+      <h2>Leave the channels open</h2>
+      <p>The symbol fits a 120-unit square. Leave half its height clear on all sides. For a signature, leave the height of the capital D around the whole lockup.</p>
+      <div class="logos">
+        <figure class=""><img src="../assets/logo/logo-horizontal-clean.svg" alt="logo horizontal clean"><figcaption>Horizontal · 160px / 42mm</figcaption></figure>
+        <figure class="night"><img src="../assets/logo/logo-dark.svg" alt="logo dark"><figcaption>Dark ground · 160px / 42mm</figcaption></figure>
+        <figure class=""><img src="../assets/logo/logo-full.svg" alt="logo full"><figcaption>Full signature · 220px / 58mm</figcaption></figure>
+        <figure class=""><img src="../assets/logo/logo-compact.svg" alt="logo compact"><figcaption>Compact · 110px / 29mm</figcaption></figure>
+        <figure class="wrong"><img src="../assets/logo/misuse-1-filled-gaps.svg" alt="misuse 1 filled gaps"><figcaption>Avoid filling the gaps between bars.</figcaption></figure>
+        <figure class="wrong"><img src="../assets/logo/misuse-2-unspaced-name.svg" alt="misuse 2 unspaced name"><figcaption>Always keep the space in Delegate Ops.</figcaption></figure>
       </div>
-      <div class="grid-2">
+      <p>Use the <a href="../assets/logo/logo-mark.svg">standalone mark</a> at 32px or larger. For browser tabs, use the <a href="../assets/logo/favicon.svg">16px favicon</a>. For one ink, use the supplied <a href="../assets/logo/logo-mono-ink.svg">monochrome artwork</a>.</p>
+    </section>
+    <section id="voice">
+      <h2>Write one decision at a time</h2>
+      <div class="pair">
         <div>
-          <p style="font-size:32px;font-weight:700;letter-spacing:-0.02em;line-height:1.12;margin:0 0 10px;">Understand the work before building the software.</p>
-          <p style="color:var(--bi-text-muted);margin-bottom:14px;">Body copy runs in <strong>IBM Plex Sans</strong> at <code>16px</code> with <code>1.55</code> line height and a <code>60–72</code> character measure. Codes, domains, dates, and financial figures use <code>tabular-nums</code> or <strong>IBM Plex Mono</strong> so columns line up cleanly across operational dashboards and statements of account.</p>
-          <p style="font-family:var(--font-mono);font-size:13px;background:var(--bi-surface-alt);padding:12px;border-radius:8px;border:1px solid var(--bi-border);">pimascor.delegateops.business • 2024–2026 • 4–9 users</p>
+          <h3>IBM Plex Sans</h3>
+          <p>Use the business question as the headline. Name the person and the action in the next heading. Keep the explanation to one or two short sentences.</p>
+          <p>Set document titles at 32px, headings at 22px and body text at 16px with 1.55 line spacing. Use 600 for headings and 400 for prose.</p>
+          <h3>IBM Plex Mono</h3>
+          <p>Reserve it for record labels and step counts. Align numbers with tabular figures.</p>
+          <code>01 02 03 04 &nbsp; 1234567890</code>
         </div>
-        <table>
-          <tr><th>Display / Wordmark</th><td>IBM Plex Sans Bold (700), <code>-0.025em</code> tracking</td></tr>
-          <tr><th>Headings</th><td>IBM Plex Sans SemiBold (600), sentence case</td></tr>
-          <tr><th>Body &amp; SOP prose</th><td>IBM Plex Sans Regular (400), <code>16px / 1.55</code></td></tr>
-          <tr><th>Descriptors &amp; logs</th><td>IBM Plex Mono SemiBold (600), tabular figures</td></tr>
-          <tr><th>License</th><td>SIL Open Font License 1.1 (approved for web, PDF, and outlined SVG logos)</td></tr>
-        </table>
+        <article class="sheet">
+          <h2>What did that shipment cost?</h2>
+          <h3>Finance checks the receipts</h3>
+          <p>Finance matches each receipt to the cash advance. The reviewer checks any gap before closing the trip.</p>
+          <code>Example record · Expense reconciliation</code>
+          <p style="color:var(--bi-warning)">Pending review</p>
+          <a href="https://delegateops.business/#story-pimascor-3">See the example record</a>
+        </article>
       </div>
     </section>
-
-    <!-- Sheet 5: Subdomain governance & A4 document specimen -->
-    <section class="sheet">
-      <div class="sheet-header">
-        <h2>Domain disclosures and commercial document layout</h2>
-        <span class="meta-note">Endorsed subdomains &amp; A4 proposal grid</span>
-      </div>
-      <div class="grid-2">
-        <table>
-          <tr>
-            <th><code>delegateops.business</code></th>
-            <td><span class="badge ok">Master practice</span><br/>Kept separate from <code>onekarlo.com</code> (career), <code>whoisjk.me</code> (personal), and <code>howtoshift.work</code> (independent).</td>
-          </tr>
-          <tr>
-            <th><code>pimascor.delegateops.business</code></th>
-            <td><span class="badge warn">Synthetic demo workspace</span><br/>Logistics and operational financial management demonstration.</td>
-          </tr>
-          <tr>
-            <th><code>irondistrict.delegateops.business</code></th>
-            <td><span class="badge">Educational storefront demo</span><br/>Free college Information Systems e-commerce demo, separate from the Bridge commercial engagement.</td>
-          </tr>
-          <tr>
-            <th>Commercial portfolio count</th>
-            <td>Always describe as <strong>one client relationship, four companies, and four custom business applications</strong> (PIMASCOR, Accustandard, Le Mans Service Plus, and Padang ERP Lite).</td>
-          </tr>
-        </table>
-
-        <div class="doc-specimen">
+    <section id="use">
+      <h2>Projects and proposals</h2>
+      <div class="pair">
+        <div>
+          <h3>Keep the scope visible</h3>
+          <p>Four applications served four companies through one client relationship. Bridge Consulting Inc. handled contracting. Bridge PH reviewed accounting workflows.</p>
+          <p>Keep the endorsement “by Delegate Ops” next to the demo label. Iron District was a separate, free college project.</p>
+          <p><a href="https://pimascor.delegateops.business">PIMASCOR</a><br>Synthetic demo workspace. Sample data and simulated email.</p>
+          <p><a href="https://irondistrict.delegateops.business">Iron District</a><br>Educational storefront demo. No real orders or payments.</p>
+        </div>
+        <article class="sheet">
           <h3>Delegate Ops Business Support Services</h3>
-          <div class="meta-note" style="margin-bottom: 14px;">Philippines • delegateops.business</div>
-          <p style="font-size:14px;margin-bottom:12px;"><strong>Scope structure:</strong> Discovery and approval mapping, custom application development, client handover, and optional monthly hosting, backups, and technical support.</p>
+          <p>Philippines · delegateops.business</p>
           <table>
-            <tr><th>Stage 1</th><td>Map requests, approvals, cost tracking, and staff handoffs.</td></tr>
-            <tr><th>Stage 2</th><td>Build, test, and deploy software around daily responsibilities.</td></tr>
-            <tr><th>Stage 3</th><td>Manage Linux containers, PostgreSQL backups, and updates.</td></tr>
+            <caption>Example scope for an A4 proposal</caption>
+            <tbody>
+              <tr><th>Discovery</th><td>Map who requests and approves a payment.</td></tr>
+              <tr><th>Delivery</th><td>Build the forms and check calculations with staff.</td></tr>
+              <tr><th>Handover</th><td>Give staff the application and instructions.</td></tr>
+              <tr><th>Optional support</th><td>Agree on hosting, updates and recovery tests.</td></tr>
+            </tbody>
           </table>
-          <div class="meta-note" style="margin-top: 12px;">Prepared by Juan Karlo de Guzman • Founder and Product Engineer</div>
-        </div>
+          <p>Juan Karlo de Guzman<br>Founder and Product Engineer</p>
+        </article>
       </div>
     </section>
-  </div>
-
+  </main>
+  <footer>Delegate Ops Business Support Services · Philippines</footer>
   <script>
-    const paperSelect = document.getElementById('paperSelect');
-    const themeBtn = document.getElementById('themeBtn');
-    const squintBtn = document.getElementById('squintBtn');
     const root = document.documentElement;
-
-    paperSelect.addEventListener('change', () => {
-      root.setAttribute('data-paper', paperSelect.value);
-      if (root.getAttribute('data-theme') === 'dark') {
-        root.setAttribute('data-theme', 'light');
-        themeBtn.classList.remove('active');
+    const mode = document.querySelector('#mode');
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const dark = () => root.dataset.theme ? root.dataset.theme === 'dark' : system.matches;
+    const swatches = document.querySelectorAll('[data-role]');
+    function refresh() {
+      mode.textContent = dark() ? 'Use light colors' : 'Use dark colors';
+      document.querySelector('#feedback').textContent = '';
+      for (const button of swatches) {
+        const pair = getComputedStyle(root).getPropertyValue('--bi-' + button.dataset.role).match(/#[0-9a-f]{6}/gi);
+        if (!pair) continue;
+        button.querySelector('code').textContent = (pair[Number(dark())] || pair[0]).toUpperCase();
+        button.disabled = false;
       }
-    });
-    themeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      themeBtn.classList.toggle('active', next === 'dark');
-    });
-    squintBtn.addEventListener('click', () => {
-      document.body.classList.toggle('squint');
-      squintBtn.classList.toggle('active');
-    });
+    }
+    mode.hidden = false;
+    mode.onclick = () => { root.dataset.theme = dark() ? 'light' : 'dark'; refresh(); };
+    system.addEventListener('change', refresh);
+    refresh();
+    for (const button of swatches) {
+      button.onclick = async () => {
+        const value = button.querySelector('code').textContent;
+        const feedback = document.querySelector('#feedback');
+        try { await navigator.clipboard.writeText(value); feedback.textContent = 'Copied ' + value; }
+        catch { feedback.textContent = 'Copy this value manually ' + value; }
+      };
+    }
   </script>
 </body>
 </html>

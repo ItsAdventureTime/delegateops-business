@@ -1,735 +1,264 @@
-export type StatusTone = "ok" | "warn" | "err" | "info";
-
-export interface LedgerTraceRow {
-  step: string;
-  actor: string;
-  action: string;
+export interface Chapter {
+  stage: string;
+  owner: string;
+  check: string;
+  title: string;
+  text: string;
+  next?: string;
   record: string;
-  statusLabel: string;
-  statusTone: StatusTone;
+  status: "Approved" | "Pending review" | "Needs revision";
 }
 
-export interface ApprovalWorkflowTab {
+export interface Project {
   id: string;
-  tabLabel: string;
-  systemName: string;
-  dossierAnchor: string;
-  problemSummary: string;
-  rows: LedgerTraceRow[];
-  auditOutcome: string;
-}
-
-export interface SpecimenStep {
-  role: string;
-  action: string;
-  record: string;
-  statusLabel: string;
-  statusTone: StatusTone;
-}
-
-export interface SystemDossier {
-  id: string;
-  anchor: string;
   name: string;
   industry: string;
-  badgeLabel: string;
-  badgeTone: StatusTone;
-  publicDemoUrl?: string;
-  publicDemoHost?: string;
-  summaryProblem: string;
-  storyParagraphs: string[];
-  specimenTitle: string;
-  specimenSteps: SpecimenStep[];
-  capabilities: string[];
+  question: string;
+  chapters: Chapter[];
+  summary: string;
+  story: string[];
+  features: string[];
   stack: string[];
-  scopeDisclosure: string;
+  disclosure: string;
+  demo?: { label: string; url: string };
 }
 
-export interface CapabilityRow {
-  domain: string;
-  operationalProblem: string;
-  whatDelegateOpsDelivers: string;
-}
-
-export interface DeliveryPhase {
-  phase: string;
-  title: string;
-  detail: string;
-}
-
-export interface StewardshipFunction {
-  nistFunction: string;
-  smbQuestion: string;
-  operationalPractice: string;
-}
-
-export interface DomainEntry {
-  hostname: string;
-  url?: string;
-  badgeLabel: string;
-  badgeTone: StatusTone;
-  purpose: string;
-}
-
-export const approvalWorkflows: ApprovalWorkflowTab[] = [
-  {
-    id: "logistics",
-    tabLabel: "Logistics finance",
-    systemName: "PIMASCOR",
-    dossierAnchor: "#work-pimascor",
-    problemSummary:
-      "Connects shipment budget requests, cash disbursements, expense receipts, and client statements of account on one record.",
-    rows: [
-      {
-        step: "01",
-        actor: "Operations coordinator",
-        action: "Files shipment budget request before dispatch",
-        record: "Shipment & cost estimate",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        step: "02",
-        actor: "Management reviewer",
-        action: "Checks tariff margin and authorizes release",
-        record: "Role-gated approval log",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        step: "03",
-        actor: "Finance staff",
-        action: "Matches field receipts against released cash",
-        record: "Liquidation & variance entry",
-        statusLabel: "Pending review",
-        statusTone: "warn",
-      },
-      {
-        step: "04",
-        actor: "Billing & collections",
-        action: "Issues statement of account and allocates payment",
-        record: "Per-shipment profitability",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-    ],
-    auditOutcome:
-      "Management sees exact cash out, liquidated receipts, and net margin per shipment without reconciling separate spreadsheets.",
-  },
-  {
-    id: "medical",
-    tabLabel: "Medical inventory",
-    systemName: "Accustandard",
-    dossierAnchor: "#work-accustandard",
-    problemSummary:
-      "Tracks lot numbers, serial identifiers, and expiration dates from supplier purchase orders through warehouse dispatch.",
-    rows: [
-      {
-        step: "01",
-        actor: "Purchasing staff",
-        action: "Issues supplier purchase order with item specs",
-        record: "PO register",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        step: "02",
-        actor: "Warehouse receiving",
-        action: "Scans barcode/QR and logs lot, serial, and expiry",
-        record: "Receiving inspection sheet",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        step: "03",
-        actor: "Quality check",
-        action: "Holds short-dated batch before stock release",
-        record: "Quarantine adjustment note",
-        statusLabel: "Needs revision",
-        statusTone: "err",
-      },
-      {
-        step: "04",
-        actor: "Commercial dispatch",
-        action: "Picks cleared lots against approved sales order",
-        record: "Delivery & billing ledger",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-    ],
-    auditOutcome:
-      "Every dispatched unit stays tied to its incoming supplier batch, serial record, and remaining shelf life.",
-  },
-  {
-    id: "automotive",
-    tabLabel: "Workshop service",
-    systemName: "Le Mans Service Plus",
-    dossierAnchor: "#work-le-mans",
-    problemSummary:
-      "Keeps vehicle inspections, customer repair sign-offs, bay parts usage, and release billing aligned across the shop floor.",
-    rows: [
-      {
-        step: "01",
-        actor: "Service advisor",
-        action: "Logs vehicle intake, mileage, and owner complaint",
-        record: "Intake checklist",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        step: "02",
-        actor: "Lead technician",
-        action: "Submits bay inspection findings and parts list",
-        record: "Itemized repair estimate",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        step: "03",
-        actor: "Vehicle owner",
-        action: "Reviews additional part found during teardown",
-        record: "Supplemental work sign-off",
-        statusLabel: "Pending review",
-        statusTone: "warn",
-      },
-      {
-        step: "04",
-        actor: "Cashier & QA",
-        action: "Verifies road-test pass and settles final invoice",
-        record: "Vehicle release gate pass",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-    ],
-    auditOutcome:
-      "Technicians only install authorized parts, and every extra repair carries an explicit customer approval timestamp.",
-  },
-  {
-    id: "construction",
-    tabLabel: "Construction control",
-    systemName: "Padang ERP Lite",
-    dossierAnchor: "#work-padang",
-    problemSummary:
-      "Compares approved cost baselines against site purchases, variation orders, progress billing, and retention balances.",
-    rows: [
-      {
-        step: "01",
-        actor: "Estimator & PM",
-        action: "Locks contract quotation into work-package budget",
-        record: "Approved cost baseline",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        step: "02",
-        actor: "Site engineer",
-        action: "Uploads accomplishment progress for milestone claim",
-        record: "Accomplishment register",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        step: "03",
-        actor: "Commercial control",
-        action: "Evaluates scope change before adjusting ceiling",
-        record: "Variation order request",
-        statusLabel: "Pending review",
-        statusTone: "warn",
-      },
-      {
-        step: "04",
-        actor: "Project accounting",
-        action: "Computes progress billing less retention holdback",
-        record: "Project profitability view",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-    ],
-    auditOutcome:
-      "Owners see committed material costs, unbilled accomplishments, and retention receivables before a project overruns.",
-  },
-];
-
-export const commercialSystems: SystemDossier[] = [
+export const commercialSystems: Project[] = [
   {
     id: "pimascor",
-    anchor: "work-pimascor",
     name: "PIMASCOR",
-    industry: "Logistics and operational financial management",
-    badgeLabel: "Synthetic demo workspace",
-    badgeTone: "warn",
-    publicDemoUrl: "https://pimascor.delegateops.business",
-    publicDemoHost: "pimascor.delegateops.business",
-    summaryProblem:
-      "Ties shipment operations directly to budget approvals, cash disbursements, expense liquidation, billing, and collections.",
-    storyParagraphs: [
-      "In freight and logistics operations, money moves before an invoice goes out. Staff request trip budgets, cash gets disbursed for port and transport expenses, receipts come back days later, and billing has to recover billable charges through statements of account. When those steps live in separate spreadsheets and chat threads, management cannot tell whether an active shipment is making or losing money.",
-      "PIMASCOR brings operational and financial records onto a single timeline. Every budget request, approval decision, disbursement, liquidated expense, credit memo, and client collection attaches to the shipment itself, complete with protected document attachments and a permanent audit trail.",
-      "Originally scoped for a one-month schedule, Juan Karlo delivered the system from initial planning to handover in roughly two weeks: week one covered workflow design, build, and prototype review; week two handled operational testing, corrections, and final revisions. That two-week turnaround reflects this specific engagement rather than a fixed timeline for every project.",
-    ],
-    specimenTitle: "Shipment financial lifecycle (Illustrative workflow specimen)",
-    specimenSteps: [
+    industry: "Logistics",
+    question: "What did that shipment cost?",
+    chapters: [
       {
-        role: "Operations",
-        action: "Shipment & trip budget",
-        record: "Request + route sheet",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "The coordinator requests cash",
+        text: "Before dispatch, the coordinator estimates port fees and transport costs. PIMASCOR keeps the request with the shipment.",
+        next: "Who approves it?",
+        stage: "Budget",
+        owner: "Operations coordinator",
+        check: "Which port and transport costs need cash before dispatch?",
+        record: "Shipment budget",
+        status: "Approved",
       },
       {
-        role: "Treasury",
-        action: "Disbursement & liquidation",
-        record: "Receipts + R2 attachments",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "The manager checks the rate",
+        text: "The manager compares the estimate with the client’s rate. After approval, finance records the cash release against the shipment.",
+        next: "Do the receipts match?",
+        stage: "Approval",
+        owner: "Manager",
+        check: "Does the quoted rate cover the estimated trip costs?",
+        record: "Cash release",
+        status: "Approved",
       },
       {
-        role: "Receivables",
-        action: "Billing & statement of account",
-        record: "SOA + credit memos",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "Finance checks the receipts",
+        text: "Finance matches each receipt to the cash advance. The reviewer checks any gap before closing the trip.",
+        next: "What goes on the bill?",
+        stage: "Receipts",
+        owner: "Finance staff",
+        check: "Which receipts account for the advance, and how much is still outstanding?",
+        record: "Expense reconciliation",
+        status: "Pending review",
       },
       {
-        role: "Management",
-        action: "Collections & shipment margin",
-        record: "Allocation + audit log",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "Billing totals the trip",
+        text: "Billing applies payments and credits. The manager can now compare the shipment’s cost with what it earned.",
+        stage: "Billing",
+        owner: "Billing staff",
+        check: "Which costs belong on this statement after credits and payments?",
+        record: "Statement of account",
+        status: "Approved",
       },
     ],
-    capabilities: [
-      "Shipment & budget requests",
-      "Role-based financial approvals",
-      "Disbursement & expense liquidation",
-      "Statements of account & collections",
-      "Payment allocation & credit memos",
-      "Per-shipment profitability",
-      "Protected R2 attachments & audit history",
-      "Incident reports & support tickets",
+    summary: "Match trip expenses to receipts and check the margin on a shipment.",
+    story: [
+      "When the budget sits in a spreadsheet and approval is in a chat, finance has to reconstruct the trip.",
+      "I linked advances, receipts and payments to each shipment. Finance can open the receipt and check who approved the expense.",
+      "The schedule allowed a month. Staff tried the prototype in week one and checked fixes in week two. Handover took about two weeks in all.",
     ],
-    stack: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Python",
-      "FastAPI",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "Alembic",
-      "Cloudflare R2",
-      "Docker Compose",
-      "PWA",
-    ],
-    scopeDisclosure:
-      "The public link opens a synthetic demonstration workspace with simulated email delivery and demo credentials isolated from any client production environment.",
+    features: ["Trip budgets and approval history", "Cash advances and expense reconciliation", "Statements, credit memos and collections", "Shipment margins", "Protected R2 files, incident reports and support tickets"],
+    stack: ["React", "TypeScript", "Vite", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Cloudflare R2", "Docker Compose", "PWA"],
+    disclosure: "This workspace uses sample data and separate demo credentials. It simulates email delivery.",
+    demo: { label: "Synthetic demo workspace", url: "https://pimascor.delegateops.business" },
   },
   {
     id: "accustandard",
-    anchor: "work-accustandard",
     name: "Accustandard",
-    industry: "Medical supplies and equipment distribution",
-    badgeLabel: "Case study • Portfolio conversion",
-    badgeTone: "info",
-    summaryProblem:
-      "Follows medical inventory by lot number, serial identifier, and expiration date from supplier receiving through customer delivery.",
-    storyParagraphs: [
-      "Distributors of medical supplies and equipment cannot treat stock as interchangeable item counts. Warehouse and commercial teams have to know which supplier purchase order brought a batch in, whether incoming units passed receiving inspection, when reagents or consumables expire, and which exact serial number went to a hospital or clinic.",
-      "Accustandard connects purchasing, receiving inspections, barcode and QR scanning, lot and expiration tracking, sales quotations, picking, dispatch, and collections in one commercial system so stock adjustments and customer deliveries stay traceable.",
-    ],
-    specimenTitle: "Traceable stock & order pipeline (Illustrative workflow specimen)",
-    specimenSteps: [
+    industry: "Medical supplies",
+    question: "Which lot went to the clinic?",
+    chapters: [
       {
-        role: "Procurement",
-        action: "Supplier PO & receiving",
-        record: "Inspection + discrepancy log",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "Purchasing specifies the order",
+        text: "Purchasing lists the required items and specifications. The warehouse checks deliveries against that order.",
+        next: "What gets scanned?",
+        stage: "Purchase",
+        owner: "Purchasing staff",
+        check: "Which product specifications should the warehouse check on arrival?",
+        record: "Purchase order",
+        status: "Approved",
       },
       {
-        role: "Inventory",
-        action: "Barcode / QR lot capture",
-        record: "Lot, serial & expiry ledger",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "Receiving scans the batch",
+        text: "Staff scan the barcode or QR code. They record the lot, serial number, expiry date and any discrepancies.",
+        next: "What if it expires soon?",
+        stage: "Inspection",
+        owner: "Receiving staff",
+        check: "Do the batch, serial numbers and expiry dates match the delivery?",
+        record: "Receiving inspection",
+        status: "Approved",
       },
       {
-        role: "Sales",
-        action: "Quotation to sales order",
-        record: "Allocated stock reservation",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "A reviewer holds one lot",
+        text: "A batch is close to expiry. The reviewer places it on hold so the warehouse knows to skip it.",
+        next: "Which lot ships?",
+        stage: "Hold",
+        owner: "Quality reviewer",
+        check: "Which short-dated units should stay off the picking list?",
+        record: "Stock hold",
+        status: "Needs revision",
       },
       {
-        role: "Finance preview",
-        action: "Dispatch, billing & export queue",
-        record: "Simulated accounting queue",
-        statusLabel: "Pending review",
-        statusTone: "warn",
+        title: "Dispatch picks a cleared lot",
+        text: "The clinic’s delivery record identifies the lot. Staff can trace it back to the inspection and supplier.",
+        stage: "Dispatch",
+        owner: "Dispatch staff",
+        check: "Which cleared batch belongs on this clinic’s order?",
+        record: "Delivery record",
+        status: "Approved",
       },
     ],
-    capabilities: [
-      "Supplier & product catalog",
-      "Purchase orders & receiving inspections",
-      "Lot, batch, serial & expiration tracking",
-      "Barcode & QR code scanning",
-      "Quotations & sales orders",
-      "Picking, dispatch & delivery",
-      "Billing, collections & stock adjustments",
+    summary: "Trace a clinic delivery back to its supplier, lot and expiry date.",
+    story: [
+      "A clinic asks which batch it received. A stock count alone can’t answer that.",
+      "I linked each lot to its inspection and sales order. Staff can trace the delivery and check which units are still available.",
     ],
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Go",
-      "Chi",
-      "PostgreSQL",
-      "GORM",
-    ],
-    scopeDisclosure:
-      "Portfolio conversion status: selected workflows remain frontend previews using simulated roles, and the QuickBooks export runs as a simulated queue. No live external accounting integration or medical regulatory certification is claimed.",
+    features: ["Supplier and product records", "Receiving inspections", "Lot, serial and expiry tracking", "Barcode and QR scanning", "Quotes, orders and picking", "Dispatch, billing and collections"],
+    stack: ["Next.js", "React", "TypeScript", "Go", "Chi", "PostgreSQL", "GORM"],
+    disclosure: "Some screens simulate staff roles. The QuickBooks export queue is a simulation. This case study makes no claim of medical certification.",
   },
   {
     id: "le-mans",
-    anchor: "work-le-mans",
     name: "Le Mans Service Plus",
-    industry: "Automotive repair and workshop management",
-    badgeLabel: "Case study • Portfolio conversion",
-    badgeTone: "info",
-    summaryProblem:
-      "Coordinates vehicle intake, bay inspections, customer repair authorization, technician work orders, parts costs, and vehicle release.",
-    storyParagraphs: [
-      "Auto repair shops lose money and customer trust when diagnostic findings, verbal repair approvals, and spare-parts purchases get separated. If a mechanic uncovers worn suspension components mid-job and installs parts before an advisor confirms the updated price with the owner, billing disputes happen at pickup.",
-      "Le Mans Service Plus structures the workshop floor from arrival to gate release. Advisors record intake conditions, technicians log inspection results, estimates require customer authorization, and additional work discovered during repair routes through an explicit sign-off step before parts costs hit the final bill.",
+    industry: "Auto repair",
+    question: "Who approved the extra repair?",
+    chapters: [
+      {
+        title: "The advisor checks the car",
+        text: "The advisor records the mileage, condition and owner’s complaint. The technician uses these notes during inspection.",
+        next: "What needs fixing?",
+        stage: "Intake",
+        owner: "Service advisor",
+        check: "What was the mileage and what did the owner report?",
+        record: "Intake checklist",
+        status: "Approved",
+      },
+      {
+        title: "The owner reviews the estimate",
+        text: "The technician lists the repairs and parts. The owner checks the itemized estimate before work begins.",
+        next: "What if the job changes?",
+        stage: "Estimate",
+        owner: "Technician",
+        check: "Which repairs and parts did the owner agree to?",
+        record: "Repair estimate",
+        status: "Approved",
+      },
+      {
+        title: "The owner gets a new price",
+        text: "A suspension part is worn. The advisor asks the owner to approve the extra cost before the mechanic fits it.",
+        next: "What happens at pickup?",
+        stage: "Extra work",
+        owner: "Vehicle owner",
+        check: "Should the mechanic fit the additional part at the revised price?",
+        record: "Additional work",
+        status: "Pending review",
+      },
+      {
+        title: "The cashier checks the release",
+        text: "The advisor can show when the owner approved each repair. After the road test and payment, staff issue a gate pass.",
+        stage: "Pickup",
+        owner: "Cashier",
+        check: "Has the car passed the road test and has the owner paid?",
+        record: "Vehicle release",
+        status: "Approved",
+      },
     ],
-    specimenTitle: "Workshop bay & release flow (Illustrative workflow specimen)",
-    specimenSteps: [
-      {
-        role: "Service desk",
-        action: "Vehicle intake & inspection",
-        record: "Condition & diagnostic log",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        role: "Customer gate",
-        action: "Estimate & extra-work sign-off",
-        record: "Authorized scope ceiling",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        role: "Shop floor",
-        action: "Technician bay & parts tracking",
-        record: "Work order + supplier cost",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
-      {
-        role: "QA & Cashier",
-        action: "Quality check, billing & release",
-        record: "Payment + service history",
-        statusLabel: "Approved",
-        statusTone: "ok",
-      },
+    summary: "Check who agreed to each repair before billing the owner.",
+    story: [
+      "A phone call can settle the price of an extra repair. At pickup, the cashier still needs a record of that decision.",
+      "I added a separate approval for extra work. The advisor can show the owner the price, parts and time of approval.",
     ],
-    capabilities: [
-      "Customer & vehicle intake",
-      "Diagnostic inspections & repair estimates",
-      "Customer scope & add-on authorization",
-      "Technician assignment & work orders",
-      "Parts usage & supplier cost tracking",
-      "Quality assurance checks",
-      "Billing, collections & vehicle release history",
-    ],
+    features: ["Vehicle intake and inspections", "Estimates and additional work", "Technician assignments and work orders", "Parts and supplier costs", "Quality checks, collections and release history"],
     stack: ["Next.js", "React", "TypeScript", "Go", "PostgreSQL", "sqlc"],
-    scopeDisclosure:
-      "Documented from a working local application environment during portfolio conversion; public domain routing, external attachment storage, and production authentication are not represented as publicly deployed.",
+    disclosure: "I documented a working local application. Public hosting, external file storage and production sign-in remain unverified.",
   },
   {
     id: "padang",
-    anchor: "work-padang",
     name: "Padang ERP Lite",
-    industry: "Construction and fabrication project control",
-    badgeLabel: "Case study • Partial demo scope",
-    badgeTone: "info",
-    summaryProblem:
-      "Monitors project cost baselines, purchasing, work packages, accomplishment evidence, variation orders, retention, and progress billing.",
-    storyParagraphs: [
-      "Construction and fabrication firms commit to contract prices months before final delivery, then manage material price shifts, subcontractor disbursements, and client variation orders across the build. Without a shared cost baseline, management often discovers margin erosion only after project closeout.",
-      "Padang ERP Lite organizes project control around contracts, cost baselines, work packages, and accomplishment evidence so progress billing, retention balances, and accounts payable stay measurable against the original estimate.",
-    ],
-    specimenTitle: "Project cost & billing control (Illustrative workflow specimen)",
-    specimenSteps: [
+    industry: "Construction",
+    question: "What can the crew bill for?",
+    chapters: [
       {
-        role: "Estimating",
-        action: "Quotation, contract & baseline",
-        record: "Locked work-package budget",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "The manager sets the budget",
+        text: "The estimator and project manager divide the signed quote into work packages. Each gets a budget for tracking purchases.",
+        next: "How much is done?",
+        stage: "Budget",
+        owner: "Project manager",
+        check: "What was the agreed cost of each work package?",
+        record: "Project budget",
+        status: "Approved",
       },
       {
-        role: "Procurement & site",
-        action: "Purchasing & accomplishment logs",
-        record: "Material receipts + progress",
-        statusLabel: "Approved",
-        statusTone: "ok",
+        title: "The engineer records progress",
+        text: "The engineer documents a completed milestone. The manager checks the work against materials purchased for the job.",
+        next: "What changed on site?",
+        stage: "Progress",
+        owner: "Site engineer",
+        check: "What evidence shows the crew reached the milestone?",
+        record: "Progress report",
+        status: "Approved",
       },
       {
-        role: "Commercial",
-        action: "Variation orders & billing",
-        record: "Progress claim + retention",
-        statusLabel: "Pending review",
-        statusTone: "warn",
+        title: "The client requests a change",
+        text: "The team prices the extra work. A reviewer checks the variation order before the budget changes.",
+        next: "How much is due?",
+        stage: "Changes",
+        owner: "Project reviewer",
+        check: "What extra work did the client request and how much will it cost?",
+        record: "Variation order",
+        status: "Pending review",
       },
       {
-        role: "Demo boundary",
-        action: "Read-only registers & dashboards",
-        record: "Write/export flows scoped only",
-        statusLabel: "Pending review",
-        statusTone: "warn",
+        title: "Accounting calculates the claim",
+        text: "Accounting bills for approved work, less the amount the client holds back. The claim shows what’s due now and later.",
+        stage: "Claim",
+        owner: "Project accountant",
+        check: "What can be billed now and how much will the client retain?",
+        record: "Progress claim",
+        status: "Approved",
       },
     ],
-    capabilities: [
-      "Estimates, quotations & contracts",
-      "Cost baselines & work packages",
-      "Purchasing & material inventory",
-      "Accomplishment evidence & variation orders",
-      "Progress billing, retention & collections",
-      "Accounts payable & disbursements",
-      "Project profitability & closeout registers",
+    summary: "Bill for completed work and track what the client holds back.",
+    story: [
+      "When materials cost more than expected, the project manager needs to know why. Did prices rise or did the client change the job?",
+      "I grouped purchases and approved changes by work package. The manager can compare each budget with work completed and see what’s left to bill.",
     ],
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Go",
-      "Chi",
-      "PostgreSQL",
-      "sqlc",
-      "OpenAPI",
-    ],
-    scopeDisclosure:
-      "The documented portfolio build provides operational dashboards and read-only registers; record editing, approval mutations, payment posting, file uploads, and QuickBooks exports remain incomplete in the demo environment.",
+    features: ["Estimates, contracts and work packages", "Purchasing and material inventory", "Progress evidence and variation orders", "Claims, retention and collections", "Payables, disbursements and project margins"],
+    stack: ["Next.js", "React", "TypeScript", "Go", "Chi", "PostgreSQL", "sqlc", "OpenAPI"],
+    disclosure: "The preview shows dashboards and read-only records. Editing, approvals, payments, uploads and QuickBooks exports remain incomplete in the preview.",
   },
 ];
 
-export const educationalDemo: SystemDossier = {
+export const educationalDemo = {
   id: "iron-district",
-  anchor: "work-iron-district",
   name: "Iron District",
-  industry: "E-commerce and fitness equipment storefront",
-  badgeLabel: "Educational storefront demo",
-  badgeTone: "info",
-  publicDemoUrl: "https://irondistrict.delegateops.business",
-  publicDemoHost: "irondistrict.delegateops.business",
-  summaryProblem:
-    "Demonstrates catalog browsing, cart state, responsive progressive web app behavior, and serverless Cloudflare deployment for an Information Systems class.",
-  storyParagraphs: [
-    "Juan Karlo built Iron District free of charge for a college student's Information Systems class, separate from the four commercial systems delivered through Bridge Consulting Inc.",
-    "The storefront shows how a lightweight retail catalog, shopping cart workflow, and installable progressive web interface run on serverless Cloudflare infrastructure without maintaining traditional virtual machines.",
+  industry: "Classroom project",
+  summary: "Try a cart and review a sample order in an installable storefront.",
+  story: [
+    "I built this free storefront for a college Information Systems class. Students can filter equipment and edit a cart on a phone or desktop.",
+    "Cloudflare hosts the catalog and runs the store without a dedicated virtual machine.",
   ],
-  specimenTitle: "Serverless storefront flow (Illustrative workflow specimen)",
-  specimenSteps: [
-    {
-      role: "Catalog edge",
-      action: "Equipment browse & filter",
-      record: "Product & variant schema",
-      statusLabel: "Approved",
-      statusTone: "ok",
-    },
-    {
-      role: "Client state",
-      action: "Cart & quantity validation",
-      record: "Responsive PWA session",
-      statusLabel: "Approved",
-      statusTone: "ok",
-    },
-    {
-      role: "Checkout demo",
-      action: "Order summary & demonstration flow",
-      record: "Academic sandbox order",
-      statusLabel: "Approved",
-      statusTone: "ok",
-    },
-    {
-      role: "Infrastructure",
-      action: "Cloudflare serverless delivery",
-      record: "Edge static + Worker runtime",
-      statusLabel: "Approved",
-      statusTone: "ok",
-    },
-  ],
-  capabilities: [
-    "Product catalog & equipment specs",
-    "Shopping cart state management",
-    "Responsive mobile & desktop storefront",
-    "Progressive Web App manifest",
-    "Cloudflare serverless hosting",
-  ],
-  stack: [
-    "TypeScript",
-    "Responsive Web UI",
-    "Progressive Web App",
-    "Cloudflare Workers",
-    "Cloudflare D1 / Edge Storage",
-  ],
-  scopeDisclosure:
-    "Educational demonstration built for university coursework; no real merchandise orders or payments are processed.",
+  features: ["Product specifications", "Cart quantities and order summary", "Progressive web app manifest"],
+  stack: ["TypeScript", "Cloudflare Workers", "Cloudflare D1 / Edge Storage"],
+  disclosure: "This educational example takes no real orders or payments.",
+  demo: { label: "Educational storefront demo", url: "https://irondistrict.delegateops.business" },
 };
-
-export const capabilityRows: CapabilityRow[] = [
-  {
-    domain: "Business operations support",
-    operationalProblem:
-      "Staff rely on unwritten habits, scattered spreadsheets, and informal chat approvals with unclear handoffs.",
-    whatDelegateOpsDelivers:
-      "Workflow maps, standard operating procedures, approval and responsibility matrices, and management reporting structures written in plain language.",
-  },
-  {
-    domain: "Custom business software",
-    operationalProblem:
-      "Off-the-shelf tools either miss industry-specific financial controls or charge per-seat fees for features a 4–9 person team never touches.",
-    whatDelegateOpsDelivers:
-      "Internal web applications, operational dashboards, inventory and lot trackers, workshop job systems, and billing ledgers built around actual staff roles.",
-  },
-  {
-    domain: "Business process automation",
-    operationalProblem:
-      "Managers manually chase status updates, copy figures across files, and re-type recurring billing or dispatch documents.",
-    whatDelegateOpsDelivers:
-      "Role-based approval routing, status reminders, generated statements and gate passes, and clean data handoffs between operational steps.",
-  },
-  {
-    domain: "Managed application services",
-    operationalProblem:
-      "Small businesses need dependable internal software without hiring an in-house DevOps or database administrator.",
-    whatDelegateOpsDelivers:
-      "Linux container hosting, PostgreSQL administration, Cloudflare R2 / S3 object storage, routine security updates, automated backups, and recovery checks.",
-  },
-  {
-    domain: "Technical consulting & remote support",
-    operationalProblem:
-      "Owners evaluating vendors, migrations, or digital workspace changes want practical technical advice tied to daily operations.",
-    whatDelegateOpsDelivers:
-      "Requirements analysis, architecture and feasibility reviews, software evaluation, deployment planning, and structured remote technical assistance.",
-  },
-];
-
-export const deliveryPhases: DeliveryPhase[] = [
-  {
-    phase: "Phase 1",
-    title: "Discovery",
-    detail:
-      "Observe how a transaction starts, which 4–9 core users touch it, and where records stall or duplicate.",
-  },
-  {
-    phase: "Phase 2",
-    title: "Workflow mapping",
-    detail:
-      "Document transaction states, required approvals, financial controls, rejection paths, and management reports.",
-  },
-  {
-    phase: "Phase 3",
-    title: "Interface design",
-    detail:
-      "Shape screens, forms, and ledgers around real job titles, then review usability directly with client staff.",
-  },
-  {
-    phase: "Phase 4",
-    title: "Engineering",
-    detail:
-      "Build relational PostgreSQL schemas, backend rules, APIs, role permissions, and responsive web interfaces.",
-  },
-  {
-    phase: "Phase 5",
-    title: "Validation",
-    detail:
-      "Verify financial calculations, access boundaries, and common error scenarios alongside operational reviewers.",
-  },
-  {
-    phase: "Phase 6",
-    title: "Handover",
-    detail:
-      "Provision hosting, domains, object storage, and backup schedules, then deliver clear operating documentation.",
-  },
-  {
-    phase: "Phase 7",
-    title: "Managed care",
-    detail:
-      "Monitor uptime, patch dependencies, test backup restoration readiness, and support scoped improvements.",
-  },
-];
-
-export const stewardshipFunctions: StewardshipFunction[] = [
-  {
-    nistFunction: "Govern",
-    smbQuestion: "Who owns technical risk and operational access decisions?",
-    operationalPractice:
-      "Define explicit ownership between business management (approvals, user roles, data policy) and Delegate Ops (runtime maintenance and documented handover).",
-  },
-  {
-    nistFunction: "Identify",
-    smbQuestion: "Which systems, databases, and attachments hold critical records?",
-    operationalPractice:
-      "Keep a plain inventory of application containers, PostgreSQL schemas, object-storage buckets, domains, and third-party dependencies.",
-  },
-  {
-    nistFunction: "Protect",
-    smbQuestion: "How are financial approvals, credentials, and files safeguarded?",
-    operationalPractice:
-      "Enforce role-based permissions inside the application, TLS reverse proxies, isolated secrets, routine OS/package updates, and offsite encrypted backups.",
-  },
-  {
-    nistFunction: "Detect",
-    smbQuestion: "How do we notice failed jobs, errors, or unusual activity early?",
-    operationalPractice:
-      "Maintain uptime checks, container and database logs, and application-level audit histories showing who approved or altered a transaction.",
-  },
-  {
-    nistFunction: "Respond",
-    smbQuestion: "What happens when a deployment issue or incident is reported?",
-    operationalPractice:
-      "Follow a direct founder escalation path to isolate affected services, inspect logs, preserve evidence, and communicate status without agency layers.",
-  },
-  {
-    nistFunction: "Recover",
-    smbQuestion: "Can operations resume cleanly if hardware or software fails?",
-    operationalPractice:
-      "Pair scheduled database and storage backups with documented restoration steps so historical transactions and attachments remain recoverable.",
-  },
-];
-
-export const domainDirectory: DomainEntry[] = [
-  {
-    hostname: "delegateops.business",
-    url: "https://delegateops.business",
-    badgeLabel: "Master practice",
-    badgeTone: "ok",
-    purpose:
-      "Primary organizational ledger, capability reference, case dossiers, and selective inquiry point for Delegate Ops Business Support Services.",
-  },
-  {
-    hostname: "pimascor.delegateops.business",
-    url: "https://pimascor.delegateops.business",
-    badgeLabel: "Synthetic demo workspace",
-    badgeTone: "warn",
-    purpose:
-      "Public demonstration of the PIMASCOR logistics and operational financial management application using synthetic data.",
-  },
-  {
-    hostname: "irondistrict.delegateops.business",
-    url: "https://irondistrict.delegateops.business",
-    badgeLabel: "Educational storefront demo",
-    badgeTone: "info",
-    purpose:
-      "Public demonstration of the free college Information Systems e-commerce storefront, separate from commercial client engagements.",
-  },
-  {
-    hostname: "sign.delegateops.business",
-    badgeLabel: "Historical signing environment",
-    badgeTone: "info",
-    purpose:
-      "Previously configured Documenso instance for business document signing; listed for historical domain accuracy and not active as a public demo.",
-  },
-];
