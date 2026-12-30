@@ -17,12 +17,20 @@ const destinations = [
   <nav id="page-links" aria-label="Main">
     {destinations.map(([id, name]) => <a data-section href={"#" + id}>{name}</a>)}
   </nav>
-  <button type="button" id="theme-toggle-btn" aria-label="Dark mode" hidden>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+  <label class="theme-picker" hidden>
+    <span class="sr-only">Color theme</span>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
+      <path class="system" d="M3 4h18v13H3zM12 17v3m-4 0h8" />
+      <path class="dark" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+      <path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
     </svg>
-  </button>
+    <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
+    <select id="theme-picker">
+      <option value="system">Use device theme</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
   <a data-section href="#inquire" class="button">Contact</a>
   </div>
 </header>
@@ -52,48 +60,42 @@ const destinations = [
     }
   });
 
-  const btn = document.getElementById("theme-toggle-btn");
+  const picker = document.querySelector<HTMLSelectElement>("#theme-picker")!;
+  const label = picker.closest("label")!;
   const root = document.documentElement;
-  const darkMedia = window.matchMedia("(prefers-color-scheme: dark)");
+  const darkMedia = matchMedia("(prefers-color-scheme: dark)");
+  const bars = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
 
-  function getResolvedTheme(): "light" | "dark" {
-    const explicit = root.getAttribute("data-theme");
-    if (explicit === "light" || explicit === "dark") return explicit;
-    return darkMedia.matches ? "dark" : "light";
+  function syncTheme() {
+    const choice = root.dataset.theme ?? "system";
+    const current = choice === "system" ? (darkMedia.matches ? "dark" : "light") : choice;
+    picker.value = choice;
+    label.dataset.choice = choice;
+    label.title = "Color theme · " + picker.selectedOptions[0].text;
+    label.hidden = false;
+    bars.forEach(tag => {
+      tag.media = tag.dataset.scheme === current ? "all" : "not all";
+    });
+    window.dispatchEvent(new CustomEvent("do:theme-changed", { detail: { theme: current } }));
   }
 
-  function syncThemeLabel() {
-    const current = getResolvedTheme();
-    if (btn) {
-      btn.hidden = false;
-      btn.title = current === "dark" ? "Switch to light mode" : "Switch to dark mode";
-      btn.setAttribute("aria-pressed", String(current === "dark"));
-    }
-    window.dispatchEvent(
-      new CustomEvent("do:theme-changed", { detail: { theme: current } })
-    );
-  }
-
-  btn?.addEventListener("click", () => {
-    const next = getResolvedTheme() === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
+  picker.addEventListener("change", () => {
+    const choice = picker.value;
+    if (choice === "system") delete root.dataset.theme;
+    else root.dataset.theme = choice;
+    syncTheme();
     try {
-      localStorage.setItem("do-theme", next);
-    } catch (_e) {}
-    syncThemeLabel();
+      if (choice === "system") localStorage.removeItem("do-theme");
+      else localStorage.setItem("do-theme", choice);
+    } catch { /* The current page still honors the choice. */ }
+    const url = new URL(location.href);
+    if (url.searchParams.has("theme")) {
+      url.searchParams.delete("theme");
+      history.replaceState(history.state, "", url);
+    }
   });
-
   darkMedia.addEventListener("change", () => {
-    try {
-      const saved = localStorage.getItem("do-theme");
-      if (saved !== "light" && saved !== "dark") {
-        root.removeAttribute("data-theme");
-        syncThemeLabel();
-      }
-    } catch (_e) {
-      syncThemeLabel();
-    }
+    if (!root.dataset.theme) syncTheme();
   });
-
-  syncThemeLabel();
+  syncTheme();
 </script>

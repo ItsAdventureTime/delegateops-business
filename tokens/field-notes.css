@@ -1,22 +1,22 @@
 /* Shared by the public website and the brand bible. */
 :root {
   color-scheme: light dark;
-  --bi-background: light-dark(#edf3f3, #0c1e29);
-  --bi-surface: light-dark(#f4f7f6, #142e3a);
-  --bi-surface-alt: light-dark(#c4efe1, #103f40);
-  --bi-text: light-dark(#0f172a, #e3f2f3);
-  --bi-text-muted: light-dark(#3d5260, #bbd0d6);
-  --bi-primary: light-dark(#0f172a, #dce2ea);
-  --bi-accent: light-dark(#065f46, #34d399);
-  --bi-on-accent: light-dark(#f4f7f6, #0c1e29);
-  --bi-link: light-dark(#2045bf, #a7c7ff);
-  --bi-on-link: light-dark(#f4f7f6, #0c1e29);
-  --bi-focus: light-dark(#6724b0, #f5bdff);
-  --bi-border: light-dark(#abc0c3, #42606a);
-  --bi-success: light-dark(#065f46, #68efbd);
-  --bi-warning: light-dark(#794000, #ffcf78);
-  --bi-danger: light-dark(#9b2536, #ffa7b0);
-  --bi-info: light-dark(#2045bf, #a7c7ff);
+  --bi-background: light-dark(#dcd5c9, #151925);
+  --bi-surface: light-dark(#e6dfd3, #202638);
+  --bi-surface-alt: light-dark(#cdc9c4, #29354e);
+  --bi-text: light-dark(#191e30, #e8e4dc);
+  --bi-text-muted: light-dark(#434656, #c0c5d3);
+  --bi-primary: light-dark(#0f172a, #e8e4dc);
+  --bi-accent: light-dark(#913611, #ffb67e);
+  --bi-on-accent: light-dark(#e6dfd3, #151925);
+  --bi-link: light-dark(#1b4095, #aac7ff);
+  --bi-on-link: light-dark(#e6dfd3, #151925);
+  --bi-focus: light-dark(#6724a3, #e5baff);
+  --bi-border: light-dark(#a39e99, #515971);
+  --bi-success: light-dark(#283c76, #b6caff);
+  --bi-warning: light-dark(#724000, #ffd08b);
+  --bi-danger: light-dark(#922038, #ffa7b0);
+  --bi-info: light-dark(#1b4095, #aac7ff);
   --font-sans: "IBM Plex Sans", "Avenir Next", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "SF Mono", monospace;
 }

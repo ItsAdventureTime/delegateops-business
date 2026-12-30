@@ -50,36 +50,33 @@ const orgSchema = {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
 
+    <meta name="theme-color" data-scheme="light" content="#DCD5C9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" data-scheme="dark" content="#151925" media="(prefers-color-scheme: dark)" />
     <!-- Choose the story layout and theme before the first paint. -->
     <script is:inline>
       document.documentElement.classList.add("js");
       (function () {
+        var theme = new URLSearchParams(location.search).get("theme");
         try {
           if (localStorage.getItem("do-motion") === "off") {
             document.documentElement.dataset.motion = "off";
           }
-          var param = new URLSearchParams(window.location.search).get("theme");
-          if (param === "light" || param === "dark") {
-            document.documentElement.setAttribute("data-theme", param);
-            return;
-          }
-          var saved = localStorage.getItem("do-theme");
-          if (saved === "light" || saved === "dark") {
-            document.documentElement.setAttribute("data-theme", saved);
-          } else {
-            document.documentElement.removeAttribute("data-theme");
-          }
+          if (theme !== "light" && theme !== "dark") theme = localStorage.getItem("do-theme");
         } catch (_e) {}
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (tag) {
+            tag.media = tag.dataset.scheme === theme ? "all" : "not all";
+          });
+        }
       })();
     </script>
 
     <!-- Favicons & App Icons -->
-    <link rel="icon" type="image/svg+xml" href="/logo/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/logo/png/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/logo/png/favicon-48.png" />
+    <link rel="icon" type="image/svg+xml" href="/logo/field-notes.svg" />
     <link rel="apple-touch-icon" sizes="512x512" href="/logo/png/logo-icon-512.png" />
-    <meta name="theme-color" content="#EDF3F3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0C1E29" media="(prefers-color-scheme: dark)" />
 
     <!-- OpenGraph & Social Metadata -->
     <meta property="og:type" content="website" />

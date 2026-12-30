@@ -19,6 +19,14 @@ const wheelId = `wheel-${projectId}`;
         <circle transform={`rotate(${angle})`} cy="10" r="1.25" stroke="none" fill="currentColor" />)}
     </g>
   </defs>
+  {["pimascor", "padang"].includes(projectId) && (
+    <g class="port-sun">
+      <circle class="sun" cx="404" cy="55" r="60" stroke="none" />
+      <circle class="lunar-shadow" cx="426" cy="34" r="56" stroke="none" />
+      <path class="sun-lines" d="M349 79h110m-105 9h100m-92 9h84m-73 9h62" stroke-width="3" />
+      <path class="stars" d="M101 15h7m-3.5-3.5v7M318 27h8m-4-4v8M489 46h6m-3-3v6M187 3h3M65 52h3M284 10h3M484 13h3" />
+    </g>
+  )}
   <g stroke="none" class="horizon">
     <path d="M-140 244V133l60-11 35 3 64-30 38 6 75-25 39 5 82-27 33 11 28-4 122 58 66-21 39 8 40-31 99 18v151Z" />
     <path d="M-140 244V94l79 27 43-5 92 28 122-31 39 14 75-11 96-28 92 43 78-14 82 20v107Z" />
@@ -47,13 +55,11 @@ const wheelId = `wheel-${projectId}`;
   <path class="lane" d="M-145 273H730" stroke-width="4" stroke-dasharray="64 54" />
   {projectId === "padang" && (
     <g stroke="none">
-      <circle class="sun" cx="393" cy="70" r="56" />
       <path class="skyline" d="M15 243v-59h31v-65h37v61h58v-38h32v53h54v-21h127v42h94v-79h27v-28h40v89h23v45Z" />
     </g>
   )}
   {projectId === "pimascor" && (
     <g stroke="none">
-      <circle class="sun port-sun" cx="423" cy="62" r="78" />
       <g class="port-city" fill="var(--soft)">
         <path d="M-50 225v-54H4v-41h18v-14h18v35h11V92h23v38h23v-18h33v55h118v-34h80V88h27v28h28v72h102V97h19V55h24v65h12V82h21v99h84v44Z" />
         <path stroke="var(--paper)" stroke-width="7" stroke-dasharray="2 8" d="M62 97v52m275-52v49m176-83v82m37-55v52" />
@@ -71,6 +77,7 @@ const wheelId = `wheel-${projectId}`;
         <path d="M138 71L235 22l150 42v7H138zM230 33v158h29V36M230 61l29-25m-29 45 29-23m-29 48 29-23m-29 48 29-23M145 71v20m12-20v20m-19 0h27l-9 10h-9zM298 71v30m32-30v30" />
         <path d="M44 105h38m-17 9h43m348-20h37m-19 8h45" />
       </g>
+      <path class="quay" stroke-width="1.5" d="M-44 191h87m-56 7h30m8 0h9m-75 8h53m487-13h102m-83 9h44m-73 7h27m-14 6h78" />
       <g class="port-gate">
         <path class="paper" d="M527 242v-59h19v59z" />
         <path class="ink" d="M532 208h9v16h-9z" />

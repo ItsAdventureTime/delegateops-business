@@ -4,12 +4,12 @@ A business owner should be able to follow a shipment from a cash request to a cl
 
 ## Page layout
 
-Use the master [logo files](assets/logo/) and IBM Plex across the website, documents and demos. Keep the three bars, open channels and emerald block intact. Follow the [brand guidelines](docs/brand-guidelines.md) for sizes, clear space and editorial boundaries.
+Use the master [logo files](assets/logo/) and IBM Plex across the website, documents and demos. Keep the three bars and open channels. On the website, the approval block follows the story accent. Follow the [brand guidelines](docs/brand-guidelines.md) for sizes, clear space and editorial boundaries.
 
 - Keep the main links within reach and underline the current section. On phones, put the links in Menu and keep Contact visible. On landscape phones, keep the record beside the text. On short portrait screens, shrink the drawing. When there’s too little room for both, show the record inside its chapter.
-- Lead with what Delegate Ops builds and a question from daily work. Set the question beside a large illustration on sea glass. Place the decision and next action within reach of each other. Let the drawing fill the column without a frame.
-- Show four industry links. The selected story has four passages in reading order. Give each one a step count and a question that leads down the page. The final link opens the matching project.
-- Keep the drawing beside the passages on desktop and above them on phones. Put four named stops below it so readers can move in either direction. Make the drawing a button. It opens a sample record with an owner, a question and a written status. Escape closes it. Keep it open across steps so readers can compare decisions.
+- Lead with what Delegate Ops builds and a question from daily work. Set the question beside a large illustration on a muted grey or blue ground. Place the decision and next action within reach of each other. Let the drawing fill the column without a frame.
+- Keep the service description visible above the four industry choices when it no longer fits in the masthead. Give each passage a step count and a question that leads down the page. **View project** opens the matching project from any passage. Include the project name in the link’s accessible text.
+- Keep the drawing beside the passages on desktop and above them on phones. Put four named stops below it so readers can move in either direction. The drawing opens a sample. Keep **Example record** beside the status at every size and put the owner on a separate line. Escape closes it. Keep it open across steps so readers can compare decisions.
 - Link each example to its project. Put the industry and purpose in the closed summary. Put implementation details and limits inside, with the disclosure before each demo link. Separate the college project from commercial work.
 - End each section with a link to the next one. Group services by task. Distinguish client responsibilities from maintenance. Close with the founder and a verified email reveal. Keep the same navigation choices on the error page where applicable.
 
@@ -19,24 +19,24 @@ Use the master [logo files](assets/logo/) and IBM Plex across the website, docum
 
 | Role | Light | Dark | Contrast on page, light / dark |
 | --- | --- | --- | --- |
-| Paper | `#EDF3F3` | `#0C1E29` | — |
-| Sheet | `#F4F7F6` | `#142E3A` | — |
-| Sea glass | `#C4EFE1` | `#103F40` | — |
-| Ink | `#0F172A` | `#E3F2F3` | 15.91 / 14.81 |
-| Pencil | `#3D5260` | `#BBD0D6` | 7.27 / 10.63 |
-| Slate | `#0F172A` | `#DCE2EA` | 15.91 / 13.06 |
-| Emerald | `#065F46` | `#34D399` | 6.85 / 8.86 |
-| On emerald | `#F4F7F6` | `#0C1E29` | — |
-| Cobalt | `#2045BF` | `#A7C7FF` | 7.02 / 9.94 |
-| On cobalt | `#F4F7F6` | `#0C1E29` | — |
-| Focus | `#6724B0` | `#F5BDFF` | 7.62 / 11.03 |
-| Rule | `#ABC0C3` | `#42606A` | — |
-| Approved | `#065F46` | `#68EFBD` | 6.85 / 11.89 |
-| Review | `#794000` | `#FFCF78` | 7.35 / 11.71 |
-| Revision | `#9B2536` | `#FFA7B0` | 6.90 / 9.25 |
-| Demo | `#2045BF` | `#A7C7FF` | 7.02 / 9.94 |
+| Linen / Midnight | `#DCD5C9` | `#151925` | — |
+| Sheet | `#E6DFD3` | `#202638` | — |
+| Scene | `#CDC9C4` | `#29354E` | — |
+| Ink | `#191E30` | `#E8E4DC` | 11.34 / 13.83 |
+| Pencil | `#434656` | `#C0C5D3` | 6.40 / 10.16 |
+| Slate | `#0F172A` | `#E8E4DC` | 12.25 / 13.83 |
+| Rust / Apricot | `#913611` | `#FFB67E` | 5.26 / 10.22 |
+| On accent | `#E6DFD3` | `#151925` | — |
+| Cobalt | `#1B4095` | `#AAC7FF` | 6.51 / 10.29 |
+| On cobalt | `#E6DFD3` | `#151925` | — |
+| Focus | `#6724A3` | `#E5BAFF` | 6.11 / 10.69 |
+| Rule | `#A39E99` | `#515971` | — |
+| Approved | `#283C76` | `#B6CAFF` | 7.21 / 10.76 |
+| Review | `#724000` | `#FFD08B` | 5.88 / 12.23 |
+| Revision | `#922038` | `#FFA7B0` | 5.79 / 9.52 |
+| Demo | `#1B4095` | `#AAC7FF` | 6.51 / 10.29 |
 
-The dark project index uses the dark palette in either screen theme. Underline links in prose. Reserve violet for keyboard focus. Pair action fills with their matching foreground. Leave space between a control and its focus outline. Use the system theme until the reader picks one.
+Projects and Process use the sheet color in both themes. Give each story its own icon and label. Fill the active choice with rust on linen and apricot on midnight blue. Underline links in prose. Reserve violet for keyboard focus. Pair action fills with their matching foreground. Leave space between a control and its focus outline. Start with the device theme. The header lets readers choose Light or Dark and return to Use device theme at any time. See [web.dev’s theme switch guide](https://web.dev/articles/building/a-theme-switch-component) for storing a preference before paint and [WCAG contrast guidance](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum) for testing color pairs.
 
 ## Typography
 
@@ -44,7 +44,7 @@ Use the self-hosted IBM Plex Sans variable font for the page, including navigati
 
 ## How the mark moves
 
-Keep the wordmark and the space it occupies still. The three horizontal bars arrive 65ms apart. The emerald block follows, and the mark settles within 650ms. Hover or focus the home link to see the bars move a little to the right.
+Keep the wordmark and the space it occupies still. The three horizontal bars arrive 65ms apart. The approval block follows, and the mark settles within 650ms. Hover or focus the home link to see the bars move a little to the right.
 
 The large mark in About uses the same five shapes. As it enters the screen, each piece covers a different distance. Keep the spine still and let the original gaps guide the final alignment. The illustrated panels repeat the curve of the upper bar. Square stops on the route echo the approval block.
 

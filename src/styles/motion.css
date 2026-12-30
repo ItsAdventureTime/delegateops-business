@@ -1,7 +1,7 @@
 /* Native scrolling moves the reader. The drawing follows the visible passage. */
 #motion-switch {
   position: absolute;
-  top: 1.25rem;
+  top: 0;
   right: 0;
   display: flex;
   align-items: center;
@@ -32,7 +32,7 @@
   #motion-switch svg { display: none; }
 }
 @media (max-width: 48rem) {
-  #motion-switch { top: .4rem; }
+  #motion-switch { top: -.125rem; }
   .harbor { width: 175%; max-width: none; margin-inline-start: -37.5%; }
   .project-mark { width: 3.25rem; }
 }
@@ -91,7 +91,6 @@
     }
     & a:is(:hover,:focus-visible) .signature .bar { translate: 4px 0; }
     & a:is(:hover,:focus-visible) .signature .approval { translate: 7px 0; }
-    & .story-picker a::after { transition: transform .24s var(--arrival); }
     & .masthead nav a, & .next-section { transition: color .16s; }
     & .next-section:is(:hover,:focus-visible) { color: var(--bi-accent); }
     & .drawing :is(.machine,.tyre,.lift,.car,.hood,.parcel,.load,.scan,.floor) {

@@ -19,6 +19,9 @@ node_modules/
 
 # Local workspace and review files
 /.serena/
+/.taste-skill/look/
+/.unslop-anything/visits/
+/.unslop-anything/wiring.json
 /anti-slop/audit-*.md
 /anti-slop/follow-up-*.md
 /.impeccable/config.local.json

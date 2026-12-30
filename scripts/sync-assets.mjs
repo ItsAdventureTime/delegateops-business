@@ -28,6 +28,19 @@ await Promise.all(
   )
 );
 
+// Match the tab to the browser chrome while retaining the original favicon export.
+const favicon = await readFile(resolve(srcDir, "favicon.svg"), "utf8");
+await writeFile(resolve(destDir, "field-notes.svg"), favicon.replace("</svg>", `  <style>
+    #ground { fill: #dcd5c9; }
+    #verified-micro { fill: #913611; }
+    @media (prefers-color-scheme: dark) {
+      #ground { fill: #151925; }
+      #ledger-micro { fill: #e8e4dc; }
+      #verified-micro { fill: #ffb67e; }
+    }
+  </style>
+</svg>`));
+
 // Keep the published originals intact. The masthead needs only the ink area.
 // An embedded SVG inherits the color scheme of its <img> element.
 for (const [source, name, viewBox] of [
@@ -39,11 +52,12 @@ for (const [source, name, viewBox] of [
   if (!artwork.includes('id="wordmark"')) throw new Error("Missing logo artwork in " + source);
   await writeFile(resolve(destDir, name + ".svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">
   <style>
-    #descriptor { fill: #3d5260; }
+    #mark path:last-child { fill: #913611; }
+    #descriptor { fill: #434656; }
     @media (prefers-color-scheme: dark) {
-      #mark path:first-child, #wordmark { fill: #dce2ea; }
-      #mark path:last-child { fill: #34d399; }
-      #descriptor { fill: #bbd0d6; }
+      #mark path:first-child, #wordmark { fill: #e8e4dc; }
+      #mark path:last-child { fill: #ffb67e; }
+      #descriptor { fill: #c0c5d3; }
     }
   </style>
   ${artwork}`);

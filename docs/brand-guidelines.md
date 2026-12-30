@@ -45,9 +45,9 @@ The rows represent studying the work, building the application and maintaining i
 
 ### Motion on the website
 
-Keep the name still. Let the three bars slide toward the spine in order, then bring the emerald block into place. Leave the channels open throughout. Use the original paths and finish at the original coordinates.
+The website keeps the original paths and colors the approval block rust in light mode and apricot in dark mode. Keep the name still. Slide the three bars toward the spine in order, then bring the block into place. Leave the channels open throughout. Use the original paths and finish at the original coordinates.
 
-In About, the pieces travel different distances as the reader scrolls. The rounded edge of each illustration echoes the top of the D. The current stop on the route repeats the emerald block. Pair that color with a visible outline and the name of the stop.
+In About, the pieces travel different distances as the reader scrolls. The rounded edge of each illustration echoes the top of the D. The current stop on the route repeats the approval block. Pair that color with a visible outline and the name of the stop.
 
 When motion is off, show the complete mark immediately. Use the static lockups in documents and printed material.
 
@@ -83,8 +83,8 @@ Avoid six common mistakes, including two specific to this mark:
 
 Use [Field notes](../tokens/field-notes.css) for new public pages. The [brand bible](brand-bible.html) shows both themes. [DESIGN.md](../DESIGN.md) lists the pairs and contrast ratios. Keep the original exports in `tokens/` for existing application integrations and print matching.
 
-- Set body copy in slate on cool paper. Place illustrations and the contact section on sea glass.
-- Use cobalt for actions and underline text links. Mark the active step in emerald with a thicker rule. Reserve violet for keyboard focus.
+- Use dark ink on linen in light mode and warm text on midnight blue in dark mode. Use the scene color behind illustrations and the contact section. Let Projects follow the reader’s theme.
+- Use cobalt for actions and underline text links. Use rust or apricot for the selected story. Outline the active step and label each stop. Reserve violet for keyboard focus.
 - Always spell out Approved, Pending review or Needs revision. An illustration can use the same colors without implying a live transaction.
 - Use IBM Plex Sans for titles, body copy and navigation. Set the step count in tabular figures. Reserve IBM Plex Mono for annotations inside records and detailed lists. Keep paragraphs under 68ch when the layout allows.
 - Avoid white glare, sepia, pure black, gradients, glows and decorative blur. Check text and controls against each actual surface, following [GOV.UK’s functional color guidance](https://design-system.service.gov.uk/styles/colour/).

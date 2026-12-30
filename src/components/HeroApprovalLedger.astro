@@ -2,6 +2,13 @@
 import { commercialSystems } from "../data/ledger-content";
 import StoryIllustration from "./StoryIllustration.astro";
 
+const industryIcons: Record<string, string> = {
+  pimascor: "M2 16V6h12v10H8m6-7h4l4 5v2h-2m-6 0h2M8 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+  accustandard: "M3 8h18v12H3zM7 8V4h10v4m-5 3v6m-3-3h6",
+  "le-mans": "M3 17h18v-6l-3-6H6l-3 6zm0-6h18M5 17v3m14-3v3M6 14h2m8 0h2",
+  padang: "M6 21V4h4v17M2 9h20L9 3 2 9zm16 0v6q0 3-3 2M3 21h10",
+};
+
 // Each question ends in a two-word phrase, such as “shipment cost?”.
 function headline(question: string) {
   const words = question.split(" ");
@@ -10,19 +17,26 @@ function headline(question: string) {
 ---
 
 <section id="overview" class="wrap notes" aria-label="Business software examples">
-  <h1 class="sr-only">Custom software for small businesses</h1>
-  <button id="motion-switch" type="button" aria-label="Motion" hidden>
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-      <path d="M3 8h8a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M6 16h7a3 3 0 1 1-3 3" />
-    </svg>
-    <span>Motion</span>
-  </button>
-  <nav class="story-picker" aria-label="Choose a story">
-    <span>Choose a story</span>
-    {commercialSystems.map((project, index) => (
-      <a href={`#case-${project.id}`} aria-current={index === 0 ? "true" : undefined}>{project.industry}</a>
-    ))}
-  </nav>
+  <h1 class="service-title">Custom software for small businesses</h1>
+  <div class="story-controls">
+    <button id="motion-switch" type="button" aria-label="Motion" hidden>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M3 8h8a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M6 16h7a3 3 0 1 1-3 3" />
+      </svg>
+      <span>Motion</span>
+    </button>
+    <nav class="story-picker" aria-label="Choose a story">
+      <span>Choose a story</span>
+      {commercialSystems.map((project, index) => (
+        <a href={`#case-${project.id}`} aria-current={index === 0 ? "true" : undefined}>
+          <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d={industryIcons[project.id]} />
+          </svg>
+          {project.industry}
+        </a>
+      ))}
+    </nav>
+  </div>
   {commercialSystems.map((project, storyIndex) => (
     <article id={"case-" + project.id} data-story={project.id} data-current={storyIndex === 0 ? "" : undefined} aria-labelledby={project.id + "-title"}>
       <h2 tabindex="-1" id={project.id + "-title"}>{headline(project.question).map((part, i) => i ? <em>{part}</em> : part)}</h2>
@@ -51,20 +65,24 @@ function headline(question: string) {
             <h3>{chapter.title}</h3>
             <p>{chapter.text}</p>
             <div class="example">
-              <span>Example record</span>
+              <span class="sample-heading">
+                Example record
+                <span class="state" data-status={chapter.status}>{chapter.status}</span>
+              </span>
               <strong>{chapter.record}</strong>
               <p>{chapter.check}</p>
-              <p>{chapter.owner} <span class="state" data-status={chapter.status}>{chapter.status}</span></p>
+              <p class="owner">Owner · {chapter.owner}</p>
             </div>
             <div class="paging">
               <a class="button advance" data-dossier-jump={!chapter.next || undefined}
                 href={chapter.next ? `#passage-${project.id}-${i + 2}` : "#work-" + project.id}>
-                {chapter.next ?? "Explore " + project.name}
+                {chapter.next ?? "View project"}
+                {!chapter.next && <span class="sr-only"> {project.name}</span>}
                 <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 3v17m-7-7 7 7 7-7" />
                 </svg>
               </a>
-              {chapter.next && <a data-dossier-jump href={"#work-" + project.id}>Explore {project.name}</a>}
+              {chapter.next && <a data-dossier-jump href={"#work-" + project.id}>View project<span class="sr-only"> {project.name}</span></a>}
               {i === project.chapters.length - 1 && <a href="#overview">Choose another story</a>}
             </div>
           </div>
@@ -123,17 +141,20 @@ function headline(question: string) {
       inspect.setAttribute("aria-label", label.textContent + " for " + captions[current].textContent);
     }
 
+    function updateRecordAddress() {
+      const prefix = record.hidden ? "#passage-" : "#story-";
+      const hash = prefix + pages[current].id.slice("passage-".length);
+      if (location.hash !== hash) history.replaceState(history.state, "", hash);
+    }
+
     function inspectRecord(open: boolean, updateAddress = false) {
       if (open === !record.hidden) return;
       // Keep native link behavior, including Back and opening a stop in another tab.
       const prefix = open ? "#story-" : "#passage-";
       for (const link of stepLinks) link.hash = link.hash.replace(/^#(story|passage)-/, prefix);
-      if (updateAddress) {
-        const hash = prefix + pages[current].id.slice("passage-".length);
-        history.replaceState(history.state, "", hash);
-      }
       if (open) record.replaceChildren(entries[current].cloneNode(true));
       record.hidden = !open;
+      if (updateAddress) updateRecordAddress();
       inspect.setAttribute("aria-expanded", String(open));
       label.textContent = open ? "Close record" : "View record";
       describe();
@@ -162,7 +183,7 @@ function headline(question: string) {
       }
     });
     show(0);
-    return { scene, pages, show, inspectRecord };
+    return { scene, pages, show, inspectRecord, record, updateRecordAddress };
   }
 
   const readers = stories.map(prepareStory);
@@ -261,6 +282,23 @@ function headline(question: string) {
   });
   window.addEventListener("hashchange", () => follow(location.hash));
   window.addEventListener("scroll", schedule, { passive: true });
+  // Keep native section links intact while a smooth jump passes other records.
+  function shareVisibleRecord() {
+    const reader = readers[active];
+    if (selected === 0 && !reader.record.hidden &&
+        location.hash.startsWith("#story-" + stories[active].dataset.story + "-")) {
+      reader.updateRecordAddress();
+    }
+  }
+  if ("onscrollend" in document) {
+    document.addEventListener("scrollend", () => requestAnimationFrame(shareVisibleRecord));
+  } else {
+    let settled: number;
+    window.addEventListener("scroll", () => {
+      clearTimeout(settled);
+      settled = window.setTimeout(shareVisibleRecord, 150);
+    }, { passive: true });
+  }
   window.addEventListener("resize", invalidate);
   const observer = new ResizeObserver(invalidate);
   for (const region of [document.body, masthead, ...sections]) observer.observe(region);

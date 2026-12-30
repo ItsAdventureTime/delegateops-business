@@ -21,6 +21,19 @@ describe("Field notes colors", () => {
     }
   });
 
+  it("keeps the browser bar and web artwork in sync with the palette", () => {
+    const layout = readFileSync("src/layouts/BaseLayout.astro", "utf8").toLowerCase();
+    const artwork = readFileSync("scripts/sync-assets.mjs", "utf8").toLowerCase();
+    const background = pairs.find(pair => pair[1] === "background")!;
+    const accent = pairs.find(pair => pair[1] === "accent")!;
+    for (const [i, scheme] of ["light", "dark"].entries()) {
+      expect(layout).toContain(`data-scheme="${scheme}" content="${background[i + 2]}"`);
+      expect(artwork).toContain(`#ground { fill: ${background[i + 2]};`);
+      expect(artwork).toContain(`#verified-micro { fill: ${accent[i + 2]};`);
+      expect(artwork).toContain(`#mark path:last-child { fill: ${accent[i + 2]};`);
+    }
+  });
+
   for (const [index, theme] of ["light", "dark"].entries()) {
     it(`keeps ${theme} text, controls and focus legible`, () => {
       const colors = Object.fromEntries(pairs.map(pair => [pair[1], luminance(pair[index + 2])]));

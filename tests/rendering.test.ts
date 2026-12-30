@@ -11,8 +11,19 @@ const compressed = (name: string) => gzipSync(read(name)).byteLength;
 
 // Unit tests also run before the first build. Use npx cf build for these checks.
 describe.skipIf(!built)("Compiled website", () => {
+  it("ships the adaptive tab icon and all three theme choices", () => {
+    const html = read("index.html").toString();
+    expect(html).toContain("/logo/field-notes.svg");
+    expect(read("logo/field-notes.svg").toString()).toContain("prefers-color-scheme: dark");
+    const picker = html.match(/<select id="theme-picker"[^>]*>(.*?)<\/select>/s)?.[1];
+    for (const value of ["system", "light", "dark"]) {
+      expect(picker).toContain(`value="${value}"`);
+    }
+  });
+
   it("selects the shipment and its first chapter before scripts run", () => {
     const html = read("index.html").toString();
+    expect(html).toContain('<h1 class="service-title">Custom software for small businesses</h1>');
     const selected = html.match(/<article\b[^>]*\bdata-current\b[^>]*>/g) ?? [];
     expect(selected).toHaveLength(1);
     expect(selected[0]).toContain('data-story="pimascor"');
@@ -41,16 +52,21 @@ describe.skipIf(!built)("Compiled website", () => {
 
   it("ships the matching example and project link inside every chapter", () => {
     const html = read("index.html").toString();
-    for (const { id, chapters } of commercialSystems) {
+    for (const { id, name, chapters } of commercialSystems) {
       chapters.forEach((chapter, index) => {
         const passage = html.split(`id="passage-${id}-${index + 1}"`)[1]
           .split(/class="chapter"|<\/article>/)[0];
         const example = passage.split('<div class="example">')[1].split("</div>")[0];
         expect(example).not.toContain("hidden");
+        expect(example).toMatch(/class="sample-heading">\s*Example record/);
+        expect(example).toContain(`Owner · ${chapter.owner}`);
         for (const value of [chapter.record, chapter.check, chapter.owner, chapter.status]) {
           expect(example).toContain(value);
         }
         expect(passage).toContain(`href="#work-${id}"`);
+        const projectLink = passage.split(`href="#work-${id}"`)[1].split("</a>")[0];
+        expect(projectLink).toContain("View project");
+        expect(projectLink).toContain(name);
       });
     }
   });
