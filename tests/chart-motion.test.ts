@@ -33,8 +33,34 @@ describe("Chart motion", () => {
     const motion = readFileSync("src/styles/motion.css", "utf8");
     const enabled = motion.split('@media screen and (prefers-reduced-motion: no-preference)')[1];
     expect(enabled).toContain('html:not([data-motion="off"])');
-    for (const state of [".inspect:is(:hover,:focus-visible)", ".projects details[open]", ".process:has(details[open])", "#practice:has(details[open])", "#revealed-email-container:not([hidden])"]) {
+    for (const state of [".inspect:is(:hover,:focus-visible)", ".projects details[open]", ".process:has(details[open])", "animation-timeline: --founder", "#revealed-email-container:not([hidden])"]) {
       expect(enabled).toContain(state);
     }
+  });
+
+  it("settles visible copy on view timelines only when motion is enabled", () => {
+    const motion = readFileSync("src/styles/motion.css", "utf8");
+    const enabled = motion.split('@media screen and (prefers-reduced-motion: no-preference)')[1];
+    expect(enabled).toContain('@supports (view-timeline: --scene) and (animation-range: exit)');
+    expect(enabled).toContain(':where(html:not([data-motion="off"]))');
+    expect(enabled).toContain('animation-timeline: view();');
+    expect(enabled).toContain('animation-range: entry 0% cover 20%;');
+    expect(enabled).toContain(':focus-within { animation: none; }');
+    expect(enabled).toContain('.stages [aria-current]::before');
+    expect(enabled).toContain('.missing h1,.missing p');
+    expect(motion.match(/@keyframes settle-copy\s*\{[\s\S]*?\n\}/)?.[0]).not.toMatch(/opacity|visibility/);
+    expect(enabled).toContain(':where(a,button,summary):active');
+  });
+
+  it("keeps the same stroke and transition target across repeated disclosure toggles", () => {
+    const layout = readFileSync("src/styles/ledger.css", "utf8");
+    const motion = readFileSync("src/styles/motion.css", "utf8");
+    const enabled = motion.split("@media screen and (prefers-reduced-motion: no-preference)")[1];
+    expect(layout).not.toMatch(/\.toggle::after\s*\{[^}]*display:\s*none/);
+    expect(layout).toContain("details[open] > summary .toggle::after { transform: rotate(0); }");
+    expect(enabled).toMatch(/details::details-content\s*\{[^}]*content-visibility [^,;]*allow-discrete/);
+    expect(enabled).toContain("details[open]::details-content { block-size: auto; }");
+    expect(enabled).toMatch(/\.record\s*\{[^}]*display [^,;]*allow-discrete/);
+    expect(enabled).not.toContain("details[open] > :not(summary)");
   });
 });

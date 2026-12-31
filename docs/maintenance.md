@@ -56,12 +56,37 @@ When the reader scrolls with a record open, the drawing and current step follow 
 
 If you reorder sections, update the links in [HeaderLedger.astro](../src/components/HeaderLedger.astro) and the [next section links](../src/components/NextSection.astro) in the affected sections. Keep the header links in page order. Without JavaScript all four stories appear in full, with each example below its explanation. The same example supplies the interactive preview.
 
+## Keep search results and the text version in sync
+
+The [sitemap](../public/sitemap.xml) lists the homepage once. The story links jump to sections of that page. Add another URL only when it leads to a separate public page that should appear in search results.
+
+Astro builds [the Markdown version](https://delegateops.business/index.md) from [project records](../src/data/ledger-content.ts) and [service and company details](../src/data/site-content.ts). When you change an introduction, link or heading in a component, check the [Markdown template](../src/pages/index.md.ts) too. Keep the demo limits next to the links. Send inquiries to the contact section so the email address stays behind Turnstile.
+
+After a release, check that [robots.txt](https://delegateops.business/robots.txt) points to the sitemap. [Cloudflare adds its managed rules](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) before the rules in this repository. Keep the search and training settings separate. Check that the [optional agent index](https://delegateops.business/llms.txt) leads to the full text and that the Markdown response links back to the homepage as canonical.
+
+### Tell search engines about a change
+
+Update `lastmod` in [sitemap.xml](../public/sitemap.xml) when the page’s content, links or structured data change significantly. Use the actual date of the change. Leave the date alone for routine builds.
+
+Once the updated page is live, [IndexNow](https://www.indexnow.org/documentation) can notify participating search engines. The [public verification file](../public/43c81da5a9b84717a62d8deb5a22fbc7.txt) proves control of the host. Keep its filename and contents in sync. Submit the homepage once per significant update.
+
+```sh
+curl --fail --show-error --get https://api.indexnow.org/indexnow \
+  --data-urlencode 'url=https://delegateops.business/' \
+  --data-urlencode 'key=43c81da5a9b84717a62d8deb5a22fbc7' \
+  --write-out 'HTTP %{http_code}\n'
+```
+
+An accepted request confirms receipt. Each engine decides when to crawl and index the page. For Google, use [URL Inspection](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) in the verified Search Console property. Google explains how it treats [Markdown and AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
 ## Change the layout or artwork
 
 | Task | Where to edit |
 | --- | --- |
 | Reorder sections | [index.astro](../src/pages/index.astro) |
-| Change metadata, fonts or theme selection | [BaseLayout.astro](../src/layouts/BaseLayout.astro) and [HeaderLedger.astro](../src/components/HeaderLedger.astro) |
+| Change metadata, the font preload or theme selection | [BaseLayout.astro](../src/layouts/BaseLayout.astro) and [HeaderLedger.astro](../src/components/HeaderLedger.astro) |
+| Replace a typeface | Check the [font sources and licenses](../assets/fonts/) and edit [faces.css](../assets/fonts/faces.css) and [type tokens](../tokens/tokens.css). |
+| Move the emphasis in a story question | In [ledger-content.ts](../src/data/ledger-content.ts), put the opening words first and the italic phrase second. The Markdown page joins them with a space. |
 | Adjust the responsive layout | [ledger.css](../src/styles/ledger.css) |
 | Set website and brand bible colors | [field-notes.css](../tokens/field-notes.css) |
 | Change the drawings for each step | [StoryIllustration.astro](../src/components/StoryIllustration.astro) |
@@ -80,7 +105,7 @@ Open [brand-bible.html](brand-bible.html) from your checkout so its relative lin
 
 ## Check the reading paths
 
-Try the following checks with a keyboard and on a narrow screen.
+Try the following checks with a keyboard and on a narrow screen. Scroll slowly, then reverse direction. Watch how each chapter enters the screen. The heading moves a little, the paragraph a little more and the question link the most. All three should settle near the bottom of the screen. Tab to the question and check that it stays in place.
 
 1. Scroll from Budget to Approval. The gate should lift, the truck should move and Approval should become the current stop. Go back with the Budget link and try **Who approves it?**.
 2. Open Shipment budget and scroll to Approval. Copy the address into a fresh tab. It should end in `#story-logistics-2` and show Cash release, Example record, Approved and the manager’s role. Press Escape, choose Billing and follow **View project**. Return through Expense reconciliation. Check Back and Forward.
@@ -91,6 +116,7 @@ Try the following checks with a keyboard and on a narrow screen.
 7. At 320 × 560, open [Expense reconciliation](https://delegateops.business/#story-logistics-3). Check the record above the passage. At 320 × 480 it should appear inside the passage instead.
 8. Press Tab on the last link in Menu. Check that the menu closes and the Color theme selector has focus. Choose Dark, reload and check that Projects stays dark. Repeat for Light. Choose Use device theme and check that changing the system appearance updates the page. Press Escape in the open menu to return to the Menu button.
 9. Check every demo in Projects and About. Each pair of links should describe the same task and open the same site. Check the disclosure before each project link.
+10. Open and close a project three times. Reverse direction halfway through a transition. Repeat with **Expand all projects**, both Process panels and **View record**. The plus should turn into a minus on every opening and return on closing. Try Enter and Space, then switch motion off and check that the state changes immediately.
 
 Check [W3C’s sticky content example](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110.html) and [disclosure navigation pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) when changing the header. Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
 

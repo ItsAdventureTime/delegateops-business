@@ -18,8 +18,6 @@
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
-    "@fontsource-variable/ibm-plex-sans": "^6.0.1",
-    "@fontsource/ibm-plex-mono": "^6.0.1",
     "astro": "^7.5.4"
   },
   "devDependencies": {

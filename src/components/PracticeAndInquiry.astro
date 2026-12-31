@@ -3,6 +3,7 @@ import BrandMark from "./BrandMark.astro";
 import NextSection from "./NextSection.astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
 import Harbor from "./Harbor.astro";
+import { about, backgroundUrl, inquiry } from "../data/site-content";
 ---
 
 <section id="practice" class="wrap split">
@@ -11,10 +12,8 @@ import Harbor from "./Harbor.astro";
     <BrandMark />
   </div>
   <div>
-    <p>I’m Juan Karlo de Guzman, founder and product engineer. I started Delegate Ops in the Philippines in December 2024. I work with businesses worldwide.</p>
-    <p>You’ll work directly with me. Your team shows me how a job gets done. I write the software and answer questions after handover.</p>
-    <p>I use AI tools for research, planning and code review. I’m responsible for the business rules, data access, testing and deployment.</p>
-    <a href="https://onekarlo.com">My engineering background</a>
+    {about.map((paragraph) => <p>{paragraph}</p>)}
+    <a href={backgroundUrl}>My engineering background</a>
     <div class="demo-list">
       <h3>Try a live demo</h3>
       {[...commercialSystems, educationalDemo].map(({ demo, demoAction }) => demo && (
@@ -24,11 +23,6 @@ import Harbor from "./Harbor.astro";
         </p>
       ))}
     </div>
-    <details>
-      <summary>Delegate Ops websites <span class="toggle" aria-hidden="true"></span></summary>
-      <p><a href="https://delegateops.business">delegateops.business</a> is the home of Delegate Ops Business Support Services.</p>
-      <p>sign.delegateops.business previously hosted Documenso for document signing.</p>
-    </details>
     <NextSection href="#inquire" label="Tell me about your project" />
   </div>
 </section>
@@ -36,8 +30,7 @@ import Harbor from "./Harbor.astro";
   <div class="wrap split">
     <h2>What’s slowing you down?</h2>
     <div>
-      <p>Think of the last time a job got stuck. What was missing, and who was waiting for an answer?</p>
-      <p>I read each inquiry myself. Availability depends on the project. Please leave out passwords and private records.</p>
+      {inquiry.map((paragraph) => <p>{paragraph}</p>)}
       <p id="turnstile-intro">Cloudflare Turnstile checks for bots before you see my email address.</p>
       <noscript>Enable JavaScript to run the check and see my email address.</noscript>
       <button type="button" class="button" id="activate-turnstile-btn" hidden>Show email address</button>

@@ -15,5 +15,7 @@ export default defineConfig({
   }),
   // The site has one main page. Send its small stylesheet with the HTML.
   build: { inlineStylesheets: "always" },
+  // Bundle the story reader with the page. Both fonts stay separate.
+  vite: { build: { assetsInlineLimit: 8192 } },
   compressHTML: true,
 });

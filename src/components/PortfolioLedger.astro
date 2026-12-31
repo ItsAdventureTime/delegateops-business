@@ -1,6 +1,7 @@
 ---
 import NextSection from "./NextSection.astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
+import { projectIntro } from "../data/site-content";
 import ProjectMark from "./ProjectMark.astro";
 import WorkflowSpecimen from "./WorkflowSpecimen.astro";
 ---
@@ -10,8 +11,7 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
     <div class="project-intro">
       <h2 id="work-title">Custom software for four businesses</h2>
       <div>
-        <p>I built these four apps through one client in July and August 2026.</p>
-        <p>Choose a project to see how the team works and open a sample record.</p>
+      {projectIntro.map(text => <p>{text}</p>)}
       </div>
     </div>
     <div class="project-header">

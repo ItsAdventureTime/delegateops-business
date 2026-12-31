@@ -30,8 +30,9 @@ describe("Field notes colors", () => {
       expect(layout).toContain(`data-scheme="${scheme}" content="${background[i + 2]}"`);
       expect(artwork).toContain(`#ground { fill: ${background[i + 2]};`);
       expect(artwork).toContain(`#verified-micro { fill: ${accent[i + 2]};`);
-      expect(artwork).toContain(`#mark path:last-child { fill: ${accent[i + 2]};`);
     }
+    const mark = readFileSync("src/components/BrandMark.astro", "utf8");
+    expect(mark).toContain('class="approval" d={paths[1]} fill="var(--bi-accent)"');
   });
 
   for (const [index, theme] of ["light", "dark"].entries()) {

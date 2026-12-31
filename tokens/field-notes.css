@@ -17,8 +17,9 @@
   --bi-warning: light-dark(#724000, #ffd08b);
   --bi-danger: light-dark(#922038, #ffa7b0);
   --bi-info: light-dark(#1b4095, #aac7ff);
-  --font-sans: "IBM Plex Sans", "Avenir Next", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "SF Mono", monospace;
+  --font-sans: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --font-editorial: "Newsreader", Georgia, serif;
+  --font-mono: "SF Mono", Menlo, Consolas, monospace;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

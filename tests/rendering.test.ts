@@ -2,7 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { commercialSystems } from "../src/data/ledger-content";
+import { commercialSystems, educationalDemo } from "../src/data/ledger-content";
+import { about, inquiry, maintenanceIntro, phases, practices, services } from "../src/data/site-content";
 
 const assets = ".cloudflare/output/v1/workers/default/assets";
 const built = existsSync(join(assets, "index.html"));
@@ -11,6 +12,74 @@ const compressed = (name: string) => gzipSync(read(name)).byteLength;
 
 // Unit tests also run before the first build. Use npx cf build for these checks.
 describe.skipIf(!built)("Compiled website", () => {
+  it("lists just the canonical homepage and advertises its Markdown alternative", () => {
+    const home = "https://delegateops.business/";
+    const robots = read("robots.txt").toString();
+    expect(robots).toContain("Disallow: /api/");
+    expect(robots).toContain(`Sitemap: ${home}sitemap.xml`);
+    expect(read("sitemap.xml").toString().match(/<loc>.*?<\/loc>/g)).toEqual([`<loc>${home}</loc>`]);
+    expect(read("llms.txt").toString()).toContain(`${home}index.md`);
+    expect(read("index.html").toString()).toContain(`rel="alternate" type="text/markdown" href="${home}index.md"`);
+    expect(read("404.html").toString()).not.toContain("index.md");
+  });
+
+  it("publishes homepage identity and valid discovery links", () => {
+    const home = "https://delegateops.business/";
+    const html = read("index.html").toString();
+    const notFound = read("404.html").toString();
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
+    expect(blocks).toHaveLength(1);
+    const schema = JSON.parse(blocks[0][1]);
+    expect(schema).toMatchObject({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Delegate Ops",
+      alternateName: "Delegate Ops Business Support Services",
+      url: home,
+      inLanguage: "en",
+      publisher: { "@type": "Organization", name: "Delegate Ops Business Support Services" },
+    });
+    expect(notFound).not.toContain("application/ld+json");
+    expect(notFound).toContain('<meta name="robots" content="noindex"');
+    expect(html).toContain('<meta property="og:site_name" content="Delegate Ops"');
+    expect(html).toContain('<meta property="og:image:alt" content="Delegate Ops logo"');
+    const headers = read("_headers").toString();
+    expect(headers).toContain(`Link: <${home}index.md>; rel="alternate"; type="text/markdown"`);
+    expect(headers).toContain(`Link: <${home}>; rel="canonical"`);
+    const llms = read("llms.txt").toString();
+    for (const id of ["case-logistics", "case-medical-supplies", "case-auto-repair", "case-construction", "capabilities", "method", "practice", "inquire"]) {
+      expect(llms).toContain(`${home}#${id}`);
+      expect(html).toContain(`id="${id}"`);
+    }
+  });
+
+  it("publishes the same workflows, demo limits and inquiry instructions in Markdown", () => {
+    const md = read("index.md").toString();
+    const html = read("index.html").toString();
+    for (const project of [...commercialSystems, educationalDemo]) {
+      for (const line of [project.summary, ...project.story, project.disclosure, ...project.features, ...project.stack]) {
+        expect(md).toContain(line);
+      }
+      if (project.demo) expect(md).toContain(`[${project.demoAction}](${project.demo.url})`);
+      else expect(md).not.toContain(project.demoAction);
+    }
+    for (const { chapters, question } of commercialSystems) {
+      expect(md).toContain(question.join(" "));
+      expect(html).toContain(`${question[0]} <em>${question[1]}</em>`);
+      for (const { title, text, record, owner, check, status } of chapters) {
+        for (const line of [title, text, record, owner, check, status]) expect(md).toContain(line);
+      }
+    }
+    for (const line of [...services.flat(), ...phases, ...practices.flat(), maintenanceIntro, ...about, ...inquiry]) {
+      expect(md).toContain(line);
+    }
+    const targets = Array.from(md.matchAll(/\(https:\/\/delegateops\.business\/#([\w-]+)\)/g), match => match[1]);
+    expect(new Set(targets.filter(id => id.startsWith("story-"))).size).toBe(16);
+    expect(targets).toContain("inquire");
+    for (const id of targets) expect(html).toContain(`id="${id}"`);
+    expect(md).not.toMatch(/mailto:|@|\/api\/|<script/i);
+  });
+
   it("ships the adaptive tab icon and all three theme choices", () => {
     const html = read("index.html").toString();
     expect(html).toContain("/logo/field-notes.svg");
@@ -29,6 +98,10 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(summary).not.toContain("PIMASCOR");
     expect(project).toContain("Synthetic demo workspace");
     const [projects, about] = html.split('id="practice"');
+    const practice = about.split("</section>")[0];
+    expect(practice).not.toContain("<details");
+    expect(practice).toContain('href="#inquire"');
+    expect(read("index.md").toString()).toMatch(/\[My engineering background\]\([^)]+\)\s+## What’s slowing you down\?/);
     for (const [host, text] of [
       ["pimascor", "Follow a sample shipment"],
       ["irondistrict", "Browse training gear"],
@@ -112,7 +185,9 @@ describe.skipIf(!built)("Compiled website", () => {
       expect(read(font!).length).toBeGreaterThan(0);
       for (const file of ["logo/masthead.svg", "logo/masthead-compact.svg"]) {
         expect(html).toContain("/" + file);
-        expect(read(file).toString()).toContain('id="wordmark"');
+        const lettering = read(file).toString();
+        expect(lettering).toContain('id="wordmark"');
+        expect(lettering).not.toContain('id="mark"');
       }
     }
   });
@@ -146,7 +221,7 @@ describe.skipIf(!built)("Compiled website", () => {
     }
   });
 
-  it("keeps the homepage under 90 KiB at first load and 105 KiB with both fonts", () => {
+  it("keeps the opening page under 90 KiB including both visible fonts", () => {
     const html = read("index.html").toString();
     const fonts = new Set(html.match(/\/_astro\/[\w.-]+\.woff2/g));
     expect(fonts.size).toBe(2);
@@ -155,10 +230,16 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/);
     const earlyFonts = [...html.matchAll(/<link rel="preload" href="([^"]+\.woff2)"/g)];
     expect(earlyFonts).toHaveLength(1);
+    expect(earlyFonts[0][1]).toContain("bricolage-grotesque");
+    expect([...fonts].some(font => font.includes("newsreader-latin-600-italic"))).toBe(true);
+    for (const family of ["bricolage-grotesque", "newsreader"]) {
+      expect(read(`fonts/${family}-OFL.txt`).toString()).toContain("SIL Open Font License");
+    }
     const scripts = new Set(html.match(/\/_astro\/[\w.-]+\.js\b/g));
+    expect(scripts.size, "the story reader should travel with the HTML").toBe(0);
+    expect(html).toContain("do-motion");
     const scriptBytes = [...scripts].reduce((sum, path) => sum + compressed(path), 0);
     const base = compressed("index.html") + logo + compressed("logo/field-notes.svg") + scriptBytes;
-    expect(base + read(earlyFonts[0][1]).length).toBeLessThan(90 * 1024);
-    expect(base + fontBytes).toBeLessThan(105 * 1024);
+    expect(base + fontBytes).toBeLessThan(90 * 1024);
   });
 });

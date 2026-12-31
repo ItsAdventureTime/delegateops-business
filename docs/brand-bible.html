@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Delegate Ops Business Support Services | Brand bible</title>
   <link rel="stylesheet" href="../tokens/field-notes.css">
+  <link rel="stylesheet" href="../assets/fonts/faces.css">
   <style>
     * { box-sizing: border-box }
     body { margin: auto; width: min(90%,74rem); background: var(--bi-background); color: var(--bi-text); font: 1.125rem/1.55 var(--font-sans); overflow-wrap: anywhere }
@@ -17,9 +18,13 @@
     button:hover { text-decoration: underline }
     :focus-visible { outline: 3px solid var(--bi-focus); outline-offset: 3px }
     h1,h2,h3 { margin: 0; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance }
-    h1 { font-size: clamp(3rem,7vw,6rem) }
-    h2 { font-size: clamp(2rem,4vw,3.75rem); margin-bottom: 1.5rem }
-    h3 { font-size: 1.5rem }
+    h1 { font-size: clamp(3rem,7vw,6rem); font-weight: 800 }
+    h2 { font-size: clamp(2rem,4vw,3.75rem); font-weight: 750; margin-bottom: 1.5rem }
+    .editorial, .question em { font-family: var(--font-editorial); font-weight: 600; font-style: italic; letter-spacing: -.01em }
+    h3 { font-size: 1.5rem; font-weight: 650 }
+    .question { font: 800 clamp(2rem,4vw,3.75rem)/1.08 var(--font-sans); letter-spacing: -.03em }
+    .question em { display: block; color: var(--bi-accent) }
+    .figures { font-variant-numeric: tabular-nums; color: var(--bi-accent); font-weight: 600 }
     p { max-width: 62ch }
     section, footer { border-top: 1px solid var(--bi-border); padding: clamp(2rem,5vw,4.5rem) 0 }
     .cover,.pair,.logos,.swatches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem }
@@ -46,7 +51,7 @@
       @page { size: A4; margin: 14mm }
       body { width: 100%; font-size: 10pt }
       nav,.tools,header button { display: none }
-      h2 { font-size: 24pt }
+      h2,.question { font-size: 24pt }
       section { break-before: page; padding: 1rem 0 }
       .cover { break-before: auto }
       figure,.sheet,.swatches button,tr { break-inside: avoid }
@@ -113,18 +118,18 @@
       <h2>Help readers follow one decision</h2>
       <div class="pair">
         <div>
-          <h3>IBM Plex Sans</h3>
-          <p>Start with a question an owner might ask. Read the headings alone. Can you follow the decision and find the answer?</p>
-          <p>Use “I” for what you built and “you” for what the reader can do. Keep each step to one or two short sentences.</p>
-          <p>Set document titles at 32px, headings at 22px and body text at 16px with 1.55 line spacing. Use 600 for headings and 400 for prose.</p>
-          <h3>IBM Plex Mono</h3>
-          <p>Use it for annotations inside an open record. Set the step count in IBM Plex Sans with tabular figures.</p>
-          <code>01 02 03 04 &nbsp; 1234567890</code>
+          <h3>Bricolage Grotesque</h3>
+          <p>Start with a question an owner might ask. Set the opening words in extra bold. Use regular for the story and semibold for links and controls.</p>
+          <p>Keep step numbers the same width as people move through the story.</p>
+          <p class="figures">01 / 04 &nbsp; 02 / 04 &nbsp; 03 / 04 &nbsp; 04 / 04</p>
+          <h3 class="editorial">Newsreader Italic</h3>
+          <p>Give the closing phrase its own line. In this example, “shipment cost?” tells the reader which figure to look for. Carry the italic into section headings.</p>
+          <p>Write “I” for what you built and “you” for what the reader can do. Keep each step to one or two sentences.</p>
         </div>
         <article class="sheet">
-          <h2>What did that shipment cost?</h2>
+          <h2 class="question">What did that <em>shipment cost?</em></h2>
           <h3>Do the receipts add up?</h3>
-          <p>Finance matches receipts to the advance. If the totals differ, the team checks why.</p>
+          <p>Finance checks the receipts against the advance. If they don’t add up, the team tracks down the difference.</p>
           <code>Example record · Expense reconciliation</code>
           <p style="color:var(--bi-warning)">Pending review</p>
           <a href="https://delegateops.business/#story-logistics-3">Check the expense record</a>
@@ -137,7 +142,8 @@
       <p>Keep the name still. Bring in the bars from top to bottom, then settle the approval block beside the middle bar. The gaps stay open throughout.</p>
       <p>In the <a href="https://delegateops.business/#practice">About section</a>, scroll back a little to see how the pieces travel. With motion off, the complete mark stays in place.</p>
       <h3>How the story moves</h3>
-      <p>At Approval the gate opens and the truck moves. At Receipts a slip appears on the container. Readers can scroll or choose a stop below the drawing. The record explains each change in words.</p>
+      <p>At Approval the gate opens and the truck moves. At Receipts a slip appears on the container. A line beside the step number points to the current decision.</p>
+      <p>Let the heading settle first, then the paragraph and its link. Keep the words visible throughout. Readers can turn motion off and still follow every step.</p>
       <div class="pair">
         <article class="sheet">
           <h3>Budget</h3>

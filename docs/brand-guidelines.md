@@ -21,7 +21,7 @@ For example, a reader checking a cash advance needs to know what finance does wh
 
 > **Do the receipts add up?**
 >
-> Finance matches receipts to the advance. If the totals differ, the team checks why.
+> Finance checks the receipts against the advance. If they don’t add up, the team tracks down the difference.
 
 The [Microsoft voice guide](https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human) covers conversational phrasing. The [Australian Government Style Manual](https://www.stylemanual.gov.au/blog/basics-plain-language) explains how readers scan a page. Use [W3C’s writing tips](https://www.w3.org/WAI/tips/writing/) to check headings and link text.
 
@@ -86,7 +86,9 @@ Use [Field notes](../tokens/field-notes.css) for new public pages. The [brand bi
 - Use dark ink on linen in light mode and warm text on midnight blue in dark mode. Use the scene color behind illustrations and the contact section. Let Projects follow the reader’s theme.
 - Use cobalt for actions and underline text links. Use rust or apricot for the selected story. Outline the active step and label each stop. Reserve violet for keyboard focus.
 - Always spell out Approved, Pending review or Needs revision. An illustration can use the same colors without implying a live transaction.
-- Use IBM Plex Sans for titles, body copy and navigation. Set the step count in tabular figures. Reserve IBM Plex Mono for annotations inside records and detailed lists. Keep paragraphs under 68ch when the layout allows.
+- Set body copy in Bricolage Grotesque Regular. Use Semibold for navigation, controls and step headings. Use tabular figures for step numbers and amounts. Keep prose within 68 characters per line where space allows.
+- Start a story question in Bricolage Grotesque ExtraBold. Put its closing phrase on a new line in Newsreader Semibold Italic. Keep phrases like “the extra repair?” together when they fit. Let the line wrap on small screens.
+- Use Newsreader Italic for section headings such as “How I can help”. Keep status labels upright. A device’s own monospace face works for record annotations.
 - Avoid white glare, sepia, pure black, gradients, glows and decorative blur. Check text and controls against each actual surface, following [GOV.UK’s functional color guidance](https://design-system.service.gov.uk/styles/colour/).
 
 For printed proposals, use the clean horizontal signature and the full business name. Show scope, delivery, handover and optional support separately. Include the owner and date. Keep the statement readable in a single ink.
@@ -113,4 +115,3 @@ On the demo sites themselves and in screenshots of those sites, keep the endorse
 
 - `pimascor.delegateops.business`: **PIMASCOR | by Delegate Ops** with badge `Synthetic demo workspace`
 - `irondistrict.delegateops.business`: **Iron District | by Delegate Ops** with badge `Educational storefront demo` (kept separate from the four commercial applications built through one client relationship)
-- `sign.delegateops.business`: historical Documenso document-signing environment

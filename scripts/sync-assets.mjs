@@ -49,8 +49,8 @@ for (const [source, name, viewBox] of [
 ]) {
   const svg = await readFile(resolve(srcDir, source + ".svg"), "utf8");
   // At masthead size, 0.05 viewBox units is less than 0.03 CSS pixels.
-  // Round only absolute lettering coordinates. Keep the logo paths exact.
-  const artwork = svg.slice(svg.indexOf('<g id="mark"')).replace(
+  // The moving mark is already inline. Leave its space in the viewBox.
+  const artwork = svg.slice(svg.indexOf('<path id="wordmark"')).replace(
     /(<path id="(?:wordmark|descriptor)" d=")([^"]+)"/g,
     (path, prefix, data) => {
       if (/[^MLHVQCSTZz0-9 .,-]/.test(data)) return path;
@@ -61,11 +61,9 @@ for (const [source, name, viewBox] of [
   if (!artwork.includes('id="wordmark"')) throw new Error("Missing logo artwork in " + source);
   await writeFile(resolve(destDir, name + ".svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">
   <style>
-    #mark path:last-child { fill: #913611; }
     #descriptor { fill: #434656; }
     @media (prefers-color-scheme: dark) {
-      #mark path:first-child, #wordmark { fill: #e8e4dc; }
-      #mark path:last-child { fill: #ffb67e; }
+      #wordmark { fill: #e8e4dc; }
       #descriptor { fill: #c0c5d3; }
     }
   </style>

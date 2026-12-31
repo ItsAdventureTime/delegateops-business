@@ -1,12 +1,6 @@
 ---
 import NextSection from "./NextSection.astro";
-const services = [
-  ["Find the delay", "We pick a request that took too long and retrace its steps. Where did someone have to wait, and what did they need?"],
-  ["Build forms for each role", "I tailor forms and reports to each job. A mechanic adds a repair to an estimate. The owner sees the new price and decides whether to approve it."],
-  ["Skip repeat paperwork", "I can set up reminders or have the app fill out a gate pass when a car is ready for pickup."],
-  ["Keep the software running", "With a maintenance agreement, I monitor the app, install updates and test whether I can restore your backups."],
-  ["Decide whether to switch", "I can troubleshoot your current setup remotely, compare alternatives or help you plan a move."],
-];
+import { services } from "../data/site-content";
 ---
 
 <section id="capabilities" class="wrap services">

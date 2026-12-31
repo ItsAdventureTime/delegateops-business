@@ -10,3 +10,10 @@
 
 /logo/*
   Cache-Control: public, max-age=86400
+
+/
+  Link: <https://delegateops.business/index.md>; rel="alternate"; type="text/markdown"
+
+/index.md
+  Content-Type: text/markdown; charset=utf-8
+  Link: <https://delegateops.business/>; rel="canonical"

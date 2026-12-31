@@ -11,7 +11,8 @@ describe("Field notes", () => {
 
   for (const project of commercialSystems) {
     it(`gives ${project.name} a complete reading path`, () => {
-      expect(project.question).toMatch(/\?$/);
+      expect(project.question[0].trim()).toBeTruthy();
+      expect(project.question[1]).toMatch(/\w\?$/);
       expect(project.chapters).toHaveLength(4);
       expect(new Set(project.chapters.map(({ stage }) => stage)).size).toBe(project.chapters.length);
       for (const [index, chapter] of project.chapters.entries()) {

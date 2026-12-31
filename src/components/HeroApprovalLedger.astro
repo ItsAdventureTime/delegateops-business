@@ -9,11 +9,6 @@ const industryIcons: Record<string, string> = {
   construction: "M6 21V4h4v17M2 9h20L9 3 2 9zm16 0v6q0 3-3 2M3 21h10",
 };
 
-// Each question ends in a two-word phrase, such as “shipment cost?”.
-function headline(question: string) {
-  const words = question.split(" ");
-  return [words.slice(0, -2).join(" ") + " ", words.slice(-2).join(" ")];
-}
 ---
 
 <section id="overview" class="wrap notes" aria-label="Business software examples">
@@ -39,7 +34,7 @@ function headline(question: string) {
   </div>
   {commercialSystems.map((project, storyIndex) => (
     <article id={"case-" + project.id} data-story={project.id} data-current={storyIndex === 0 ? "" : undefined} aria-labelledby={project.id + "-title"}>
-      <h2 tabindex="-1" id={project.id + "-title"}>{headline(project.question).map((part, i) => i ? <em>{part}</em> : part)}</h2>
+      <h2 tabindex="-1" id={project.id + "-title"}>{project.question[0]} <em>{project.question[1]}</em></h2>
       <div class="spread" data-step="1">
         <div class="plate">
           <button type="button" class="inspect" aria-label={"View record for " + project.name} aria-expanded="false" aria-controls={project.id + "-record"}>
@@ -206,27 +201,31 @@ function headline(question: string) {
   let chapterLine = 0;
   let end = 0;
   let dirty = true;
+  let readerDirty = true;
 
   function measure() {
     const y = scrollY;
     const top = (el: HTMLElement) => el.getBoundingClientRect().top + y;
-    const { pages, scene } = readerAt(active);
-    const bar = getComputedStyle(masthead).position === "sticky" ? masthead.offsetHeight : 0;
     const height = innerHeight;
     sectionTops = sections.map(top);
-    chapterTops = pages.map(top);
-    sectionLine = bar + (height - bar) * .39;
-    let readingTop = bar;
-    let fraction = .39;
-    // CSS owns the breakpoints. Only a pinned scene above the text covers it.
-    if (getComputedStyle(scene).position === "sticky" &&
-        getComputedStyle(stories[active]).display === "block") {
-      readingTop += scene.offsetHeight;
-      fraction = .64;
+    if (readerDirty) {
+      const { pages, scene } = readerAt(active);
+      const bar = getComputedStyle(masthead).position === "sticky" ? masthead.offsetHeight : 0;
+      chapterTops = pages.map(top);
+      sectionLine = bar + (height - bar) * .39;
+      let readingTop = bar;
+      let fraction = .39;
+      // CSS owns the breakpoints. Only a pinned scene above the text covers it.
+      if (getComputedStyle(scene).position === "sticky" &&
+          getComputedStyle(stories[active]).display === "block") {
+        readingTop += scene.offsetHeight;
+        fraction = .64;
+      }
+      // A tall viewport can show two stops. Keep a link to the first one selected.
+      const spacing = Math.min(...chapterTops.slice(1).map((top, i) => top - chapterTops[i]));
+      chapterLine = readingTop + Math.min((height - readingTop) * fraction, spacing * .85);
+      readerDirty = false;
     }
-    // A tall viewport can show two stops. Keep a link to the first one selected.
-    const spacing = Math.min(...chapterTops.slice(1).map((top, i) => top - chapterTops[i]));
-    chapterLine = readingTop + Math.min((height - readingTop) * fraction, spacing * .85);
     end = root.scrollHeight - height - 2;
     dirty = false;
   }
@@ -254,6 +253,7 @@ function headline(question: string) {
   }
   function invalidate() {
     dirty = true;
+    readerDirty = true;
     schedule();
   }
 
@@ -318,7 +318,15 @@ function headline(question: string) {
     }, { passive: true });
   }
   window.addEventListener("resize", invalidate);
-  const observer = new ResizeObserver(invalidate);
+  const observer = new ResizeObserver(entries => {
+    if (entries.some(({ target }) => target === notes ||
+        (target !== document.body && !sections.includes(target as HTMLElement)))) {
+      invalidate();
+    } else {
+      dirty = true;
+      schedule();
+    }
+  });
   for (const region of [document.body, masthead, ...sections]) observer.observe(region);
   let observed: ReturnType<typeof prepareStory> | undefined;
   function observeActive(reader: ReturnType<typeof prepareStory>) {

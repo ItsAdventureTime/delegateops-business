@@ -142,6 +142,7 @@
 
 /* Typography & layout tokens — Delegate Ops Business Support Services */
 :root {
-  --font-sans: 'IBM Plex Sans', 'Avenir Next', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --font-mono: 'IBM Plex Mono', 'SF Mono', 'JetBrains Mono', 'Menlo', monospace;
+  --font-sans: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-mono: 'SF Mono', Menlo, Consolas, monospace;
 }

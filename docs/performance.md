@@ -2,13 +2,50 @@
 
 The homepage starts with Logistics. All four passages are in the page when it loads. As you scroll, the drawing and current stop change. The browser handles the links between passages. With JavaScript off, readers can scroll through all 16 steps.
 
+## What the new type costs
+
+Both fonts appear in the opening question. Bricolage Grotesque weighs 29,824 bytes and Newsreader Italic adds 16,636. That means one more request on a fresh visit. The smaller [font files](../assets/fonts/) cut the estimated opening download by 2,990 bytes at either screen size.
+
+| Opening download | [Previous build](https://github.com/ItsAdventureTime/delegateops-business/commit/edeadfe) | New type |
+| --- | ---: | ---: |
+| Mobile | 85,698 bytes | 82,708 bytes |
+| Desktop | 88,473 bytes | 85,483 bytes |
+
+These estimates include gzipped HTML, scripts, the matching masthead, the favicon and the WOFF2 files needed on first view. They exclude response headers. A smaller download alone doesn’t tell us how soon a reader sees the page.
+
+In local Chromium 161 tests, the four questions kept their two lines from 320 to 1920 pixels wide. Cumulative layout shift was zero on normal loads. Delaying both fonts by 1.1 seconds moved a few labels in the header. The score rose to 0.00121 at 393 pixels and 0.00236 at 1440 pixels. The first chapter stayed in place.
+
+## Earlier measurements with text motion
+
+Moving the story reader into the HTML cut the initial request count from four to three in headless Chromium 161 at 393 × 852 and 1440 × 900. That test used the previous fonts. On a return visit the browser downloads the reader again if the HTML changes.
+
+| Local build | [Before](https://github.com/ItsAdventureTime/delegateops-business/commit/680b47a) | With text motion |
+| --- | ---: | ---: |
+| Mobile opening download | 85,383 bytes | 85,698 bytes |
+| Desktop opening download | 88,158 bytes | 88,473 bytes |
+| Desktop with both fonts | 102,830 bytes | 103,145 bytes |
+
+The totals count gzipped HTML, JavaScript, one masthead and the favicon, plus the WOFF2 files as served. They exclude headers. The new motion and copy add 315 bytes overall. The local browser checks recorded no layout shift. Real devices and networks will vary.
+
+Where browsers support [scroll timelines](https://developer.chrome.com/docs/css-ui/scroll-driven-animations), the heading, paragraph and next question travel up to 8, 12 and 16 pixels at the default font size. The browser moves them as they enter the screen. No extra JavaScript runs on scroll. Other browsers show the text in its final position.
+
+## Opening and closing panels
+
+The plus and minus share one rotating stroke. Projects and Process use [native disclosure transitions](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content). Browsers that can interpolate the height also resize the panel over 240 ms. The site’s motion switch and the device’s reduced motion setting both keep the controls usable without movement.
+
+As a panel changes height, the page updates the section positions for the header. It reuses the four chapter positions and the pinned drawing’s measurements until the story layout changes. The header also downloads just the lettering in the masthead file. The moving mark was already in the page.
+
+The opening download changed from 85,484 to 85,499 bytes on mobile and from 88,258 to 88,274 bytes on desktop. That includes the new search metadata. The difference is too small to predict a change in load time.
+
+Readers that only need the text can request [index.md](https://delegateops.business/index.md) directly. The [first Markdown release](https://github.com/ItsAdventureTime/delegateops-business/commit/65e02fd) produced 13,197 bytes of Markdown and 135,540 bytes of HTML before compression. The Markdown includes the sample records and demo limits. It requires no scripts, fonts or images. A regular page visit downloads neither the Markdown file nor the sitemap.
+
 ## First visit and story changes
 
 The page starts with one active drawing. The other three stay in HTML templates until someone chooses a story. Each drawing opens once and stays available for repeat visits. All the artwork still travels with the page, so switching stories needs no extra request.
 
 At startup the story reader watches five elements instead of 20. It tracks the opening drawing and its four steps. The [web.dev guide to responsive interactions](https://web.dev/articles/optimize-inp) explains why it helps to keep the browser’s work small.
 
-| Opening download | [Previous build](https://github.com/ItsAdventureTime/delegateops-business/commit/7156678) | Current build | Saved |
+| Opening download | [Previous build](https://github.com/ItsAdventureTime/delegateops-business/commit/7156678) | [Story update](https://github.com/ItsAdventureTime/delegateops-business/commit/2084e5f) | Saved |
 | --- | ---: | ---: | ---: |
 | Compact masthead | 86,055 bytes | 85,484 bytes | 571 bytes |
 | Desktop masthead | 89,822 bytes | 88,258 bytes | 1,564 bytes |
@@ -74,14 +111,14 @@ These are local measurements at two viewport sizes. The test used desktop Chrome
 
 ## What the browser loads
 
-- The homepage preloads one Latin variable IBM Plex Sans file for weights 400, 600 and 700. Opening a record can load IBM Plex Mono.
+- The homepage preloads Bricolage Grotesque. The first question brings in Newsreader Italic. Records use the device’s monospace font.
 - The browser selects a compact or horizontal SVG masthead. The lettering stays fixed. The moving mark uses the five original shapes inline, so it needs no separate request.
 - Astro includes the styles in the HTML. This saves a blocking request on the first visit. Returning visitors download the CSS again when they fetch fresh HTML.
 - The contact check loads only after a reader requests the address. Keep third-party code out of the first render.
 
 ## Repeat the checks
 
-1. Follow the [build steps](maintenance.md#check-a-change). [rendering.test.ts](../tests/rendering.test.ts) checks the selected story, font preload, logo files and two size limits. The 90 KiB check counts compressed HTML with its inline styles and scripts, separate JavaScript files, the SVG favicon, the preloaded font and the larger compressed masthead. The 105 KiB check includes both fonts. Check the Network panel as well, since a new CSS rule could load another font without a preload.
+1. Follow the [build steps](maintenance.md#check-a-change). [rendering.test.ts](../tests/rendering.test.ts) checks the selected story, font preload, licenses and logo files. The 90 KiB limit covers compressed HTML with inline styles and scripts, separate JavaScript, the SVG favicon, both fonts and the larger compressed masthead.
 2. In Chrome DevTools, disable the cache. Record several reloads in Performance at each viewport. Inspect the largest element and the layout shift track. Check both themes and the 404 page.
-3. In Network, confirm the initial story requests one masthead and Plex Sans. Open a record to check Plex Mono. Check the project list, motion switch and direct record links before testing the contact flow.
+3. In Network, confirm the initial story requests one masthead and two fonts. Opening a record should load no more fonts. Check the project list, motion switch and direct record links before testing the contact flow.
 4. Check real visits separately when field data is available. Follow [web.dev’s LCP guidance](https://web.dev/articles/optimize-lcp), [font loading advice](https://web.dev/articles/font-best-practices) and [Core Web Vitals definitions](https://web.dev/articles/vitals).

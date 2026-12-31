@@ -13,7 +13,7 @@ export interface Project {
   id: string;
   name: string;
   industry: string;
-  question: string;
+  question: [opening: string, emphasis: string];
   chapters: Chapter[];
   summary: string;
   story: string[];
@@ -30,11 +30,11 @@ export const commercialSystems: Project[] = [
     name: "Logistics",
     industry: "Logistics",
     demoAction: "Follow a sample shipment",
-    question: "What did that shipment cost?",
+    question: ["What did that", "shipment cost?"],
     chapters: [
       {
         title: "Cash for the trip",
-        text: "Before the truck leaves, your coordinator requests cash for port fees and transport. The shipment record shows the estimate.",
+        text: "Your coordinator adds port fees and transport costs to the trip budget, then asks for a cash advance.",
         next: "Who approves it?",
         stage: "Budget",
         owner: "Operations coordinator",
@@ -43,8 +43,8 @@ export const commercialSystems: Project[] = [
         status: "Approved",
       },
       {
-        title: "The manager reviews the request",
-        text: "Your manager checks whether the client’s rate covers the trip. After approval, finance records the advance.",
+        title: "Will the rate cover the trip?",
+        text: "Your manager compares the estimate with the client’s rate. Once the trip gets the go-ahead, finance records the advance.",
         next: "What did we spend?",
         stage: "Approval",
         owner: "Manager",
@@ -54,7 +54,7 @@ export const commercialSystems: Project[] = [
       },
       {
         title: "Do the receipts add up?",
-        text: "Finance matches receipts to the advance. If the totals differ, the team checks why.",
+        text: "Finance checks the receipts against the advance. If they don’t add up, the team tracks down the difference.",
         next: "What’s the margin?",
         stage: "Receipts",
         owner: "Finance staff",
@@ -63,8 +63,8 @@ export const commercialSystems: Project[] = [
         status: "Pending review",
       },
       {
-        title: "What’s left after expenses",
-        text: "Subtract the trip’s expenses from its revenue to get your margin. Billing applies payments and credits to the statement.",
+        title: "What the trip earned",
+        text: "Subtract the trip costs from revenue to see your margin. Billing applies credits and payments to show what the client owes.",
         stage: "Billing",
         owner: "Billing staff",
         check: "After credits and payments, how much does the client owe?",
@@ -74,8 +74,8 @@ export const commercialSystems: Project[] = [
     ],
     summary: "Check what a shipment earned after port fees and transport.",
     story: [
-      "A receipt arrives days late. Which trip was it for? The budget is in a spreadsheet and the approval is buried in a chat.",
-      "I linked advances, receipts and payments to each shipment. Open a trip and you can see who approved the expense.",
+      "A port receipt turns up days later. Which truck was it for? The budget is in a spreadsheet and the approval is somewhere in a chat.",
+      "I put the advance, receipts and payments on the same shipment record. You can see who approved the expense while you check the total.",
       "We allowed a month for this project. Staff tried the prototype in week one and checked the fixes in week two. I handed it over in about two weeks.",
     ],
     features: ["Trip budgets and approval history", "Cash advances and expense reconciliation", "Statements, credit memos and collections", "Shipment margins", "Protected R2 files, incident reports and support tickets"],
@@ -91,11 +91,11 @@ export const commercialSystems: Project[] = [
     name: "Medical supplies",
     industry: "Medical supplies",
     demoAction: "Trace a delivery by lot number",
-    question: "Which lot went to the clinic?",
+    question: ["Which lot went", "to the clinic?"],
     chapters: [
       {
         title: "Start with the purchase order",
-        text: "Purchasing lists the supplies and specifications. Warehouse staff check the delivery against that list.",
+        text: "Purchasing specifies what to order. When the boxes arrive, the warehouse team checks the contents against the order.",
         next: "What gets scanned?",
         stage: "Purchase",
         owner: "Purchasing staff",
@@ -104,8 +104,8 @@ export const commercialSystems: Project[] = [
         status: "Approved",
       },
       {
-        title: "Each lot gets a record",
-        text: "Staff scan the barcode or QR code, then record the lot, serial number and expiry date.",
+        title: "Scan the delivery",
+        text: "Receiving staff scan the barcode or QR code and record the lot, serial number and expiry date.",
         next: "What if it expires soon?",
         stage: "Inspection",
         owner: "Receiving staff",
@@ -114,8 +114,8 @@ export const commercialSystems: Project[] = [
         status: "Approved",
       },
       {
-        title: "One lot is close to expiry",
-        text: "The reviewer puts it on hold so the warehouse team knows to pick another lot.",
+        title: "Set one lot aside",
+        text: "One lot expires soon. The quality reviewer puts it on hold, so the warehouse team picks another.",
         next: "Which lot ships?",
         stage: "Hold",
         owner: "Quality reviewer",
@@ -124,8 +124,8 @@ export const commercialSystems: Project[] = [
         status: "Needs revision",
       },
       {
-        title: "The delivery record names the lot",
-        text: "When the clinic calls, you can trace the lot back to its inspection and supplier.",
+        title: "Check which lot shipped",
+        text: "Dispatch records which cleared lot left the warehouse. When the clinic calls, you can trace it back to the inspection and supplier.",
         stage: "Dispatch",
         owner: "Dispatch staff",
         check: "Which cleared lot did the team send to the clinic?",
@@ -135,8 +135,8 @@ export const commercialSystems: Project[] = [
     ],
     summary: "Trace a clinic’s delivery back to the lot and supplier.",
     story: [
-      "A clinic calls about a batch of supplies. Is any of that lot still in your warehouse?",
-      "I linked each lot to its inspection and sales order. Open the delivery record to check what shipped and what’s still on the shelf.",
+      "A clinic calls about a delivery. How much of the same lot is still on your shelves?",
+      "I linked the inspection and sales order to each lot. The delivery record shows which units shipped and which stayed in the warehouse.",
     ],
     features: ["Supplier and product records", "Receiving inspections", "Lot, serial and expiry tracking", "Barcode and QR scanning", "Quotes, orders and picking", "Dispatch, billing and collections"],
     stack: ["Next.js", "React", "TypeScript", "Go", "Chi", "PostgreSQL", "GORM"],
@@ -147,11 +147,11 @@ export const commercialSystems: Project[] = [
     name: "Auto repair",
     industry: "Auto repair",
     demoAction: "Review a repair estimate",
-    question: "Who approved the extra repair?",
+    question: ["Who approved", "the extra repair?"],
     chapters: [
       {
-        title: "The owner describes the problem",
-        text: "The advisor notes the mileage and the car’s condition. The technician can see what the owner reported.",
+        title: "What brought the car in?",
+        text: "The advisor notes the owner’s concern, the mileage and the car’s condition. The technician can see what to check first.",
         next: "What needs fixing?",
         stage: "Intake",
         owner: "Service advisor",
@@ -160,8 +160,8 @@ export const commercialSystems: Project[] = [
         status: "Approved",
       },
       {
-        title: "The owner agrees to a price",
-        text: "The technician lists the repairs and parts. The owner reviews the estimate before work starts.",
+        title: "Agree on the estimate",
+        text: "The technician lists the parts and repairs. The owner checks the price and agrees to the work before it starts.",
         next: "What if the job changes?",
         stage: "Estimate",
         owner: "Technician",
@@ -170,8 +170,8 @@ export const commercialSystems: Project[] = [
         status: "Approved",
       },
       {
-        title: "A suspension part needs replacing",
-        text: "The advisor quotes the extra cost. The mechanic waits for the owner’s approval before fitting the part.",
+        title: "An extra part changes the price",
+        text: "A suspension part needs replacing. The advisor quotes the extra cost and the mechanic waits for the owner’s approval.",
         next: "What happens at pickup?",
         stage: "Extra work",
         owner: "Vehicle owner",
@@ -180,8 +180,8 @@ export const commercialSystems: Project[] = [
         status: "Pending review",
       },
       {
-        title: "The owner’s approval is on file",
-        text: "The advisor can show when the owner agreed. Staff issue a gate pass after payment and a road test.",
+        title: "The cashier can explain the bill",
+        text: "The approval record shows when the owner agreed to the extra cost. Staff issue a gate pass after payment and a road test.",
         stage: "Pickup",
         owner: "Cashier",
         check: "Did the car pass the road test, and has the owner paid?",
@@ -191,8 +191,8 @@ export const commercialSystems: Project[] = [
     ],
     summary: "Find the price the owner approved for an extra repair.",
     story: [
-      "The owner agreed to a new part over the phone. At pickup, the cashier needs to explain why the bill went up.",
-      "I added a separate approval for extra work. Your advisor can show the part, the price and when the owner agreed.",
+      "The customer approved a new part over the phone. At pickup, the cashier has to explain the higher bill.",
+      "I gave extra work its own approval record. It shows the part, the price and when the owner agreed.",
     ],
     features: ["Vehicle intake and inspections", "Estimates and additional work", "Technician assignments and work orders", "Parts and supplier costs", "Quality checks, collections and release history"],
     stack: ["Next.js", "React", "TypeScript", "Go", "PostgreSQL", "sqlc"],
@@ -203,11 +203,11 @@ export const commercialSystems: Project[] = [
     name: "Construction",
     industry: "Construction",
     demoAction: "Check a project budget",
-    question: "What can the crew bill for?",
+    question: ["What can", "the crew bill for?"],
     chapters: [
       {
-        title: "Each part of the job has a budget",
-        text: "The estimator and manager split the signed quote into work packages to track purchases.",
+        title: "Set a budget for each part of the job",
+        text: "The estimator and project manager divide the signed quote into work packages. Each purchase goes against a budget.",
         next: "How much is done?",
         stage: "Budget",
         owner: "Project manager",
@@ -216,8 +216,8 @@ export const commercialSystems: Project[] = [
         status: "Approved",
       },
       {
-        title: "The crew reaches a milestone",
-        text: "The engineer records the finished work. Your manager checks it against material purchases.",
+        title: "Check the work on site",
+        text: "The site engineer records what the crew finished. The project manager compares that progress with the materials purchased.",
         next: "What if the plan changes?",
         stage: "Progress",
         owner: "Site engineer",
@@ -226,8 +226,8 @@ export const commercialSystems: Project[] = [
         status: "Approved",
       },
       {
-        title: "The client asks for extra work",
-        text: "The team prices the change. A reviewer checks the variation order before it goes into the budget.",
+        title: "Price the extra work",
+        text: "The client asks for a change. The team prices it and sends the variation order for review before adjusting the budget.",
         next: "How much is due?",
         stage: "Changes",
         owner: "Project reviewer",
@@ -236,8 +236,8 @@ export const commercialSystems: Project[] = [
         status: "Pending review",
       },
       {
-        title: "Bill for the approved work",
-        text: "Accounting lists the approved work on the claim. You can see what’s due now and what the client holds back.",
+        title: "What the client owes now",
+        text: "The accountant lists the approved work on the claim. You can see what’s payable now and how much the client will hold back.",
         stage: "Claim",
         owner: "Project accountant",
         check: "How much is due now, and how much will the client hold back?",
@@ -247,8 +247,8 @@ export const commercialSystems: Project[] = [
     ],
     summary: "See what you can bill now and what the client holds back.",
     story: [
-      "Materials cost more than you expected. Did the price go up, or did the client ask for more work?",
-      "I grouped purchases and approved changes by work package. You can compare costs with the budget and see what’s left to bill.",
+      "Material costs went over budget. Did prices rise, or did the client add work?",
+      "I grouped purchases and approved changes by work package. Open one to see where the extra cost came from and what you can bill.",
     ],
     features: ["Estimates, contracts and work packages", "Purchasing and material inventory", "Progress evidence and variation orders", "Claims, retention and collections", "Payables, disbursements and project margins"],
     stack: ["Next.js", "React", "TypeScript", "Go", "Chi", "PostgreSQL", "sqlc", "OpenAPI"],
@@ -263,8 +263,8 @@ export const educationalDemo = {
   demoAction: "Browse training gear",
   summary: "Change the quantities in a sample cart and check the total.",
   story: [
-    "I built this storefront for a college Information Systems class at no charge. You can filter the equipment and add items to your cart.",
-    "You can install it on a phone or desktop. Cloudflare runs the store and catalog without a dedicated virtual machine.",
+    "I built this shop at no charge for a college Information Systems class. Filter the gear, add a few items and check the cart total.",
+    "You can install the shop on a phone or desktop. Cloudflare hosts the store and catalog without a dedicated virtual machine.",
   ],
   features: ["Product specifications", "Cart quantities and order summary", "Progressive web app manifest"],
   stack: ["TypeScript", "Cloudflare Workers", "Cloudflare D1 / Edge Storage"],

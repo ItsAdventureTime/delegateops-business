@@ -1,23 +1,6 @@
 ---
 import NextSection from "./NextSection.astro";
-const phases = [
-  "Your team walks me through one transaction. I usually meet with four to nine people who use the system regularly.",
-  "We map the costs and approvals, including exceptions and what needs to appear in reports.",
-  "Your staff review the proposed forms and screens.",
-  "I build the database and screens, then set up permissions and business rules.",
-  "Your reviewers and I check the calculations, test access and see what happens when a request fails.",
-  "I set up hosting and backups, then hand over the software and instructions.",
-  "If you choose ongoing support, I maintain the services we agree on.",
-];
-
-const practices = [
-  ["Govern", "Agree on who sets access rules and who maintains the application."],
-  ["Identify", "List the containers, databases, file storage, domains and outside services your app relies on."],
-  ["Protect", "Limit access by role, use TLS, keep credentials separate and encrypt offsite backups."],
-  ["Detect", "Check whether the app is online. Review errors and changes to business records."],
-  ["Respond", "Isolate the affected service, preserve the logs and tell you what happened."],
-  ["Recover", "Schedule backups and test the steps for restoring records and attachments."],
-];
+import { phases, practices, maintenanceIntro, processIntro } from "../data/site-content";
 ---
 
 <section class="process" id="method">
@@ -45,15 +28,14 @@ const practices = [
       </svg>
     </div>
     <div>
-      <p>You decide who can enter an expense, approve a payment or read a report. I set up those permissions with your team.</p>
-      <p>If you want ongoing support, I can maintain your Linux containers, PostgreSQL databases, files and backups. We agree separately on new features and integrations.</p>
+      {processIntro.map(text => <p>{text}</p>)}
       <details>
         <summary>How a project works <span class="toggle" aria-hidden="true"></span></summary>
         <ol>{phases.map((phase) => <li>{phase}</li>)}</ol>
       </details>
       <details id="stewardship">
         <summary>How I maintain the system <span class="toggle" aria-hidden="true"></span></summary>
-        <p>I use the six functions in the NIST CSF 2.0 Small Business Quick-Start Guide (SP 1300) to plan maintenance. Using the guide doesn’t certify the app or replace an independent audit.</p>
+        <p>{maintenanceIntro}</p>
         <dl>{practices.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
       </details>
       <NextSection href="#practice" label="Meet the founder" />
