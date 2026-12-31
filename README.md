@@ -4,9 +4,9 @@ I build custom websites and web apps. I welcome projects from businesses worldwi
 
 [Visit the website](https://delegateops.business/) · [Explore the projects](https://delegateops.business/#work) · [Run a local copy](docs/maintenance.md#run-a-local-copy)
 
-**What did that shipment cost?** Follow one trip from the first cash request to the client’s bill. Scroll or choose **Who approves it?** to follow the truck through the port gate. Open the drawing at any stop to see the record the team uses.
+**What did that shipment cost?** Follow one trip from the first cash request to the client’s bill. Choose **Who approves it?** to see the truck clear the gate. Open the drawing at any stop to check the record.
 
-Choose **View project** at any step to see what I built. To share a decision, open **View record** and scroll to the example you want. Once you stop, copy the address. It opens that same example for the next reader. On a phone, use **Menu** to skip to services, the handover process or contact details.
+Choose **View project** to see what I built. To share a record, select **View record**, scroll to the example and copy the address once you stop. The link opens that same example.
 
 The square that marks your place on the route comes from the logo. Prefer a still page? Choose **Motion off** above the story. If your device already requests reduced motion, the site follows that setting.
 
@@ -23,18 +23,18 @@ Try the [linen theme](https://delegateops.business/?theme=light) or the [midnigh
 
 | Question | Project | Example record |
 | --- | --- | --- |
-| Do the receipts add up? | [PIMASCOR](https://delegateops.business/#work-pimascor) | [Expense reconciliation](https://delegateops.business/#story-pimascor-3) |
-| Which lot went to the clinic? | [Accustandard](https://delegateops.business/#work-accustandard) | [Delivery record](https://delegateops.business/#story-accustandard-4) |
-| Who approved the extra repair? | [Le Mans Service Plus](https://delegateops.business/#work-le-mans) | [Additional work](https://delegateops.business/#story-le-mans-3) |
-| What can the crew bill for? | [Padang ERP Lite](https://delegateops.business/#work-padang) | [Progress claim](https://delegateops.business/#story-padang-4) |
+| Do the receipts add up? | [Logistics](https://delegateops.business/#work-logistics) | [Expense reconciliation](https://delegateops.business/#story-logistics-3) |
+| Which lot went to the clinic? | [Medical supplies](https://delegateops.business/#work-medical-supplies) | [Delivery record](https://delegateops.business/#story-medical-supplies-4) |
+| Who approved the extra repair? | [Auto repair](https://delegateops.business/#work-auto-repair) | [Additional work](https://delegateops.business/#story-auto-repair-3) |
+| What can the crew bill for? | [Construction](https://delegateops.business/#work-construction) | [Progress claim](https://delegateops.business/#story-construction-4) |
 
-I’m Juan Karlo de Guzman. I founded Delegate Ops in the Philippines in December 2024. I built these four apps for four companies through one client. Bridge Consulting Inc. handled the contract. Bridge PH reviewed the accounting workflows.
+I’m Juan Karlo de Guzman. I founded Delegate Ops in the Philippines in December 2024. I built these four apps for four companies through one client.
 
 ## Try the demos
 
-The [PIMASCOR demo](https://pimascor.delegateops.business) uses sample data and separate sign-in details. It simulates email delivery.
+[Follow a sample shipment](https://pimascor.delegateops.business) from the trip budget to billing. The demo has its own sign-in, uses sample data and simulates email delivery.
 
-[Iron District](https://irondistrict.delegateops.business) is a free storefront demo I built separately for a college class. It takes no real orders or payments.
+[Browse training gear](https://irondistrict.delegateops.business) and see how the total changes when you adjust a quantity. I built this storefront for a college class at no charge. It takes no real orders or payments.
 
 ## Inside this repository
 

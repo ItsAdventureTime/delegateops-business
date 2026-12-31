@@ -10,7 +10,7 @@ const wheelId = `wheel-${projectId}`;
 <svg class="drawing" viewBox="0 0 560 270" width="560" height="270" fill="none"
   stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
   aria-hidden="true" focusable="false">
-  {(projectId === "pimascor" || projectId === "le-mans") && <defs>
+  {(projectId === "logistics" || projectId === "auto-repair") && <defs>
     <g id={wheelId}>
       <circle r="22" fill="currentColor" />
       <circle r="14" fill="var(--paper)" />
@@ -19,7 +19,7 @@ const wheelId = `wheel-${projectId}`;
         <circle transform={`rotate(${angle})`} cy="10" r="1.25" stroke="none" fill="currentColor" />)}
     </g>
   </defs>}
-  {["pimascor", "padang"].includes(projectId) ? (
+  {["logistics", "construction"].includes(projectId) ? (
     <>
       <g class="port-sun">
         <circle class="sun" cx="404" cy="55" r="60" stroke="none" />
@@ -54,12 +54,12 @@ const wheelId = `wheel-${projectId}`;
   )}
   <path d="M-100 244H660v400H-100Z" class="road" stroke="none" />
   <path class="lane" d="M-145 273H730" stroke-width="4" stroke-dasharray="64 54" />
-  {projectId === "padang" && (
+  {projectId === "construction" && (
     <g stroke="none">
       <path class="skyline" d="M15 243v-59h31v-65h37v61h58v-38h32v53h54v-21h127v42h94v-79h27v-28h40v89h23v45Z" />
     </g>
   )}
-  {projectId === "pimascor" && (
+  {projectId === "logistics" && (
     <g stroke="none">
       <g class="port-city" fill="var(--soft)">
         <path d="M-50 225v-54H4v-41h18v-14h18v35h11V92h23v38h23v-18h33v55h118v-34h80V88h27v28h28v72h102V97h19V55h24v65h12V82h21v99h84v44Z" />
@@ -71,7 +71,7 @@ const wheelId = `wheel-${projectId}`;
   )}
   <path d="M-100 244H660M66 254h90m12 0h19m196 0h88m9 0h9" class="ground" />
 
-  {projectId === "pimascor" && (
+  {projectId === "logistics" && (
     <>
       <g class="distance">
         <path d="M8 235h15v-57h32v-22h21v22h12v-40h9v40h18v-19l52-17v74m247 14h35v-88l32-19v20l33-20v47h24v63" />
@@ -142,7 +142,7 @@ const wheelId = `wheel-${projectId}`;
     </>
   )}
 
-  {projectId === "accustandard" && (
+  {projectId === "medical-supplies" && (
     <>
       <path class="skyline" stroke="none" d="M27 242V113h494v129ZM153 113V66h225v47ZM174 66V43h59v23ZM249 66V25h67v41Z" />
       <g class="distance">
@@ -174,7 +174,7 @@ const wheelId = `wheel-${projectId}`;
     </>
   )}
 
-  {projectId === "le-mans" && (
+  {projectId === "auto-repair" && (
     <>
       <path class="skyline" stroke="none" d="M19 244V105h110V85h277v20h122v139ZM171 85V52h172v33Z" />
       <g class="distance">
@@ -198,7 +198,7 @@ const wheelId = `wheel-${projectId}`;
     </>
   )}
 
-  {projectId === "padang" && (
+  {projectId === "construction" && (
     <>
       <g class="distance">
         <path d="M8 244v-77h31v-33h54v97m294 9V138h49v-34h58v54h43v82M26 186h39m-39 20h39m402-80h17m-17 12h17" />

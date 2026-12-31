@@ -29,7 +29,7 @@ The [Microsoft voice guide](https://learn.microsoft.com/en-us/style-guide/brand-
 
 - Address or credit the founder as **Juan Karlo de Guzman** (Founder and Product Engineer).
 - Keep the founder-led structure honest. Do not imply separate departments, staff teams, or branch offices.
-- Describe the 2026 commercial software work accurately as **one client relationship, four companies, and four custom business applications** (developed through the engagement with Bridge Consulting Inc. and Bridge PH). Do not describe those four companies as four separately acquired clients.
+- Describe the 2026 commercial software work accurately as **one client relationship, four companies, and four custom business applications**. Do not describe those four companies as four separately acquired clients.
 - Do not imply that Delegate Ops currently takes new clients unless Juan Karlo confirms active operations.
 - Keep historical pricing figures and payment matters out of public pages, case studies, and marketing documents.
 - Distinguish working features from demonstration simulations or scoped previews. Do not claim external accounting certification, regulatory approval, or formal security audits without supporting records.
@@ -107,8 +107,10 @@ Use the same object in the small project illustration. Keep the background quiet
 - `whoisjk.me`: personal non-commercial website
 - `howtoshift.work`: independent career-support initiative for Filipinos (not a Delegate Ops product or subsidiary)
 
-When publishing or screenshotting demonstration apps under `*.delegateops.business`, keep the endorsement and status label visible together.
+On the portfolio, describe what visitors can try. Use the same short action in Projects and About. Leave company names and client names out of demo links, including their accessible labels. Publish a link only when its destination works.
+
+On the demo sites themselves and in screenshots of those sites, keep the endorsement and status label visible together.
 
 - `pimascor.delegateops.business`: **PIMASCOR | by Delegate Ops** with badge `Synthetic demo workspace`
-- `irondistrict.delegateops.business`: **Iron District | by Delegate Ops** with badge `Educational storefront demo` (kept separate from the four commercial applications built under Bridge Consulting Inc.)
+- `irondistrict.delegateops.business`: **Iron District | by Delegate Ops** with badge `Educational storefront demo` (kept separate from the four commercial applications built through one client relationship)
 - `sign.delegateops.business`: historical Documenso document-signing environment

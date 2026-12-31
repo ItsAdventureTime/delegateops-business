@@ -1,4 +1,10 @@
 /* Native scrolling moves the reader. The drawing follows the visible passage. */
+/* Only the two outer SVGs move. Their paths never need the scroll value. */
+@property --bank-drift {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 #motion-switch {
   position: absolute;
   top: 0;
@@ -18,7 +24,7 @@
 .project-mark .dark-fill { fill: var(--bi-background); }
 .project-mark .tint { fill: var(--bi-link); stroke: var(--bi-background); }
 .project-mark .accent-fill { fill: var(--bi-accent); stroke: var(--bi-background); }
-#work-accustandard .detail { stroke: var(--bi-background); }
+#work-medical-supplies .detail { stroke: var(--bi-background); }
 .harbor { display: block; height: auto; width: 100%; overflow: hidden; }
 .harbor .distant-port { opacity: .25; }
 .harbor .ripples { opacity: .45; }
@@ -172,9 +178,9 @@
     & .contact:has(#activate-turnstile-btn:is(:hover,:focus-visible), #revealed-email-container:not([hidden])) .ripples { translate: -20px 0; }
     & .projects .project-mark { transition: translate .3s var(--arrival); }
     & .projects summary:is(:hover,:focus-visible) .project-mark { translate: .25rem 0; }
-    & #work-pimascor summary:is(:hover,:focus-visible) .detail { transform: translateX(5px); }
-    & #work-accustandard summary:is(:hover,:focus-visible) .detail { transform: translateY(9px); }
-    & :is(#work-le-mans,#work-padang,#work-iron-district) summary:is(:hover,:focus-visible) .detail { transform: translateY(-5px); }
+    & #work-logistics summary:is(:hover,:focus-visible) .detail { transform: translateX(5px); }
+    & #work-medical-supplies summary:is(:hover,:focus-visible) .detail { transform: translateY(9px); }
+    & :is(#work-auto-repair,#work-construction,#work-iron-district) summary:is(:hover,:focus-visible) .detail { transform: translateY(-5px); }
   }
   @supports (animation-timeline: scroll(root)) {
     html:not([data-motion="off"]) .page-head .ledger-mark {

@@ -10,14 +10,15 @@ Use the master [logo files](assets/logo/) and IBM Plex across the website, docum
 - Lead with what Delegate Ops builds and a question from daily work. Set the question beside a large illustration on a muted grey or blue ground. Place the decision and next action within reach of each other. Let the drawing fill the column without a frame.
 - Keep the service description visible above the four industry choices when it no longer fits in the masthead. Give each passage a step count and a question that leads down the page. **View project** opens the matching project from any passage. Include the project name in the link’s accessible text.
 - Keep the drawing beside the passages on desktop and above them on phones. Put four named stops below it so readers can move in either direction. The drawing opens a sample. Keep **Example record** beside the status at every size and put the owner on a separate line. Escape closes it. Keep it open across steps so readers can compare decisions.
-- Link each example to its project. Put the industry and purpose in the closed summary. Put implementation details and limits inside, with the disclosure before each demo link. Separate the college project from commercial work.
+- Link each example to its project. The closed summary shows the industry, the task and whether a live demo is available. Inside, explain the limits before the demo link. Keep the college project separate from commercial work.
+- In About, let readers open a live demo without expanding a project. Use the same action text in both places. Keep client and company names out of the link text.
 - End each section with a link to the next one. Group services by task. Distinguish client responsibilities from maintenance. Close with the founder and a verified email reveal. Keep the same navigation choices on the error page where applicable.
 
 ## The chart behind the stories
 
 Two banks of depth contours frame the page. A dashed route leads from a paper plane to a compass. The chart is fictional. It connects the stories to the port scene without suggesting a service area. Keep the business location in the founding story and address, away from the service heading and search previews.
 
-The chart is anchored to the small viewport, so a phone's browser bars do not resize it as the reader starts scrolling. The two banks move in opposite directions throughout the page and reverse with the scroll; the plane follows the dashed route and the compass turns a quarter turn over the page. The route dashes travel gently while motion is enabled. Choosing a story shifts the banks as a new course is selected, whether by touch, keyboard or pointer. Projects, Process and Contact use solid paper so readers can focus on details. With reduced motion or Motion off, the chart scrolls away with the opening scene. Hide it in print and forced colors.
+The chart is anchored to the small viewport, so a phone's browser bars do not resize it as the reader starts scrolling. The two banks move in opposite directions throughout the page and reverse with the scroll; the plane follows the dashed route and the compass turns a quarter turn over the page. The route waypoints pulse gently while motion is enabled. Choosing a story shifts the banks as a new course is selected, whether by touch, keyboard or pointer. Projects, Process and Contact use solid paper so readers can focus on details. With reduced motion or Motion off, the chart scrolls away with the opening scene. Hide it in print and forced colors.
 
 ## Screen palette
 

@@ -3,10 +3,10 @@ import { commercialSystems } from "../data/ledger-content";
 import StoryIllustration from "./StoryIllustration.astro";
 
 const industryIcons: Record<string, string> = {
-  pimascor: "M2 16V6h12v10H8m6-7h4l4 5v2h-2m-6 0h2M8 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
-  accustandard: "M3 8h18v12H3zM7 8V4h10v4m-5 3v6m-3-3h6",
-  "le-mans": "M3 17h18v-6l-3-6H6l-3 6zm0-6h18M5 17v3m14-3v3M6 14h2m8 0h2",
-  padang: "M6 21V4h4v17M2 9h20L9 3 2 9zm16 0v6q0 3-3 2M3 21h10",
+  logistics: "M2 16V6h12v10H8m6-7h4l4 5v2h-2m-6 0h2M8 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0m12 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+  "medical-supplies": "M3 8h18v12H3zM7 8V4h10v4m-5 3v6m-3-3h6",
+  "auto-repair": "M3 17h18v-6l-3-6H6l-3 6zm0-6h18M5 17v3m14-3v3M6 14h2m8 0h2",
+  construction: "M6 21V4h4v17M2 9h20L9 3 2 9zm16 0v6q0 3-3 2M3 21h10",
 };
 
 // Each question ends in a two-word phrase, such as “shipment cost?”.
@@ -43,7 +43,9 @@ function headline(question: string) {
       <div class="spread" data-step="1">
         <div class="plate">
           <button type="button" class="inspect" aria-label={"View record for " + project.name} aria-expanded="false" aria-controls={project.id + "-record"}>
-            <StoryIllustration projectId={project.id} />
+            {storyIndex === 0
+              ? <StoryIllustration projectId={project.id} />
+              : <template><StoryIllustration projectId={project.id} /></template>}
             <span class="plate-caption" aria-hidden="true">
               {project.chapters.map((chapter, i) => <span hidden={i !== 0}>{chapter.record}</span>)}
             </span>
@@ -131,6 +133,8 @@ function headline(question: string) {
     const pages = Array.from(story.querySelectorAll<HTMLElement>(".chapter"));
     const captions = scene.querySelectorAll<HTMLElement>(".plate-caption > span");
     const inspect = scene.querySelector<HTMLButtonElement>(".inspect")!;
+    const artwork = inspect.querySelector("template");
+    if (artwork) artwork.replaceWith(artwork.content);
     const label = inspect.querySelector<HTMLElement>(".inspect-label span")!;
     const record = scene.querySelector<HTMLElement>(".record")!;
     // Each chapter owns its record. Only the open preview needs a copy.
@@ -186,7 +190,10 @@ function headline(question: string) {
     return { scene, pages, show, inspectRecord, record, updateRecordAddress };
   }
 
-  const readers = stories.map(prepareStory);
+  const readers: (ReturnType<typeof prepareStory> | undefined)[] = [];
+  function readerAt(index: number) {
+    return readers[index] ??= prepareStory(stories[index]);
+  }
   let active = 0;
   let selected = -1;
   let frame = 0;
@@ -203,7 +210,7 @@ function headline(question: string) {
   function measure() {
     const y = scrollY;
     const top = (el: HTMLElement) => el.getBoundingClientRect().top + y;
-    const { pages, scene } = readers[active];
+    const { pages, scene } = readerAt(active);
     const bar = getComputedStyle(masthead).position === "sticky" ? masthead.offsetHeight : 0;
     const height = innerHeight;
     sectionTops = sections.map(top);
@@ -240,7 +247,7 @@ function headline(question: string) {
       selected = section;
       links[selected].setAttribute("aria-current", "location");
     }
-    if (section === 0) readers[active].show(current(chapterTops, y + chapterLine));
+    if (section === 0) readerAt(active).show(current(chapterTops, y + chapterLine));
   }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(track);
@@ -257,14 +264,17 @@ function headline(question: string) {
     const index = stories.indexOf(story);
     if (index < 0) return;
     const switched = active !== index;
-    active = index;
-    document.querySelector<HTMLElement>(".chart")?.style.setProperty("--story-offset", `${index * 6}px`);
-    stories.forEach((item, i) => {
-      item.toggleAttribute("data-current", i === index);
-      if (i === index) choices[i].setAttribute("aria-current", "true");
-      else choices[i].removeAttribute("aria-current");
-    });
-    const reader = readers[index];
+    if (initial || switched) {
+      active = index;
+      document.querySelector<HTMLElement>(".chart")?.style.setProperty("--story-offset", `${index * 6}px`);
+      stories.forEach((item, i) => {
+        item.toggleAttribute("data-current", i === index);
+        if (i === index) choices[i].setAttribute("aria-current", "true");
+        else choices[i].removeAttribute("aria-current");
+      });
+    }
+    const reader = readerAt(index);
+    if (initial || switched) observeActive(reader);
     const chapter = target.closest<HTMLElement>(".chapter");
     const recordLink = target.classList.contains("record-anchor");
     if (initial || switched) {
@@ -272,12 +282,13 @@ function headline(question: string) {
       // load can briefly show and announce records from earlier chapters.
       reader.show(chapter ? reader.pages.indexOf(chapter) : 0);
     }
+    const recordChanged = recordLink !== !reader.record.hidden;
     reader.inspectRecord(recordLink);
     if (recordLink || switched) {
       (chapter ?? story.querySelector("h2")!).focus({ preventScroll: true });
     }
     if (initial || switched) target.scrollIntoView({ behavior: "instant" });
-    invalidate();
+    if (initial || switched || recordChanged) invalidate();
   }
   document.querySelectorAll<HTMLAnchorElement>(".records a, .story-picker a").forEach(link => {
     link.addEventListener("click", event => {
@@ -289,7 +300,7 @@ function headline(question: string) {
   window.addEventListener("scroll", schedule, { passive: true });
   // Keep native section links intact while a smooth jump passes other records.
   function shareVisibleRecord() {
-    const reader = readers[active];
+    const reader = readerAt(active);
     if (selected === 0 && !reader.record.hidden &&
         location.hash.startsWith("#story-" + stories[active].dataset.story + "-")) {
       reader.updateRecordAddress();
@@ -300,6 +311,8 @@ function headline(question: string) {
   } else {
     let settled: number;
     window.addEventListener("scroll", () => {
+      if (selected !== 0 || readerAt(active).record.hidden ||
+          !location.hash.startsWith("#story-" + stories[active].dataset.story + "-")) return;
       clearTimeout(settled);
       settled = window.setTimeout(shareVisibleRecord, 150);
     }, { passive: true });
@@ -307,10 +320,18 @@ function headline(question: string) {
   window.addEventListener("resize", invalidate);
   const observer = new ResizeObserver(invalidate);
   for (const region of [document.body, masthead, ...sections]) observer.observe(region);
-  for (const { scene, pages } of readers) {
+  let observed: ReturnType<typeof prepareStory> | undefined;
+  function observeActive(reader: ReturnType<typeof prepareStory>) {
+    if (observed) {
+      observer.unobserve(observed.scene);
+      observed.pages.forEach(page => observer.unobserve(page));
+    }
+    observed = reader;
+    const { scene, pages } = reader;
     observer.observe(scene);
     pages.forEach(page => observer.observe(page));
   }
   follow(location.hash, true);
+  if (!observed) observeActive(readerAt(active));
   invalidate();
 </script>

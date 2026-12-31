@@ -17,7 +17,9 @@ describe("Chart motion", () => {
     expect(chart).toContain('calc(0px - var(--bank-drift, 0px))');
     expect(chart).toContain('translateX(var(--bank-drift, 0px))');
     expect(chart).toContain('Math.sin(window.scrollY / 300)');
-    expect(chart).toContain('animation: route-flow 3s linear infinite');
+    expect(chart).toContain('banks.forEach(bank => bank.style.setProperty');
+    expect(chart).toContain('if (drift === previousDrift) return;');
+    expect(chart).toContain('animation: waypoint-pulse 3s ease-in-out infinite alternate');
     expect(chart).toContain('translate(530 340)');
     expect(chart).toContain('if (motionEnabled() && !frame)');
     expect(chart).toContain('attributeFilter: ["data-motion"]');

@@ -3,7 +3,7 @@ interface Props { id: string }
 const { id } = Astro.props;
 ---
 <svg class="project-mark" width="84" height="64" viewBox="0 0 84 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
-  {id === "pimascor" && (
+  {id === "logistics" && (
     <>
       <path d="M3 52h75M9 57h26m3 0h3" />
       <g class="detail">
@@ -14,7 +14,7 @@ const { id } = Astro.props;
       </g>
     </>
   )}
-  {id === "accustandard" && (
+  {id === "medical-supplies" && (
     <>
       <path d="M12 12h36v40H12z" class="tint" />
       <path d="M19 19v13m4-13v13m6-13v13m3-13v13m7-13v13M19 41h20m-20 5h9" />
@@ -23,7 +23,7 @@ const { id } = Astro.props;
       <path class="detail" d="M7 22h42" stroke="var(--bi-accent)" stroke-width="3" />
     </>
   )}
-  {id === "le-mans" && (
+  {id === "auto-repair" && (
     <>
       <path d="M6 53h72m-59 0 40-13m5 13L24 40" />
       <g class="detail">
@@ -33,7 +33,7 @@ const { id } = Astro.props;
       </g>
     </>
   )}
-  {id === "padang" && (
+  {id === "construction" && (
     <>
       <path d="M4 55h76M15 55V14l5-9 6 9v41M10 17l10-12 50 12M15 23l11 10-11 10 11 10" />
       <path d="M5 16h71v6H5zM37 41h34v14H37z" class="tint" />

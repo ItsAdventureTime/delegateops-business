@@ -20,14 +20,16 @@ export interface Project {
   features: string[];
   stack: string[];
   disclosure: string;
+  demoAction: string;
   demo?: { label: string; url: string };
 }
 
 export const commercialSystems: Project[] = [
   {
-    id: "pimascor",
-    name: "PIMASCOR",
+    id: "logistics",
+    name: "Logistics",
     industry: "Logistics",
+    demoAction: "Follow a sample shipment",
     question: "What did that shipment cost?",
     chapters: [
       {
@@ -70,7 +72,7 @@ export const commercialSystems: Project[] = [
         status: "Approved",
       },
     ],
-    summary: "See what you earned on a shipment after expenses.",
+    summary: "Check what a shipment earned after port fees and transport.",
     story: [
       "A receipt arrives days late. Which trip was it for? The budget is in a spreadsheet and the approval is buried in a chat.",
       "I linked advances, receipts and payments to each shipment. Open a trip and you can see who approved the expense.",
@@ -78,13 +80,17 @@ export const commercialSystems: Project[] = [
     ],
     features: ["Trip budgets and approval history", "Cash advances and expense reconciliation", "Statements, credit memos and collections", "Shipment margins", "Protected R2 files, incident reports and support tickets"],
     stack: ["React", "TypeScript", "Vite", "Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Cloudflare R2", "Docker Compose", "PWA"],
-    disclosure: "The demo uses sample data and separate sign-in details. It simulates email delivery.",
-    demo: { label: "Synthetic demo workspace", url: "https://pimascor.delegateops.business" },
+    disclosure: "The demo has its own sign-in and uses sample records. It simulates email delivery.",
+    demo: {
+      label: "Synthetic demo workspace",
+      url: "https://pimascor.delegateops.business",
+    },
   },
   {
-    id: "accustandard",
-    name: "Accustandard",
+    id: "medical-supplies",
+    name: "Medical supplies",
     industry: "Medical supplies",
+    demoAction: "Trace a delivery by lot number",
     question: "Which lot went to the clinic?",
     chapters: [
       {
@@ -134,12 +140,13 @@ export const commercialSystems: Project[] = [
     ],
     features: ["Supplier and product records", "Receiving inspections", "Lot, serial and expiry tracking", "Barcode and QR scanning", "Quotes, orders and picking", "Dispatch, billing and collections"],
     stack: ["Next.js", "React", "TypeScript", "Go", "Chi", "PostgreSQL", "GORM"],
-    disclosure: "Some screens simulate staff roles. The QuickBooks export queue is also a simulation. I make no claim of medical certification.",
+    disclosure: "The preview simulates some staff roles and the QuickBooks export queue. I make no claim of medical certification.",
   },
   {
-    id: "le-mans",
-    name: "Le Mans Service Plus",
+    id: "auto-repair",
+    name: "Auto repair",
     industry: "Auto repair",
+    demoAction: "Review a repair estimate",
     question: "Who approved the extra repair?",
     chapters: [
       {
@@ -192,9 +199,10 @@ export const commercialSystems: Project[] = [
     disclosure: "I documented a working local app. I haven’t verified public hosting, external file storage or production sign-in.",
   },
   {
-    id: "padang",
-    name: "Padang ERP Lite",
+    id: "construction",
+    name: "Construction",
     industry: "Construction",
+    demoAction: "Check a project budget",
     question: "What can the crew bill for?",
     chapters: [
       {
@@ -252,13 +260,17 @@ export const educationalDemo = {
   id: "iron-district",
   name: "Iron District",
   industry: "Classroom project",
-  summary: "Try a sample order in a storefront I built for students.",
+  demoAction: "Browse training gear",
+  summary: "Change the quantities in a sample cart and check the total.",
   story: [
-    "I built this free storefront for a college Information Systems class. Try filtering equipment, changing a quantity and checking the order total.",
+    "I built this storefront for a college Information Systems class at no charge. You can filter the equipment and add items to your cart.",
     "You can install it on a phone or desktop. Cloudflare runs the store and catalog without a dedicated virtual machine.",
   ],
   features: ["Product specifications", "Cart quantities and order summary", "Progressive web app manifest"],
   stack: ["TypeScript", "Cloudflare Workers", "Cloudflare D1 / Edge Storage"],
   disclosure: "The store takes no real orders or payments.",
-  demo: { label: "Educational storefront demo", url: "https://irondistrict.delegateops.business" },
+  demo: {
+    label: "Educational storefront demo",
+    url: "https://irondistrict.delegateops.business",
+  },
 };

@@ -2,7 +2,24 @@
 
 The homepage starts with Logistics. All four passages are in the page when it loads. As you scroll, the drawing and current stop change. The browser handles the links between passages. With JavaScript off, readers can scroll through all 16 steps.
 
-## Story layout and first visit
+## First visit and story changes
+
+The page starts with one active drawing. The other three stay in HTML templates until someone chooses a story. Each drawing opens once and stays available for repeat visits. All the artwork still travels with the page, so switching stories needs no extra request.
+
+At startup the story reader watches five elements instead of 20. It tracks the opening drawing and its four steps. The [web.dev guide to responsive interactions](https://web.dev/articles/optimize-inp) explains why it helps to keep the browser’s work small.
+
+| Opening download | [Previous build](https://github.com/ItsAdventureTime/delegateops-business/commit/7156678) | Current build | Saved |
+| --- | ---: | ---: | ---: |
+| Compact masthead | 86,055 bytes | 85,484 bytes | 571 bytes |
+| Desktop masthead | 89,822 bytes | 88,258 bytes | 1,564 bytes |
+
+These estimates include gzipped HTML, scripts, the favicon and one masthead, plus the opening WOFF2 font. I calculated the previous compact total by swapping in the old compact logo. The build rounds the lettering coordinates in the two web logos and leaves the original artwork intact. The totals exclude response headers and tell us nothing about frame rates or load times on real phones.
+
+## Earlier measurements
+
+The comparisons below describe earlier releases. Each used the test setup described alongside its results.
+
+### Story layout and first visit
 
 I compared the [previous layout](https://github.com/ItsAdventureTime/delegateops-business/commit/6c1bf57) with the wider layout in clean Chrome sessions at 1440 × 836. The opening page now uses Plex Sans for the step count and process numbers. Plex Mono loads when the example label appears.
 
@@ -17,7 +34,7 @@ The local server log identifies the requested files. The totals use gzip for HTM
 
 The skyline, container ribs and crane braces now use compound paths. Indoor scenes skip the outdoor layers. The [parallax effect](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/parallax-scroll-effects) uses CSS transforms tied to the story. The reading position accounts for the pinned drawing and the spacing between steps, so a tall screen can show the next heading without selecting it early.
 
-## Logo and scrolling update
+### Logo and scrolling update
 
 I compared the new page with [the previous scrolling layout](https://github.com/ItsAdventureTime/delegateops-business/commit/fe6a484). I alternated five loads of each version at each window size. The local server disabled caching, compressed HTML and SVG, and delayed each response by 75 ms. Both versions included the same measurement script.
 

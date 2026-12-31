@@ -4,7 +4,7 @@ import { commercialSystems, educationalDemo } from "../src/data/ledger-content";
 describe("Field notes", () => {
   it("keeps existing project links and the classroom project separate", () => {
     expect(commercialSystems.map(({ id }) => id)).toEqual([
-      "pimascor", "accustandard", "le-mans", "padang",
+      "logistics", "medical-supplies", "auto-repair", "construction",
     ]);
     expect(educationalDemo.id).toBe("iron-district");
   });
@@ -30,12 +30,22 @@ describe("Field notes", () => {
     });
   }
 
-  it("only links to the two published demos and names their limits", () => {
+  it("links to both demos and names their limits", () => {
     const projects = [...commercialSystems, educationalDemo];
     expect(projects.flatMap(({ demo }) => demo ?? [])).toEqual([
       { label: "Synthetic demo workspace", url: "https://pimascor.delegateops.business" },
       { label: "Educational storefront demo", url: "https://irondistrict.delegateops.business" },
     ]);
     for (const project of projects) expect(project.disclosure.trim()).toBeTruthy();
+  });
+
+  it("describes what visitors can try, including projects without a public demo yet", () => {
+    expect([...commercialSystems, educationalDemo].map(project => project.demoAction)).toEqual([
+      "Follow a sample shipment",
+      "Trace a delivery by lot number",
+      "Review a repair estimate",
+      "Check a project budget",
+      "Browse training gear",
+    ]);
   });
 });

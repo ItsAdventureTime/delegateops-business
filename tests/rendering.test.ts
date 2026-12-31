@@ -21,12 +21,33 @@ describe.skipIf(!built)("Compiled website", () => {
     }
   });
 
+  it("keeps industry headings and pairs each demo action with its site in Projects and About", () => {
+    const html = read("index.html").toString();
+    const project = html.split('id="work-logistics"')[1].split("</details>")[0];
+    const summary = project.split("</summary>")[0];
+    expect(summary).toContain("Logistics");
+    expect(summary).not.toContain("PIMASCOR");
+    expect(project).toContain("Synthetic demo workspace");
+    const [projects, about] = html.split('id="practice"');
+    for (const [host, text] of [
+      ["pimascor", "Follow a sample shipment"],
+      ["irondistrict", "Browse training gear"],
+    ]) {
+      const link = `href="https://${host}.delegateops.business">${text}</a>`;
+      expect(projects).toContain(link);
+      expect(about).toContain(link);
+    }
+    for (const { demo, demoAction } of commercialSystems) {
+      if (!demo) expect(html).not.toContain(demoAction);
+    }
+  });
+
   it("selects the shipment and its first chapter before scripts run", () => {
     const html = read("index.html").toString();
     expect(html).toContain('<h1 class="service-title">Custom websites and web apps</h1>');
     const selected = html.match(/<article\b[^>]*\bdata-current\b[^>]*>/g) ?? [];
     expect(selected).toHaveLength(1);
-    expect(selected[0]).toContain('data-story="pimascor"');
+    expect(selected[0]).toContain('data-story="logistics"');
     const chapters = html.match(/<div class="chapter"[^>]*>/g) ?? [];
     expect(chapters.every(tag => !tag.includes("hidden"))).toBe(true);
     expect(chapters).toHaveLength(16);
@@ -36,8 +57,10 @@ describe.skipIf(!built)("Compiled website", () => {
 
   it("connects each story to four passages, their records and the matching project", () => {
     const html = read("index.html").toString();
-    for (const id of ["pimascor", "accustandard", "le-mans", "padang"]) {
+    for (const id of ["logistics", "medical-supplies", "auto-repair", "construction"]) {
       const story = html.split(`data-story="${id}"`)[1].split("</article>")[0];
+      expect(story.includes("<template>")).toBe(id !== "logistics");
+      expect(story).toContain('<svg class="drawing"');
       expect(html).toContain(`href="#case-${id}"`);
       for (let step = 1; step <= 4; step++) {
         expect(story).toContain(`id="passage-${id}-${step}"`);
@@ -104,6 +127,22 @@ describe.skipIf(!built)("Compiled website", () => {
       for (const mark of marks) {
         expect([...mark.matchAll(/ d="([^"]+)"/g)].map(match => match[1])).toEqual(shapes);
       }
+    }
+  });
+
+  it("retains the lettering outlines in both lightweight mastheads", () => {
+    for (const [source, output] of [["logo-horizontal-clean", "masthead"], ["logo-compact", "masthead-compact"]]) {
+      const glyphs = (svg: string) => [...svg.matchAll(/<path id="(wordmark|descriptor)" d="([^"]+)"/g)]
+        .map(([, id, data]) => ({ id, commands: data.replace(/-?[\d.]+/g, "#"), points: data.match(/-?[\d.]+/g)!.map(Number) }));
+      const before = glyphs(readFileSync(`assets/logo/${source}.svg`, "utf8"));
+      const after = glyphs(read(`logo/${output}.svg`).toString());
+      expect(before.length).toBeGreaterThan(0);
+      expect(after).toHaveLength(before.length);
+      before.forEach(({ id, commands, points }, i) => {
+        expect(after[i].id).toBe(id);
+        expect(after[i].commands).toBe(commands);
+        expect(after[i].points.every((value, j) => Math.abs(points[j] - value) <= .050001)).toBe(true);
+      });
     }
   });
 

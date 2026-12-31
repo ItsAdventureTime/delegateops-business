@@ -48,7 +48,7 @@ Before publishing, read the [writing guide](brand-guidelines.md#writing-for-a-qu
 1. Read only the opening question and step headings. The last step should answer the question and link to the project.
 2. Read the full story aloud. Keep one decision per step. Check that the record names the right person and that the next passage answers the question on the link.
 
-Keep each chapter’s stage, owner, decision and record together. Keep the IDs stable. For example, [the third logistics step](https://delegateops.business/#story-pimascor-3) opens the expense record. Readers can change steps with the record open or press Escape to return to the illustration.
+Keep each chapter’s stage, owner, decision and record together. Keep the IDs stable. For example, [the third logistics step](https://delegateops.business/#story-logistics-3) opens the expense record. Readers can change steps with the record open or press Escape to return to the illustration.
 
 [HeroApprovalLedger.astro](../src/components/HeroApprovalLedger.astro) renders four passages for each industry. The question links point to `#passage-…` while the drawing is visible. Opening a sample switches them to `#story-…`. Closing it restores the passage address.
 
@@ -83,16 +83,22 @@ Open [brand-bible.html](brand-bible.html) from your checkout so its relative lin
 Try the following checks with a keyboard and on a narrow screen.
 
 1. Scroll from Budget to Approval. The gate should lift, the truck should move and Approval should become the current stop. Go back with the Budget link and try **Who approves it?**.
-2. Open Shipment budget and scroll to Approval. Copy the address into a fresh tab. It should end in `#story-pimascor-2` and show Cash release, Example record, Approved and the manager’s role. Press Escape, choose Billing and follow **View project**. Return through Expense reconciliation. Check Back and Forward.
+2. Open Shipment budget and scroll to Approval. Copy the address into a fresh tab. It should end in `#story-logistics-2` and show Cash release, Example record, Approved and the manager’s role. Press Escape, choose Billing and follow **View project**. Return through Expense reconciliation. Check Back and Forward.
 3. Focus the home link and check that the bars move while the name stays still. Scroll to About and check that the pieces settle into the original mark. Switch motion off and reload. The browser saves your choice under `do-motion` when local storage is available. Scroll down to Contact and check that the ship stays still.
 4. With system reduced motion enabled, check that the switch disappears. The full story and project links should still work.
 5. On a phone, open Menu and choose Services. Follow the links through Process and About to Contact. Try the same route using only the keyboard. Make sure the header and the drawing leave the focused link visible.
-6. At 812 × 375, open [Stock hold](https://delegateops.business/#story-accustandard-3). Check that the record sits beside the third step. Advance to Dispatch and reload. The delivery record should still be open.
-7. At 320 × 560, open [Expense reconciliation](https://delegateops.business/#story-pimascor-3). Check the record above the passage. At 320 × 480 it should appear inside the passage instead.
+6. At 812 × 375, open [Stock hold](https://delegateops.business/#story-medical-supplies-3). Check that the record sits beside the third step. Advance to Dispatch and reload. The delivery record should still be open.
+7. At 320 × 560, open [Expense reconciliation](https://delegateops.business/#story-logistics-3). Check the record above the passage. At 320 × 480 it should appear inside the passage instead.
 8. Press Tab on the last link in Menu. Check that the menu closes and the Color theme selector has focus. Choose Dark, reload and check that Projects stays dark. Repeat for Light. Choose Use device theme and check that changing the system appearance updates the page. Press Escape in the open menu to return to the Menu button.
-5. Check both demo labels and the limits shown above their links.
+9. Check every demo in Projects and About. Each pair of links should describe the same task and open the same site. Check the disclosure before each project link.
 
 Check [W3C’s sticky content example](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110.html) and [disclosure navigation pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) when changing the header. Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
+
+### Publish a demo
+
+Each project in [ledger-content.ts](../src/data/ledger-content.ts) has a short `demoAction`. The site shows it only when the project also has a `demo` with a verified URL and status label. Medical supplies, Auto repair and Construction already have suggested actions. Check the wording against the working demo before adding its URL.
+
+Use a verb and a task. Leave out client and company names. Update the project disclosure and the expected links in [field-notes.test.ts](../tests/field-notes.test.ts) and [rendering.test.ts](../tests/rendering.test.ts). Confirm that each link works with the keyboard and fits at 320 px.
 
 ## Contact verification
 

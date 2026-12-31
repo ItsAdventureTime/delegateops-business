@@ -11,17 +11,23 @@ import Harbor from "./Harbor.astro";
     <BrandMark />
   </div>
   <div>
-    <p>I’m Juan Karlo de Guzman, Founder and Product Engineer. I started Delegate Ops in the Philippines in December 2024. I welcome projects from anywhere in the world.</p>
-    <p>I work directly with the people who’ll use the software. I write it myself and answer their questions after handover.</p>
+    <p>I’m Juan Karlo de Guzman, founder and product engineer. I started Delegate Ops in the Philippines in December 2024. I work with businesses worldwide.</p>
+    <p>You’ll work directly with me. Your team shows me how a job gets done. I write the software and answer questions after handover.</p>
     <p>I use AI tools for research, planning and code review. I’m responsible for the business rules, data access, testing and deployment.</p>
     <a href="https://onekarlo.com">My engineering background</a>
+    <div class="demo-list">
+      <h3>Try a live demo</h3>
+      {[...commercialSystems, educationalDemo].map(({ demo, demoAction }) => demo && (
+        <p>
+          <a href={demo.url}>{demoAction}</a>
+          <span>{demo.label}</span>
+        </p>
+      ))}
+    </div>
     <details>
       <summary>Delegate Ops websites <span class="toggle" aria-hidden="true"></span></summary>
       <p><a href="https://delegateops.business">delegateops.business</a> is the home of Delegate Ops Business Support Services.</p>
-      {[...commercialSystems, educationalDemo].map(({ demo }) => demo && (
-        <p><a href={demo.url}>{new URL(demo.url).hostname}</a><br />{demo.label}</p>
-      ))}
-      <p>sign.delegateops.business previously hosted Documenso for document signing. This listing is for reference only.</p>
+      <p>sign.delegateops.business previously hosted Documenso for document signing.</p>
     </details>
     <NextSection href="#inquire" label="Tell me about your project" />
   </div>
@@ -30,7 +36,7 @@ import Harbor from "./Harbor.astro";
   <div class="wrap split">
     <h2>What’s slowing you down?</h2>
     <div>
-      <p>One recent example is enough. Tell me where the work stopped and who’s waiting for an answer.</p>
+      <p>Think of the last time a job got stuck. What was missing, and who was waiting for an answer?</p>
       <p>I read each inquiry myself. Availability depends on the project. Please leave out passwords and private records.</p>
       <p id="turnstile-intro">Cloudflare Turnstile checks for bots before you see my email address.</p>
       <noscript>Enable JavaScript to run the check and see my email address.</noscript>

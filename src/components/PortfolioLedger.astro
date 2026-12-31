@@ -10,8 +10,8 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
     <div class="project-intro">
       <h2 id="work-title">Custom software for four businesses</h2>
       <div>
-        <p>I’m Juan Karlo de Guzman. Pick a project to see what I built and explore the sample records.</p>
-        <p>I built all four apps through one client in July and August 2026. Bridge Consulting Inc. handled the contract. Bridge PH reviewed the accounting workflows.</p>
+        <p>I built these four apps through one client in July and August 2026.</p>
+        <p>Choose a project to see how the team works and open a sample record.</p>
       </div>
     </div>
     <div class="project-header">
@@ -25,7 +25,7 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
           <summary>
             <span class="project-name">
               <ProjectMark id={item.id} />
-              <span>{item.name}{item !== educationalDemo && <small>{item.industry}</small>}</span>
+              <span>{item.name}{item.demo && <small>Live demo available</small>}</span>
             </span>
             <span>{item.summary}</span>
             <span class="toggle" aria-hidden="true"></span>
@@ -33,12 +33,9 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
           <div class="project-body">
             <div>
               {item.story.map((paragraph) => <p>{paragraph}</p>)}
-              <p class="disclosure"><strong>{item.demo ? "Before you try it" : "Project scope"}</strong> {item.disclosure}</p>
+              <p class="disclosure"><strong>{item.demo?.label ?? "Project scope"}</strong> {item.disclosure}</p>
               {item.demo && (
-                <div class="demo">
-                  <span>{item.demo.label}</span>
-                  <a class="button" href={item.demo.url}>Open {item.name} demo</a>
-                </div>
+                <a class="button" href={item.demo.url}>{item.demoAction}</a>
               )}
             </div>
             <div>
@@ -64,11 +61,9 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
 
   function syncToggleAllText() {
     if (!toggleAllBtn) return;
-    toggleAllBtn.hidden = false;
     const allOpen = detailsList.every((el) => el.open);
-    toggleAllBtn.textContent = allOpen
-      ? "Collapse all projects"
-      : "Expand all projects";
+    const label = allOpen ? "Collapse all projects" : "Expand all projects";
+    if (toggleAllBtn.textContent !== label) toggleAllBtn.textContent = label;
   }
 
   toggleAllBtn?.addEventListener("click", () => {
@@ -76,7 +71,6 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
     for (const el of detailsList) {
       el.open = shouldOpen;
     }
-    syncToggleAllText();
   });
 
   for (const el of detailsList) {
@@ -85,26 +79,22 @@ import WorkflowSpecimen from "./WorkflowSpecimen.astro";
 
   function openHashDossier() {
     const rawHash = window.location.hash.replace(/^#/, "");
-    if (!rawHash) return;
+    if (!rawHash.startsWith("work-")) return;
     const match = document.getElementById(rawHash);
     if (match instanceof HTMLDetailsElement) {
       match.open = true;
-      syncToggleAllText();
     }
   }
 
-  document.querySelectorAll<HTMLAnchorElement>("[data-dossier-jump]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const id = (link.getAttribute("href") ?? "").replace(/^#/, "");
-      const target = document.getElementById(id);
-      if (target instanceof HTMLDetailsElement) {
-        target.open = true;
-        syncToggleAllText();
-      }
-    });
+  document.getElementById("overview")?.addEventListener("click", (event) => {
+    const link = event.target instanceof Element && event.target.closest<HTMLAnchorElement>("[data-dossier-jump]");
+    if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
   });
 
   window.addEventListener("hashchange", openHashDossier);
   openHashDossier();
+  if (toggleAllBtn) toggleAllBtn.hidden = false;
   syncToggleAllText();
 </script>

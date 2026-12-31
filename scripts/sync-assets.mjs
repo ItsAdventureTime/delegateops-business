@@ -48,7 +48,16 @@ for (const [source, name, viewBox] of [
   ["logo-compact", "masthead-compact", "22 16 392 68"],
 ]) {
   const svg = await readFile(resolve(srcDir, source + ".svg"), "utf8");
-  const artwork = svg.slice(svg.indexOf('<g id="mark"'));
+  // At masthead size, 0.05 viewBox units is less than 0.03 CSS pixels.
+  // Round only absolute lettering coordinates. Keep the logo paths exact.
+  const artwork = svg.slice(svg.indexOf('<g id="mark"')).replace(
+    /(<path id="(?:wordmark|descriptor)" d=")([^"]+)"/g,
+    (path, prefix, data) => {
+      if (/[^MLHVQCSTZz0-9 .,-]/.test(data)) return path;
+      const compact = data.replace(/\d+\.\d+/g, value => String(Math.round(Number(value) * 10) / 10));
+      return prefix + compact + '"';
+    },
+  );
   if (!artwork.includes('id="wordmark"')) throw new Error("Missing logo artwork in " + source);
   await writeFile(resolve(destDir, name + ".svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">
   <style>

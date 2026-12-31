@@ -8,21 +8,21 @@ This profile covers work through August 2026.
 
 ## Four applications for four companies
 
-In July and August 2026, Juan Karlo built four applications under **one client relationship**. Bridge Consulting Inc. handled contracting. Bridge PH reviewed the accounting workflows.
+In July and August 2026, Juan Karlo built four applications under **one client relationship**.
 
-### PIMASCOR
+### Logistics
 
-PIMASCOR keeps each trip’s budget, approval, cash release and receipts with the shipment. Finance can check the margin even when receipts arrive days later.
+Logistics keeps each trip’s budget, approval, cash release and receipts with the shipment. Finance can check the margin even when receipts arrive days later.
 
 Staff settle advances, prepare statements and allocate payments. The shipment history includes credit memos and supporting files.
 
 The project schedule allowed a month. Staff tried the prototype in the first week and reviewed fixes in the second. Planning through handover took about two weeks.
 
-The [synthetic demo workspace](https://pimascor.delegateops.business) uses sample data and separate credentials. It simulates email delivery.
+[Follow a sample shipment](https://pimascor.delegateops.business). The demo uses separate sign-in details and sample records. It simulates email delivery.
 
 **Technology** · React, TypeScript, Vite, Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Cloudflare R2 and Docker Compose.
 
-### Accustandard
+### Medical supplies
 
 When a clinic asks about a batch, staff can trace the delivery back to the sales order, inspection and supplier purchase order.
 
@@ -32,7 +32,7 @@ Some screens simulate staff roles. The QuickBooks export queue is a simulation. 
 
 **Technology** · Next.js, React, TypeScript, Go, Chi, PostgreSQL and GORM.
 
-### Le Mans Service Plus
+### Auto repair
 
 The owner approves extra work before the mechanic fits a part. At pickup, the advisor can show when the owner agreed to the price.
 
@@ -42,7 +42,7 @@ The case study documents a working local app. Public routing, external file stor
 
 **Technology** · Next.js, React, TypeScript, Go, PostgreSQL and `sqlc`.
 
-### Padang ERP Lite
+### Construction
 
 A project manager can compare purchases and completed work with the original estimate for each work package. The progress claim shows how much the client owes now and how much they hold back as retention.
 
@@ -54,9 +54,9 @@ The preview shows dashboards and read-only registers. Editing, approvals, paymen
 
 ## Classroom project
 
-Juan Karlo built [Iron District](https://irondistrict.delegateops.business) free of charge for a college Information Systems class, separately from the Bridge engagement.
+Juan Karlo built Iron District free of charge for a college Information Systems class, separately from the commercial projects.
 
-Students can browse fitness equipment, change quantities and review a sample order. Cloudflare hosts the installable storefront. It takes no real orders or payments.
+[Browse training gear](https://irondistrict.delegateops.business), change quantities and review a sample order. Cloudflare hosts the installable storefront. It takes no real orders or payments.
 
 ## How the work proceeded
 

@@ -46,13 +46,18 @@ const depths = Array.from({ length: 15 }, (_, i) => 1 - i * .052);
 </div>
 
 <script>
-  const chart = document.querySelector<HTMLElement>(".chart");
+  const banks = document.querySelectorAll<SVGElement>(".chart > svg");
+  let previousDrift = "";
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const motionEnabled = () => !reducedMotion.matches && document.documentElement.dataset.motion !== "off";
   let frame = 0;
   function updateChart() {
     frame = 0;
-    if (motionEnabled()) chart?.style.setProperty("--bank-drift", `${(24 * Math.sin(window.scrollY / 300)).toFixed(2)}px`);
+    if (!motionEnabled()) return;
+    const drift = `${(24 * Math.sin(window.scrollY / 300)).toFixed(2)}px`;
+    if (drift === previousDrift) return;
+    previousDrift = drift;
+    banks.forEach(bank => bank.style.setProperty("--bank-drift", drift));
   }
   function scheduleChart() {
     if (motionEnabled() && !frame) frame = requestAnimationFrame(updateChart);
@@ -87,7 +92,7 @@ const depths = Array.from({ length: 15 }, (_, i) => 1 - i * .052);
     :global(html:not([data-motion="off"])) .west { translate: var(--story-offset, 0px) 0; }
     :global(html:not([data-motion="off"])) .east { transform: translateX(calc(0px - var(--bank-drift, 0px))); }
     :global(html:not([data-motion="off"])) .west { transform: translateX(var(--bank-drift, 0px)); }
-    :global(html:not([data-motion="off"])) .course > path { animation: route-flow 3s linear infinite; }
+    :global(html:not([data-motion="off"])) .course > use { animation: waypoint-pulse 3s ease-in-out infinite alternate; }
     @supports (animation-timeline: scroll(root)) and (animation-range: 0 100vh) {
       :global(html:not([data-motion="off"])) .flight {
         transform-origin: 363px 151px;
@@ -103,7 +108,7 @@ const depths = Array.from({ length: 15 }, (_, i) => 1 - i * .052);
       }
     }
   }
-  @keyframes route-flow { to { stroke-dashoffset: -30; } }
+  @keyframes waypoint-pulse { from { opacity: .35; } to { opacity: 1; } }
   @keyframes depart {
     45% { transform: translate(45px, 30px); }
     to { transform: translate(105px, 67px) rotate(-8deg); }
