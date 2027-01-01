@@ -15,10 +15,8 @@ const industryIcons: Record<string, string> = {
   <h1 class="service-title">Custom websites and web apps</h1>
   <div class="story-controls">
     <button id="motion-switch" type="button" aria-label="Motion" hidden>
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-        <path d="M3 8h8a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M6 16h7a3 3 0 1 1-3 3" />
-      </svg>
       <span>Motion</span>
+      <span class="motion-track" aria-hidden="true"></span>
     </button>
     <nav class="story-picker" aria-label="Choose a story">
       <span>Choose a story</span>
@@ -47,6 +45,8 @@ const industryIcons: Record<string, string> = {
             <span class="inspect-label"><span>View record</span><span class="toggle" aria-hidden="true"></span></span>
           </button>
           <div id={project.id + "-record"} class="record" aria-live="polite" aria-atomic="true" hidden></div>
+          <button type="button" class="copy-record-link" hidden>Copy link</button>
+          <span class="copy-record-status sr-only" role="status"></span>
         </div>
         <nav class="stages" aria-label={project.name + " story steps"}>
           {project.chapters.map((chapter, i) => (
@@ -123,7 +123,11 @@ const industryIcons: Record<string, string> = {
   const stories = Array.from(notes.querySelectorAll<HTMLElement>("[data-story]"));
   const masthead = document.querySelector<HTMLElement>(".page-head")!;
   const links = Array.from(masthead.querySelectorAll<HTMLAnchorElement>("a[data-section]"));
-  const sections = links.map(link => document.getElementById(link.hash.slice(1))!);
+  // Contact ends the About highlight even though it has no header link.
+  const sections = [
+    ...links.map(link => document.getElementById(link.hash.slice(1))!),
+    document.getElementById("inquire")!,
+  ];
 
   function prepareStory(story: HTMLElement) {
     const scene = story.querySelector<HTMLElement>(".spread")!;
@@ -136,9 +140,44 @@ const industryIcons: Record<string, string> = {
     if (artwork) artwork.replaceWith(artwork.content);
     const label = inspect.querySelector<HTMLElement>(".inspect-label span")!;
     const record = scene.querySelector<HTMLElement>(".record")!;
+    const copyLink = scene.querySelector<HTMLButtonElement>(".copy-record-link")!;
+    const copyStatus = scene.querySelector<HTMLElement>(".copy-record-status")!;
     // Each chapter owns its record. Only the open preview needs a copy.
     const entries = story.querySelectorAll<HTMLElement>(".chapter > .example");
     let current = -1;
+    let copyVersion = 0;
+    let copyTimer: number | undefined;
+
+    function resetCopy() {
+      copyVersion++;
+      clearTimeout(copyTimer);
+      if (copyStatus.textContent) {
+        copyLink.textContent = "Copy link";
+        copyStatus.textContent = "";
+      }
+    }
+
+    copyLink.addEventListener("click", async () => {
+      const version = ++copyVersion;
+      clearTimeout(copyTimer);
+      const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      const url = new URL(canonical?.href ?? location.origin + location.pathname);
+      url.search = "";
+      url.hash = pages[current].querySelector<HTMLElement>(".record-anchor")!.id;
+      try {
+        await navigator.clipboard.writeText(url.href);
+        if (version !== copyVersion) return;
+        copyLink.textContent = "Link copied";
+        copyStatus.textContent = "Link copied";
+        copyTimer = window.setTimeout(resetCopy, 2500);
+      } catch {
+        if (version !== copyVersion) return;
+        updateRecordAddress();
+        copyLink.textContent = "Use address bar";
+        copyStatus.textContent = "Copy the link from your browser’s address bar.";
+        copyTimer = window.setTimeout(resetCopy, 4500);
+      }
+    });
 
     function describe() {
       inspect.setAttribute("aria-label", label.textContent + " for " + captions[current].textContent);
@@ -152,11 +191,13 @@ const industryIcons: Record<string, string> = {
 
     function inspectRecord(open: boolean, updateAddress = false) {
       if (open === !record.hidden) return;
+      resetCopy();
       // Keep native link behavior, including Back and opening a stop in another tab.
       const prefix = open ? "#story-" : "#passage-";
       for (const link of stepLinks) link.hash = link.hash.replace(/^#(story|passage)-/, prefix);
       if (open) record.replaceChildren(entries[current].cloneNode(true));
       record.hidden = !open;
+      copyLink.hidden = !open;
       if (updateAddress) updateRecordAddress();
       inspect.setAttribute("aria-expanded", String(open));
       label.textContent = open ? "Close record" : "View record";
@@ -165,6 +206,7 @@ const industryIcons: Record<string, string> = {
 
     function show(step: number) {
       if (current === step) return;
+      resetCopy();
       current = step;
       if (!record.hidden) record.replaceChildren(entries[step].cloneNode(true));
       scene.dataset.step = String(step + 1);
@@ -252,11 +294,11 @@ const industryIcons: Record<string, string> = {
       pageEndPath.setAttribute("d", atEnd ? upArrow : downArrow);
       pageEnd.hidden = false;
     }
-    const section = isAtEnd ? links.length - 1 : current(sectionTops, y + sectionLine);
+    const section = isAtEnd ? sections.length - 1 : current(sectionTops, y + sectionLine);
     if (section !== selected) {
-      if (selected >= 0) links[selected].removeAttribute("aria-current");
+      links[selected]?.removeAttribute("aria-current");
       selected = section;
-      links[selected].setAttribute("aria-current", "location");
+      links[selected]?.setAttribute("aria-current", "location");
     }
     if (section === 0) readerAt(active).show(current(chapterTops, y + chapterLine));
   }

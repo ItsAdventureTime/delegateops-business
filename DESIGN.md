@@ -6,7 +6,8 @@ A business owner should be able to follow a shipment from a cash request to a cl
 
 Use the master [logo files](assets/logo/) wherever the name and mark appear together. Keep the original lettering, three bars and open channels. On the website, the approval block follows the story accent. See the [brand guidelines](docs/brand-guidelines.md) for sizes and clear space.
 
-- Show all five section links and underline the current section. On phones, put them below the logo, theme selector and Contact. Let the header scroll away on short screens so the story has room.
+- Keep the theme selector at the right edge of the header. On phones, put Stories, Projects, Services, Process and About in a row below the logo and theme selector. Let the header scroll away on short screens so the story has room.
+- Underline the current section. Clear the underline at Contact and the footer. Readers can reach Contact through **Tell me about your project** in About or by using the page arrow.
 - Keep the record beside the text on landscape phones. On short portrait screens, shrink the drawing. When there’s too little room for both, show the record inside its chapter.
 - Keep one 46px button in the lower right, clear of the device’s safe area. At the bottom, change its arrow, label and destination in place. Keep keyboard focus on the button so a second press returns to the top. Without JavaScript, offer **Back to top** in the footer.
 - Lead with what Delegate Ops builds and a question from daily work. Set the question beside a large illustration on a muted grey or blue ground. Place the decision and next action within reach of each other. Let the drawing fill the column without a frame.
@@ -75,9 +76,9 @@ The layout expands to 100rem. Give the illustration just over half the available
 
 - Give the equipment 550ms to settle. Use 340ms for the step marker and 240ms or less for content changes. A reader can interrupt any transition.
 - The drawings have depth. As the reader moves through the story, the road moves farther than the hills. Near Contact, the ship passes the quay as the harbor comes into view. Keep the copy and controls out of these layers.
-- An open record stays open across steps. Its title, owner, review question and status must make sense without the drawing. Escape returns to the drawing.
+- Keep **Copy link** and **Close record** at opposite ends of the open record. The link should open the step the reader can see, even if they scrolled there from another step.
 - Honor the device’s reduced-motion setting. Otherwise, let readers turn motion off above the story. Keep every state legible with the transitions removed.
-- The current chapter has a rust or apricot marker. The others stay muted. Opening a record brings the paperwork in from the left. Closing it restores the same scene and stage.
+- Outline the current stop in rust or apricot. Check the stops before it and leave the ones ahead empty. When the reader goes back, move the checks with them. Opening a record brings the paperwork in from the left. Closing it restores the same scene and stage.
 - Section headings arrive first. The paragraph and next action follow at slightly different speeds. Keep whole sentences together, with the text fully visible throughout. Stop movement on focused links and let the reader set the pace.
 - The receipt, ledger and seal move toward the handoff as readers reach the next link. Opening a Process panel moves the document and signoff. Project marks respond when their details open. The ship moves when the email control receives focus or the address appears.
 - Keep all four steps and their records in reading order without JavaScript. Link to the project from every step. A shared record link should reopen the same decision.

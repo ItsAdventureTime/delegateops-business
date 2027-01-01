@@ -138,12 +138,18 @@ describe.skipIf(!built)("Compiled website", () => {
   it("provides a persistent scroll button and native footer links without changing the story links", () => {
     const html = read("index.html").toString();
     const nav = html.split('id="page-links"')[1].split("</nav>")[0];
+    const header = html.split('<header class="page-head"')[1].split("</header>")[0];
     expect(html).not.toContain("jump-menu");
     expect(html).toContain('class="skip-link" href="#bottom">Skip to footer</a>');
     expect(html.match(/id="page-end"/g)).toHaveLength(1);
     expect(html.split("</footer>")[1]).toContain('<button type="button" id="page-end" aria-label="Scroll to bottom" hidden>');
     expect(html).not.toContain('id="page-top"');
     expect(nav.match(/data-section/g)).toHaveLength(5);
+    expect([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1])).toEqual([
+      "overview", "work", "capabilities", "method", "practice",
+    ]);
+    expect(header).not.toMatch(/<a\b[^>]*href="#inquire"/i);
+    expect(header).not.toMatch(/<a\b[^>]*>\s*Contact\s*<\/a>/i);
     const footer = html.split('<footer id="bottom"')[1].split("</footer>")[0];
     expect(footer).toContain('tabindex="-1"');
     expect(footer).toContain('<noscript><a href="#top">Back to top</a></noscript>');
@@ -216,10 +222,14 @@ describe.skipIf(!built)("Compiled website", () => {
 
   it("connects each story to four passages, their records and the matching project", () => {
     const html = read("index.html").toString();
+    const motion = html.split('id="motion-switch"')[1].split("</button>")[0];
+    expect(motion).toContain('class="motion-track" aria-hidden="true"');
     for (const id of ["logistics", "medical-supplies", "auto-repair", "construction"]) {
       const story = html.split(`data-story="${id}"`)[1].split("</article>")[0];
       expect(story.includes("<template>")).toBe(id !== "logistics");
       expect(story).toContain('<svg class="drawing"');
+      expect(story).toMatch(/<\/button>\s*<div [^>]*class="record"[^>]*><\/div>\s*<button type="button" class="copy-record-link" hidden>Copy link<\/button>/);
+      expect(story).toContain('class="copy-record-status sr-only" role="status"');
       expect(html).toContain(`href="#case-${id}"`);
       for (let step = 1; step <= 4; step++) {
         expect(story).toContain(`id="passage-${id}-${step}"`);

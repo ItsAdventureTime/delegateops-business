@@ -32,8 +32,7 @@ export const GET: APIRoute = ({ site }) => {
     "## What’s slowing you down?",
     ...inquiry,
     `[Connect on LinkedIn](${linkedInUrl})`,
-    "Open the contact section and choose **Show email address**. Cloudflare Turnstile checks for bots before the address appears.",
-    `[Tell me about your project](${home}#inquire)`,
+    `For email, open [Tell me about your project](${home}#inquire) and choose **Show email address**. Cloudflare Turnstile checks for bots before the address appears.`,
   ].join("\n\n") + "\n";
   return new Response(markdown, { headers: { "Content-Type": "text/markdown; charset=utf-8" } });
 };

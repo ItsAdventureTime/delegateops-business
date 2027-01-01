@@ -54,7 +54,9 @@ Keep each chapter’s stage, owner, decision and record together. Keep the IDs s
 
 When the reader scrolls with a record open, the drawing and current step follow the page. After [scrollend](https://developer.mozilla.org/en-US/docs/Web/API/Document/scrollend_event), the address follows the visible record. Older browsers use a 150 ms pause. [replaceState](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState) updates the current entry so Back skips intermediate scroll positions. Leave explicit links to other sections alone.
 
-If you reorder sections, update the links in [HeaderLedger.astro](../src/components/HeaderLedger.astro) and the [next section links](../src/components/NextSection.astro) in the affected sections. Keep the header links in page order. Without JavaScript all four stories appear in full, with each example below its explanation. The same example supplies the interactive preview.
+If you reorder sections, update [HeaderLedger.astro](../src/components/HeaderLedger.astro) and the [next section links](../src/components/NextSection.astro) in page order. The header ends with About. The scroll tracker still measures Contact so it can clear the About underline when readers reach the inquiry options.
+
+Without JavaScript all four stories appear in full, with each example below its explanation. The same example supplies the interactive preview.
 
 ## Keep search results and the text version in sync
 
@@ -120,11 +122,11 @@ Use the same [share image](../public/social/delegate-ops.png) for the website an
 
 Try the following checks with a keyboard and on a narrow screen. Scroll slowly, then reverse direction. Watch how each chapter enters the screen. The heading moves a little, the paragraph a little more and the question link the most. All three should settle near the bottom of the screen. Tab to the question and check that it stays in place.
 
-1. Scroll from Budget to Approval. The gate should lift, the truck should move and Approval should become the current stop. Go back with the Budget link and try **Who approves it?**.
-2. Open Shipment budget and scroll to Approval. Copy the address into a fresh tab. It should end in `#story-logistics-2` and show Cash release, Example record, Approved and the manager’s role. Press Escape, choose Billing and follow **View project**. Return through Expense reconciliation. Check Back and Forward.
+1. Scroll from Budget to Approval. The gate should lift and the truck should move. Look for a check on Budget and an outline around Approval. Go back to Budget. The check should disappear. Try **Who approves it?**.
+2. Open Shipment budget and scroll to Approval. Choose **Copy link** and paste it into a fresh tab. The address should end in `#story-logistics-2` and open Cash release with the manager’s role and the Approved status. Block clipboard access and try again. **Use address bar** should appear and the address should point to the same record. Press Escape, choose Billing and follow **View project**. Return through Expense reconciliation. Check Back and Forward.
 3. Focus the home link and check that the bars move while the name stays still. Scroll to About and check that the pieces settle into the original mark. Switch motion off and reload. The browser saves your choice under `do-motion` when local storage is available. Scroll down to Contact and check that the ship stays still.
 4. With system reduced motion enabled, check that the switch disappears. The full story and project links should still work.
-5. On a phone, check that all five section links appear below the logo. Choose Services and follow the links through Process and About to Contact. Repeat with the keyboard. Check that the header, drawing and floating arrow leave the focused link visible.
+5. On a phone, check that all five section links appear below the logo and theme selector. Follow Services, Process and About. Choose **Tell me about your project**. At Contact the underline should disappear. Scroll back to About and check that it returns. Repeat with the keyboard and check that focused links stay visible.
 6. At 812 × 375, open [Stock hold](https://delegateops.business/#story-medical-supplies-3). Check that the record sits beside the third step. Advance to Dispatch and reload. The delivery record should still be open.
 7. At 320 × 560, open [Expense reconciliation](https://delegateops.business/#story-logistics-3). Check the record above the passage. At 320 × 480 it should appear inside the passage instead.
 8. Tab to the Color theme selector. Choose Dark, reload and check that Projects stays dark. Repeat for Light. Choose Use device theme and check that changing the system appearance updates the page.
@@ -179,4 +181,6 @@ In the Worker’s Variables and Secrets settings, set the following values.
 
 ## What stays local
 
-Git ignores generated output, the public logo copies, local environment files and coverage reports. It also ignores Serena workspace files, Impeccable previews and generated AntiSlop audit reports. Keep `.dev.vars.example`, the dependency lockfile, the project’s design notes and the original logo files under version control.
+Git ignores build output, generated logo copies, local environment files, coverage reports, Playwright results and saved browser sessions. It also ignores Serena workspace files, Impeccable previews and generated AntiSlop audit reports.
+
+Keep the [project instructions](../AGENTS.md), design notes, published screenshots, original logos, lockfile and `.dev.vars.example` under version control.

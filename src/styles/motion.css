@@ -12,14 +12,32 @@
   display: flex;
   align-items: center;
   gap: .5rem;
-  color: var(--bi-text-muted);
+  color: var(--bi-text);
   text-decoration: none;
   font-size: .9375rem;
   z-index: 1;
 }
-#motion-switch:hover { text-decoration: underline; }
-#motion-switch[aria-pressed="true"] svg { color: var(--bi-accent); }
-#motion-switch[aria-pressed="false"] svg { opacity: .6; }
+#motion-switch:is(:hover, :focus-visible) { color: var(--bi-accent); }
+#motion-switch > span:first-child { min-width: 5rem; text-align: right; }
+.motion-track {
+  position: relative;
+  width: 2.5rem;
+  height: 1.375rem;
+  border: 2px solid var(--bi-text-muted);
+  border-radius: 1rem;
+}
+.motion-track::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: .875rem;
+  height: .875rem;
+  border-radius: .2rem .45rem .2rem .2rem;
+  background: var(--bi-text);
+}
+#motion-switch[aria-pressed="true"] .motion-track { border-color: var(--bi-accent); background: var(--bi-accent); }
+#motion-switch[aria-pressed="true"] .motion-track::before { background: var(--bi-on-accent); transform: translateX(1.125rem); }
 .project-mark { flex: none; width: clamp(3.5rem,6.5vw,6.5rem); height: auto; color: var(--bi-text); }
 .project-mark .dark-fill { fill: var(--bi-background); }
 .project-mark .tint { fill: var(--bi-link); stroke: var(--bi-background); }
@@ -36,7 +54,6 @@
 .js .chapter:not([data-current]) .step-info::after { background: var(--bi-text-muted); }
 @media (min-width: 48.01rem) and (max-width: 62rem) {
   .story-picker { column-gap: clamp(.5rem,1.8vw,1.125rem); }
-  #motion-switch svg { display: none; }
 }
 @media (max-width: 48rem) {
   #motion-switch { top: -.125rem; }
@@ -168,6 +185,7 @@
     & .signed { transition: stroke-dashoffset .22s .06s ease-out; }
     & .cargo .wash { transition: fill .24s; }
     & .stages::after { transition: transform .34s var(--arrival); }
+    & .motion-track::before { transition: transform .2s var(--arrival), background-color .2s; }
     & .step-info::after { transition: scale .22s var(--arrival), background-color .16s; }
     & .chapter:not([data-current]) .step-info::after { scale: 1 .35; }
     & .stages a::before { transition: background-color .18s, border-color .18s, scale .18s; }

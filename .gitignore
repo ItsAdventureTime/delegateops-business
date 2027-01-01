@@ -6,6 +6,13 @@ node_modules/
 /.wrangler/
 /coverage/
 
+# Browser test output and saved sessions. Published screenshots live in docs/.
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
 # scripts/sync-assets.mjs recreates these from assets/logo/.
 /public/logo/
 

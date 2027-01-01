@@ -10,13 +10,13 @@ The preview tags added 73 compressed bytes to the [first build with the share im
 
 ## Navigation and contact links
 
-The opening download is about 82,751 bytes on mobile and 83,805 bytes on desktop. The HTML weighs 145,741 bytes before compression.
+The opening download is about 83,222 bytes on mobile and 84,276 bytes on desktop. The HTML weighs 147,900 bytes before compression.
 
 The arrow button uses the scroll tracking that highlights the current section. Its icon and accessible name change in place when the reader reaches or leaves the bottom. The page recalculates that position when the contact section changes height. The LinkedIn button loads its artwork from this site as the reader approaches Contact.
 
 The opening estimate excludes the LinkedIn marks in Contact. The blue file is 8,375 bytes and the white file is 10,621 bytes.
 
-The [full Markdown edition](https://delegateops.business/index.md) is 13,377 bytes before compression. Each [individual project](https://delegateops.business/llms.txt) takes 897 to 2,582 bytes.
+The [full Markdown edition](https://delegateops.business/index.md) is 13,367 bytes before compression. Each [individual project](https://delegateops.business/llms.txt) takes 897 to 2,582 bytes.
 
 ## Earlier measurements with the smaller masthead
 

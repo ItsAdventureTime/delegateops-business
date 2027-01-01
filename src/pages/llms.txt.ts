@@ -20,7 +20,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [Services](${home}#capabilities)`,
     `- [Project process](${home}#method)`,
     `- [About](${home}#practice)`,
-    `- [Project inquiry](${home}#inquire)`,
+    `- [Contact Delegate Ops](${home}#inquire) by email or LinkedIn.`,
   ].join("\n\n") + "\n";
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

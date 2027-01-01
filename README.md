@@ -6,15 +6,15 @@ I build websites and web apps for businesses worldwide. This site shows how four
 
 **What did that shipment cost?** Follow one trip from the cash request to the client’s bill. Choose **Who approves it?** to see the truck clear the gate. When you reach Receipts, check how much of the advance the team still needs to account for.
 
-Choose **View record** at any stop to see who checks the paperwork. Copy the address to share that example. **View project** takes you to the software behind the story.
+Choose **View record** to see who checks the paperwork. Want to show someone the same example? Choose **Copy link**. **View project** takes you to the software behind the story.
 
-The square on the route comes from the logo. As you scroll, a short line marks the step you’re reading. For a still page, turn off **Motion** above the story. The site also follows your device’s reduced motion setting.
+The outlined square on the route marks your current step. Check marks show the earlier stops. For a still page, turn off **Motion** above the story. The site also follows your device’s reduced motion setting.
 
-Use the links across the top to skip to any section. The arrow in the lower right takes you to the footer. Tap it again to return to the top.
+The header links to Stories, Projects, Services, Process and About. The arrow in the lower right takes you to the footer. Tap it again to return to the top.
 
 Have a project in mind? [Find my email address](https://delegateops.business/#inquire) or [connect with me on LinkedIn](https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/).
 
-Try the [linen theme](https://delegateops.business/?theme=light) or the [midnight theme](https://delegateops.business/?theme=dark). Use the icon beside Contact to save a preference or switch back to your device setting.
+Try the [linen theme](https://delegateops.business/?theme=light) or the [midnight theme](https://delegateops.business/?theme=dark). Use the theme selector at the top right to save a preference or follow your device setting.
 
 <a href="https://delegateops.business/#overview">
   <picture>
