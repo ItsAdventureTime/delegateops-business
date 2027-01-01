@@ -10,10 +10,6 @@ const destinations = [
   <div class="wrap masthead">
   <a href="#top" aria-label="Delegate Ops home"><BrandLockup /></a>
   <p class="practice-line">Custom websites and web apps</p>
-  <button type="button" id="jump-menu" aria-controls="page-links" aria-expanded="false" hidden>
-    Menu
-    <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 6 5 5 5-5"/></svg>
-  </button>
   <nav id="page-links" aria-label="Main">
     {destinations.map(([id, name]) => <a data-section href={"#" + id}>{name}</a>)}
   </nav>
@@ -36,30 +32,6 @@ const destinations = [
 </header>
 
 <script>
-  const menu = document.querySelector<HTMLButtonElement>("#jump-menu")!;
-  const header = menu.closest("header")!;
-  const navigation = document.getElementById("page-links")!;
-  menu.hidden = false;
-  function closeMenu() {
-    menu.setAttribute("aria-expanded", "false");
-  }
-  menu.addEventListener("click", () => {
-    menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
-  });
-  document.addEventListener("click", event => {
-    if (!menu.contains(event.target as Node)) closeMenu();
-  });
-  header.addEventListener("focusout", event => {
-    const next = event.relatedTarget;
-    if (next instanceof Node && !menu.contains(next) && !navigation.contains(next)) closeMenu();
-  });
-  header.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
-      closeMenu();
-      menu.focus();
-    }
-  });
-
   const picker = document.querySelector<HTMLSelectElement>("#theme-picker")!;
   const label = picker.closest("label")!;
   const root = document.documentElement;

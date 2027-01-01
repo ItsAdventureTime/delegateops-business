@@ -1,42 +1,22 @@
 import type { APIRoute } from "astro";
-import { commercialSystems, educationalDemo, type Project } from "../data/ledger-content";
+import { commercialSystems, educationalDemo } from "../data/ledger-content";
+import { projectText } from "../lib/project-markdown";
 import {
-  about, backgroundUrl, inquiry, maintenanceIntro, phases,
+  about, backgroundUrl, inquiry, linkedInUrl, maintenanceIntro, phases,
   practices, processIntro, projectIntro, services,
 } from "../data/site-content";
 
 export const GET: APIRoute = ({ site }) => {
   const home = new URL("/", site ?? "https://delegateops.business").toString();
-  function projectText(project: Project | typeof educationalDemo) {
-    const chapters = "chapters" in project ? project.chapters.map((chapter, index) => [
-      `#### [${chapter.stage} · ${chapter.title}](${home}#story-${project.id}-${index + 1})`,
-      chapter.text,
-      `**Example record** · ${chapter.record} · ${chapter.status} · ${chapter.owner}`,
-      chapter.check,
-    ].join("\n\n")) : [];
-    return [
-      `### [${project.name}](${home}#work-${project.id})`,
-      ...("question" in project ? [project.question.join(" ")] : []),
-      project.summary,
-      ...project.story,
-      "#### What I built",
-      project.features.map(feature => `- ${feature}`).join("\n"),
-      "#### Tools I used",
-      project.stack.join(", "),
-      `**${project.demo?.label ?? "Project scope"}** ${project.disclosure}`,
-      ...(project.demo ? [`[${project.demoAction}](${project.demo.url})`] : []),
-      ...chapters,
-    ].join("\n\n");
-  }
   const markdown = [
     "# Delegate Ops",
-    "Juan Karlo de Guzman builds websites and web apps for businesses.",
-    `[Homepage](${home})`,
+    "Juan Karlo de Guzman builds custom websites and web apps for businesses worldwide.",
+    `[Interactive website](${home}) · [Individual projects in Markdown](${home}llms.txt)`,
     "## Commercial projects",
     ...projectIntro,
-    ...commercialSystems.map(projectText),
+    ...commercialSystems.map(project => projectText(project, home)),
     "## Classroom project",
-    projectText(educationalDemo),
+    projectText(educationalDemo, home),
     "## How I can help",
     services.map(([title, text]) => `- **${title}** ${text}`).join("\n"),
     "## Who runs the system?",
@@ -51,6 +31,7 @@ export const GET: APIRoute = ({ site }) => {
     `[My engineering background](${backgroundUrl})`,
     "## What’s slowing you down?",
     ...inquiry,
+    `[Connect on LinkedIn](${linkedInUrl})`,
     "Open the contact section and choose **Show email address**. Cloudflare Turnstile checks for bots before the address appears.",
     `[Tell me about your project](${home}#inquire)`,
   ].join("\n\n") + "\n";

@@ -1,0 +1,30 @@
+import { educationalDemo, type Project } from "../data/ledger-content";
+
+type PortfolioProject = Project | typeof educationalDemo;
+
+export function projectText(project: PortfolioProject, home: string, level = 3) {
+  const heading = "#".repeat(level);
+  const subheading = "#".repeat(level + 1);
+  const chapters = "chapters" in project ? project.chapters.map((chapter, index) => [
+    `${subheading} [${chapter.stage} · ${chapter.title}](${home}#story-${project.id}-${index + 1})`,
+    chapter.text,
+    `**Example record** · ${chapter.record} · ${chapter.status} · ${chapter.owner}`,
+    chapter.check,
+  ].join("\n\n")) : [];
+  return [
+    `${heading} [${project.name}](${home}#work-${project.id})`,
+    ...(level === 1 ? [
+      `Delegate Ops · ${"chapters" in project ? "Commercial project" : "Classroom project"} by Juan Karlo de Guzman`,
+    ] : []),
+    ...("question" in project ? [project.question.join(" ")] : []),
+    project.summary,
+    ...project.story,
+    `${subheading} What I built`,
+    project.features.map(feature => `- ${feature}`).join("\n"),
+    `${subheading} Tools I used`,
+    project.stack.join(", "),
+    `**${project.demo?.label ?? "Project scope"}** ${project.disclosure}`,
+    ...(project.demo ? [`[${project.demoAction}](${project.demo.url})`] : []),
+    ...chapters,
+  ].join("\n\n");
+}

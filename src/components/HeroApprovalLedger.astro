@@ -94,6 +94,10 @@ const industryIcons: Record<string, string> = {
   const motion = notes.querySelector<HTMLButtonElement>("#motion-switch")!;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
+  const pageEnd = document.querySelector<HTMLButtonElement>("#page-end")!;
+  const pageEndPath = pageEnd.querySelector("path")!;
+  const downArrow = pageEndPath.getAttribute("d")!;
+  const upArrow = "M12 21V7m-6 6 6-6 6 6M5 3h14";
 
   function syncMotion() {
     const enabled = !reduced.matches && root.dataset.motion !== "off";
@@ -192,6 +196,7 @@ const industryIcons: Record<string, string> = {
   let active = 0;
   let selected = -1;
   let frame = 0;
+  let atEnd: boolean | undefined;
 
   // Cache document coordinates, not viewport positions. Reading every heading
   // while scrolling used to force a layout after updating the navigation.
@@ -226,7 +231,7 @@ const industryIcons: Record<string, string> = {
       chapterLine = readingTop + Math.min((height - readingTop) * fraction, spacing * .85);
       readerDirty = false;
     }
-    end = root.scrollHeight - height - 2;
+    end = Math.max(0, root.scrollHeight - root.clientHeight);
     dirty = false;
   }
 
@@ -240,7 +245,14 @@ const industryIcons: Record<string, string> = {
     frame = 0;
     if (dirty) measure();
     const y = scrollY;
-    const section = y >= end ? links.length - 1 : current(sectionTops, y + sectionLine);
+    const isAtEnd = y >= end - 2;
+    if (isAtEnd !== atEnd) {
+      atEnd = isAtEnd;
+      pageEnd.setAttribute("aria-label", atEnd ? "Back to top" : "Scroll to bottom");
+      pageEndPath.setAttribute("d", atEnd ? upArrow : downArrow);
+      pageEnd.hidden = false;
+    }
+    const section = isAtEnd ? links.length - 1 : current(sectionTops, y + sectionLine);
     if (section !== selected) {
       if (selected >= 0) links[selected].removeAttribute("aria-current");
       selected = section;
@@ -256,6 +268,10 @@ const industryIcons: Record<string, string> = {
     readerDirty = true;
     schedule();
   }
+
+  pageEnd.addEventListener("click", () => {
+    window.scrollTo({ top: atEnd ? 0 : root.scrollHeight });
+  });
 
   function follow(hash: string, initial = false) {
     const target = document.getElementById(hash.slice(1));
@@ -327,7 +343,7 @@ const industryIcons: Record<string, string> = {
       schedule();
     }
   });
-  for (const region of [document.body, masthead, ...sections]) observer.observe(region);
+  for (const region of [document.body, masthead, document.querySelector<HTMLElement>("#bottom")!, ...sections]) observer.observe(region);
   let observed: ReturnType<typeof prepareStory> | undefined;
   function observeActive(reader: ReturnType<typeof prepareStory>) {
     if (observed) {

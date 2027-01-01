@@ -60,9 +60,13 @@ If you reorder sections, update the links in [HeaderLedger.astro](../src/compone
 
 The [sitemap](../public/sitemap.xml) lists the homepage once. The story links jump to sections of that page. Add another URL only when it leads to a separate public page that should appear in search results.
 
-Astro builds [the Markdown version](https://delegateops.business/index.md) from [project records](../src/data/ledger-content.ts) and [service and company details](../src/data/site-content.ts). When you change an introduction, link or heading in a component, check the [Markdown template](../src/pages/index.md.ts) too. Keep the demo limits next to the links. Send inquiries to the contact section so the email address stays behind Turnstile.
+Astro builds [the full text](https://delegateops.business/index.md) and [individual project files](../src/pages/markdown/%5Bid%5D.md.ts) from the same [project records](../src/data/ledger-content.ts). Edit the [shared template](../src/lib/project-markdown.ts) to change how both editions present a project. The [full edition](../src/pages/index.md.ts) also includes [services and company details](../src/data/site-content.ts). Keep the demo limits next to the links. Send inquiries to the contact section so the email address stays behind Turnstile.
 
-After a release, check that [robots.txt](https://delegateops.business/robots.txt) points to the sitemap. [Cloudflare adds its managed rules](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) before the rules in this repository. Keep the search and training settings separate. Check that the [optional agent index](https://delegateops.business/llms.txt) leads to the full text and that the Markdown response links back to the homepage as canonical.
+The [agent index](../src/pages/llms.txt.ts) follows the [llms.txt proposal](https://llmstxt.org/). Astro generates the index and all six Markdown files at build time. The homepage advertises `/index.md` in its HTML head and HTTP `Link` header. Keep the visitor navigation and footer free of Markdown links.
+
+After a release, follow a link from [llms.txt](https://delegateops.business/llms.txt). Check for a `200` response, a `text/markdown` content type and a canonical link to the homepage. Use the explicit Markdown URLs. A request for the homepage can return HTML even with `Accept: text/markdown`.
+
+Check that [robots.txt](https://delegateops.business/robots.txt) points to the sitemap. [Cloudflare can add managed rules](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) above the repository rules. Search access and training permissions are separate. For example, [OpenAI uses different crawlers](https://developers.openai.com/api/docs/bots) for search and training.
 
 ### Tell search engines about a change
 
@@ -101,7 +105,16 @@ Edit the [source logos](../assets/logo/) and check the [design rules](../DESIGN.
 
 [BrandLockup.astro](../src/components/BrandLockup.astro) keeps the lettering from those files. [BrandMark.astro](../src/components/BrandMark.astro) reads the original mark at build time so the bars and approval block can move independently. If the artwork changes, check the five shapes in the rendering test and compare both headers with the originals at 540px and 541px.
 
-Open [brand-bible.html](brand-bible.html) from your checkout so its relative links work. Refresh the [light](homepage.jpg) and [dark](homepage-dark.jpg) README previews at 1440 × 836 when the opening story changes. Both stay outside the public assets.
+### Screenshots and share previews
+
+Open [brand-bible.html](brand-bible.html) from your checkout to check the fonts and colors. When the opening story changes, refresh the [light](homepage.jpg) and [dark](homepage-dark.jpg) README screenshots at 1440 × 836.
+
+For the [gallery](gallery.md), capture each story and section in a desktop browser and a phone viewport. Turn on reduced motion, wait for the fonts to load and keep the email address hidden. Save the screenshots under `docs/` so they stay out of the website build.
+
+Use the same [share image](../public/social/delegate-ops.png) for the website and GitHub. Publish it in both places.
+
+- **Website** — Check the image URL, dimensions and description in [BaseLayout.astro](../src/layouts/BaseLayout.astro). After the site builds, open the [published image](https://delegateops.business/social/delegate-ops.png) and check the page’s [Open Graph tags](https://ogp.me/).
+- **GitHub** — Open the repository’s **Settings**, find **Social preview** and choose **Edit** to upload the PNG. A push alone won’t replace it. [GitHub recommends 1280 × 640 pixels](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview) and requires a file under 1 MB.
 
 ## Check the reading paths
 
@@ -111,14 +124,16 @@ Try the following checks with a keyboard and on a narrow screen. Scroll slowly, 
 2. Open Shipment budget and scroll to Approval. Copy the address into a fresh tab. It should end in `#story-logistics-2` and show Cash release, Example record, Approved and the manager’s role. Press Escape, choose Billing and follow **View project**. Return through Expense reconciliation. Check Back and Forward.
 3. Focus the home link and check that the bars move while the name stays still. Scroll to About and check that the pieces settle into the original mark. Switch motion off and reload. The browser saves your choice under `do-motion` when local storage is available. Scroll down to Contact and check that the ship stays still.
 4. With system reduced motion enabled, check that the switch disappears. The full story and project links should still work.
-5. On a phone, open Menu and choose Services. Follow the links through Process and About to Contact. Try the same route using only the keyboard. Make sure the header and the drawing leave the focused link visible.
+5. On a phone, check that all five section links appear below the logo. Choose Services and follow the links through Process and About to Contact. Repeat with the keyboard. Check that the header, drawing and floating arrow leave the focused link visible.
 6. At 812 × 375, open [Stock hold](https://delegateops.business/#story-medical-supplies-3). Check that the record sits beside the third step. Advance to Dispatch and reload. The delivery record should still be open.
 7. At 320 × 560, open [Expense reconciliation](https://delegateops.business/#story-logistics-3). Check the record above the passage. At 320 × 480 it should appear inside the passage instead.
-8. Press Tab on the last link in Menu. Check that the menu closes and the Color theme selector has focus. Choose Dark, reload and check that Projects stays dark. Repeat for Light. Choose Use device theme and check that changing the system appearance updates the page. Press Escape in the open menu to return to the Menu button.
+8. Tab to the Color theme selector. Choose Dark, reload and check that Projects stays dark. Repeat for Light. Choose Use device theme and check that changing the system appearance updates the page.
 9. Check every demo in Projects and About. Each pair of links should describe the same task and open the same site. Check the disclosure before each project link.
 10. Open and close a project three times. Reverse direction halfway through a transition. Repeat with **Expand all projects**, both Process panels and **View record**. The plus should turn into a minus on every opening and return on closing. Try Enter and Space, then switch motion off and check that the state changes immediately.
+11. On desktop and mobile, press the arrow in the lower right. Watch that corner throughout the scroll. The same button should stay visible, point up at the bottom and change its accessible name from **Scroll to bottom** to **Back to top**. Press the same spot to return to the top. Repeat with motion off and by scrolling by hand.
+12. Tab to **Skip to footer** and press Enter. Tab once to focus **Back to top**. Press Enter to return to the top, then Space to go back down without tabbing again. Check that the button keeps focus through both trips. With JavaScript disabled, check the footer’s **Back to top** link.
 
-Check [W3C’s sticky content example](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110.html) and [disclosure navigation pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) when changing the header. Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
+Check [W3C’s sticky content example](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110.html) when changing the header or arrow. Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
 
 ### Publish a demo
 
@@ -126,9 +141,21 @@ Each project in [ledger-content.ts](../src/data/ledger-content.ts) has a short `
 
 Use a verb and a task. Leave out client and company names. Update the project disclosure and the expected links in [field-notes.test.ts](../tests/field-notes.test.ts) and [rendering.test.ts](../tests/rendering.test.ts). Confirm that each link works with the keyboard and fits at 320 px.
 
+## Check Cloudflare Web Analytics
+
+Open the published homepage with the Network panel open. Filter for `beacon.min.js` and reload. Cloudflare should add one script. Look for a successful POST to `/cdn-cgi/rum` on the same domain. If the browser reports a policy violation, compare the blocked URL with [the response headers](../public/_headers).
+
+The script policy allows both `/beacon.min.js` and versioned paths under `/beacon.min.js/` on `static.cloudflareinsights.com`. The existing `connect-src 'self'` covers reporting. [Cloudflare’s instructions](https://developers.cloudflare.com/web-analytics/faq/) distinguish automatic injection from a manual installation. Adding a second script can count visits twice. Local builds omit the injected script.
+
 ## Contact verification
 
+LinkedIn [retired its public profile badge](https://www.linkedin.com/help/linkedin/answer/a517984). **Connect** opens Juan Karlo’s profile and works without JavaScript or Turnstile. Check both [local marks](../public/linkedin/) in Light, Dark and Use device theme. A screen reader should announce **Connect on LinkedIn**.
+
+If Juan Karlo changes his [public profile URL](https://www.linkedin.com/help/linkedin/answer/a522735), update `linkedInUrl` in [site-content.ts](../src/data/site-content.ts) and the link in the README. Check the contact section, the full Markdown edition and the founder’s `sameAs` property.
+
 For local verification, copy `.dev.vars.example` to the ignored `.dev.vars` and use the test values. The browser gets the public configuration from `GET /api/contact-reveal`. The Worker checks the token on `POST /api/contact-reveal` before returning the address. Keep the address out of source, static HTML, client scripts and test output.
+
+On desktop and mobile, choose **Show email address**. Leave the [Turnstile widget](https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/widget-configurations/) visible long enough to check the gap below **Connect**. After verification, the address and **Copy email** should have the same clearance. Check that the address wraps on narrow screens. Try the page arrow in both directions after the contact section changes height.
 
 ## Cloudflare Workers Builds
 

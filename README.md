@@ -2,13 +2,17 @@
 
 I build websites and web apps for businesses worldwide. This site shows how four teams handle everyday decisions, from approving a repair to checking a delivery.
 
-[Visit the website](https://delegateops.business/) · [Explore the projects](https://delegateops.business/#work) · [Run a local copy](docs/maintenance.md#run-a-local-copy)
+[Visit the website](https://delegateops.business/) · [Browse the screenshots](docs/gallery.md) · [Explore the projects](https://delegateops.business/#work) · [Run a local copy](docs/maintenance.md#run-a-local-copy)
 
 **What did that shipment cost?** Follow one trip from the cash request to the client’s bill. Choose **Who approves it?** to see the truck clear the gate. When you reach Receipts, check how much of the advance the team still needs to account for.
 
 Choose **View record** at any stop to see who checks the paperwork. Copy the address to share that example. **View project** takes you to the software behind the story.
 
 The square on the route comes from the logo. As you scroll, a short line marks the step you’re reading. For a still page, turn off **Motion** above the story. The site also follows your device’s reduced motion setting.
+
+Use the links across the top to skip to any section. The arrow in the lower right takes you to the footer. Tap it again to return to the top.
+
+Have a project in mind? [Find my email address](https://delegateops.business/#inquire) or [connect with me on LinkedIn](https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/).
 
 Try the [linen theme](https://delegateops.business/?theme=light) or the [midnight theme](https://delegateops.business/?theme=dark). Use the icon beside Contact to save a preference or switch back to your device setting.
 
@@ -38,11 +42,15 @@ I’m Juan Karlo de Guzman. I founded Delegate Ops in the Philippines in Decembe
 
 ## Read the site as text
 
-The [Markdown edition](https://delegateops.business/index.md) includes all 16 workflow steps, the example records and the limits of each demo. Follow a step heading to open its record on the interactive site.
+The [full Markdown edition](https://delegateops.business/index.md) covers all 16 steps, the sample records and the limits of each demo. Follow a step heading to open its record on the website.
+
+To read just one project, open [Logistics](https://delegateops.business/markdown/logistics.md), [Medical supplies](https://delegateops.business/markdown/medical-supplies.md), [Auto repair](https://delegateops.business/markdown/auto-repair.md), [Construction](https://delegateops.business/markdown/construction.md) or the [Iron District classroom shop](https://delegateops.business/markdown/iron-district.md).
+
+The [agent index](https://delegateops.business/llms.txt) lists all six text files. Astro creates them at build time, so readers can fetch them without a Markdown conversion service. The [sitemap](https://delegateops.business/sitemap.xml) points to the interactive page.
 
 ## Inside this repository
 
-This repository contains the public website and its brand assets. Astro generates the pages. The stories use TypeScript, SVG and CSS. A Cloudflare Worker verifies contact requests before returning the inquiry address.
+Astro builds the website and Markdown files from the same stories. Cloudflare adds [Web Analytics](docs/maintenance.md#check-cloudflare-web-analytics) to the live page. A Worker verifies contact requests before returning the inquiry address.
 
 | If you want to… | Start here |
 | --- | --- |

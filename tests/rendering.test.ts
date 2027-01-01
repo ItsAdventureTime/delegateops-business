@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { commercialSystems, educationalDemo } from "../src/data/ledger-content";
-import { about, inquiry, maintenanceIntro, phases, practices, services } from "../src/data/site-content";
+import { about, inquiry, linkedInUrl, maintenanceIntro, phases, practices, processIntro, projectIntro, services } from "../src/data/site-content";
 
 const assets = ".cloudflare/output/v1/workers/default/assets";
 const built = existsSync(join(assets, "index.html"));
@@ -20,7 +20,10 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(read("sitemap.xml").toString().match(/<loc>.*?<\/loc>/g)).toEqual([`<loc>${home}</loc>`]);
     expect(read("llms.txt").toString()).toContain(`${home}index.md`);
     expect(read("index.html").toString()).toContain(`rel="alternate" type="text/markdown" href="${home}index.md"`);
+    expect(read("index.html").toString()).toContain(`rel="sitemap" type="application/xml" href="${home}sitemap.xml"`);
+    expect(read("index.html").toString()).not.toMatch(/<a\b[^>]*href="[^"]*(?:\.md|llms\.txt)"/i);
     expect(read("404.html").toString()).not.toContain("index.md");
+    expect(read("404.html").toString()).not.toContain('rel="canonical"');
   });
 
   it("publishes homepage identity and valid discovery links", () => {
@@ -40,9 +43,32 @@ describe.skipIf(!built)("Compiled website", () => {
       publisher: { "@type": "Organization", name: "Delegate Ops Business Support Services" },
     });
     expect(notFound).not.toContain("application/ld+json");
+    expect(schema.publisher.areaServed).toBe("Worldwide");
+    expect(schema.publisher.founder.sameAs).toBe(linkedInUrl);
+    expect(schema.hasPart.url).toBe(home);
+    expect(schema.hasPart.about["@id"]).toBe(schema.publisher["@id"]);
+    expect(schema.hasPart.hasPart).toEqual(commercialSystems.map(project => ({
+      "@type": "WebPageElement",
+      name: project.industry,
+      url: home + "#case-" + project.id,
+      headline: project.question.join(" "),
+    })));
     expect(notFound).toContain('<meta name="robots" content="noindex"');
     expect(html).toContain('<meta property="og:site_name" content="Delegate Ops"');
-    expect(html).toContain('<meta property="og:image:alt" content="Delegate Ops logo"');
+    const imageUrl = `${home}social/delegate-ops.png`;
+    const imageAlt = "Delegate Ops offers custom websites and web apps. A truck waits at the port gate.";
+    for (const [property, value] of Object.entries({
+      "og:image": imageUrl, "og:image:type": "image/png", "og:image:width": "1280",
+      "og:image:height": "640", "og:image:alt": imageAlt,
+    })) expect(html).toContain(`<meta property="${property}" content="${value}"`);
+    for (const [name, value] of Object.entries({
+      "twitter:card": "summary_large_image", "twitter:image": imageUrl, "twitter:image:alt": imageAlt,
+    })) expect(html).toContain(`<meta name="${name}" content="${value}"`);
+    const social = read("social/delegate-ops.png");
+    expect(social.subarray(0, 8)).toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+    expect(social.readUInt32BE(16)).toBe(1280);
+    expect(social.readUInt32BE(20)).toBe(640);
+    expect(social.byteLength).toBeLessThan(1_000_000);
     const headers = read("_headers").toString();
     expect(headers).toContain(`Link: <${home}index.md>; rel="alternate"; type="text/markdown"`);
     expect(headers).toContain(`Link: <${home}>; rel="canonical"`);
@@ -50,6 +76,35 @@ describe.skipIf(!built)("Compiled website", () => {
     for (const id of ["case-logistics", "case-medical-supplies", "case-auto-repair", "case-construction", "capabilities", "method", "practice", "inquire"]) {
       expect(llms).toContain(`${home}#${id}`);
       expect(html).toContain(`id="${id}"`);
+    }
+  });
+
+  it("lists one self-contained Markdown file per project with working links and disclosures", () => {
+    const home = "https://delegateops.business/";
+    const index = read("llms.txt").toString();
+    const html = read("index.html").toString();
+    const projects = [...commercialSystems, educationalDemo];
+    expect(index.match(/\/markdown\/[\w-]+\.md/g)).toHaveLength(projects.length);
+    expect(read("_headers").toString()).toContain("/markdown/*\n  Content-Type: text/markdown; charset=utf-8");
+    for (const project of projects) {
+      const path = `markdown/${project.id}.md`;
+      expect(index).toContain(`[${project.name}](${home}${path})`);
+      const md = read(path).toString();
+      expect(md).toContain(`# [${project.name}](${home}#work-${project.id})`);
+      expect(md).toContain(home + "index.md");
+      expect(md).toContain(project.disclosure);
+      expect(md).not.toMatch(/mailto:|@|\/api\/|<script|undefined/i);
+      if (project.demo) expect(md).toContain(`[${project.demoAction}](${project.demo.url})`);
+      else expect(md).not.toContain(project.demoAction);
+      const chapters = "chapters" in project ? project.chapters : [];
+      expect(md.match(/#story-/g) ?? []).toHaveLength(chapters.length);
+      for (const [i, chapter] of chapters.entries()) {
+        expect(md).toContain(`#story-${project.id}-${i + 1})`);
+        expect(md).toContain(chapter.text);
+      }
+      for (const [, anchor] of md.matchAll(/\(https:\/\/delegateops\.business\/#([\w-]+)\)/g)) {
+        expect(html).toContain(`id="${anchor}"`);
+      }
     }
   });
 
@@ -70,7 +125,7 @@ describe.skipIf(!built)("Compiled website", () => {
         for (const line of [title, text, record, owner, check, status]) expect(md).toContain(line);
       }
     }
-    for (const line of [...services.flat(), ...phases, ...practices.flat(), maintenanceIntro, ...about, ...inquiry]) {
+    for (const line of [...projectIntro, ...services.flat(), ...processIntro, ...phases, ...practices.flat(), maintenanceIntro, ...about, ...inquiry]) {
       expect(md).toContain(line);
     }
     const targets = Array.from(md.matchAll(/\(https:\/\/delegateops\.business\/#([\w-]+)\)/g), match => match[1]);
@@ -78,6 +133,37 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(targets).toContain("inquire");
     for (const id of targets) expect(html).toContain(`id="${id}"`);
     expect(md).not.toMatch(/mailto:|@|\/api\/|<script/i);
+  });
+
+  it("provides a persistent scroll button and native footer links without changing the story links", () => {
+    const html = read("index.html").toString();
+    const nav = html.split('id="page-links"')[1].split("</nav>")[0];
+    expect(html).not.toContain("jump-menu");
+    expect(html).toContain('class="skip-link" href="#bottom">Skip to footer</a>');
+    expect(html.match(/id="page-end"/g)).toHaveLength(1);
+    expect(html.split("</footer>")[1]).toContain('<button type="button" id="page-end" aria-label="Scroll to bottom" hidden>');
+    expect(html).not.toContain('id="page-top"');
+    expect(nav.match(/data-section/g)).toHaveLength(5);
+    const footer = html.split('<footer id="bottom"')[1].split("</footer>")[0];
+    expect(footer).toContain('tabindex="-1"');
+    expect(footer).toContain('<noscript><a href="#top">Back to top</a></noscript>');
+    expect(footer).not.toContain('id="page-end"');
+  });
+
+  it("offers the founder’s LinkedIn profile without loading a widget", () => {
+    const html = read("index.html").toString();
+    const contact = html.split('id="inquire"')[1].split("</section>")[0];
+    expect(contact).toContain(`href="${linkedInUrl}"`);
+    expect(contact).toContain('class="button linkedin"');
+    expect(contact).toContain('aria-label="Connect on LinkedIn"');
+    expect(contact).toMatch(/\sConnect\s*<\/a>/);
+    expect(contact).toMatch(/class="contact-options"[\s\S]*class="contact-actions"[\s\S]*id="turnstile-widget-slot" hidden[\s\S]*id="revealed-email-container" hidden[\s\S]*id="turnstile-status-msg"[^>]*hidden/);
+    expect(read("index.md").toString()).toContain(`[Connect on LinkedIn](${linkedInUrl})`);
+    expect(html).not.toMatch(/<(?:script|iframe)\b[^>]*src="[^"]*linkedin/i);
+    for (const name of ["LI-In-Bug.png", "InBug-White.png"]) {
+      expect(contact).toContain(`src="/linkedin/${name}"`);
+      expect(read("linkedin/" + name).length).toBeGreaterThan(0);
+    }
   });
 
   it("ships the adaptive tab icon and all three theme choices", () => {
@@ -207,8 +293,20 @@ describe.skipIf(!built)("Compiled website", () => {
 
   it("retains the lettering outlines in both lightweight mastheads", () => {
     for (const [source, output] of [["logo-horizontal-clean", "masthead"], ["logo-compact", "masthead-compact"]]) {
-      const glyphs = (svg: string) => [...svg.matchAll(/<path id="(wordmark|descriptor)" d="([^"]+)"/g)]
-        .map(([, id, data]) => ({ id, commands: data.replace(/-?[\d.]+/g, "#"), points: data.match(/-?[\d.]+/g)!.map(Number) }));
+      const glyphs = (svg: string) => [...svg.matchAll(/<path id="(wordmark|descriptor)" d="([^"]+)"([^>]*)/g)]
+        .map(([, id, data, attrs]) => {
+          const scale = attrs.includes('transform="scale(.1)"') ? 0.1 : 1;
+          const points: number[] = [];
+          for (const [, command, args] of data.matchAll(/([MLQlq])([\d. -]+)/g)) {
+            const origin = points.length - 2;
+            const coords = args.split(" ").map(Number);
+            for (const [i, value] of coords.entries()) {
+              const delta = command === "q" || command === "l";
+              points.push(value * scale + (delta ? points[origin + i % 2] : 0));
+            }
+          }
+          return { id, commands: data.toUpperCase().replace(/-?[\d.]+/g, "#"), points };
+        });
       const before = glyphs(readFileSync(`assets/logo/${source}.svg`, "utf8"));
       const after = glyphs(read(`logo/${output}.svg`).toString());
       expect(before.length).toBeGreaterThan(0);
@@ -216,6 +314,7 @@ describe.skipIf(!built)("Compiled website", () => {
       before.forEach(({ id, commands, points }, i) => {
         expect(after[i].id).toBe(id);
         expect(after[i].commands).toBe(commands);
+        expect(after[i].points).toHaveLength(points.length);
         expect(after[i].points.every((value, j) => Math.abs(points[j] - value) <= .050001)).toBe(true);
       });
     }

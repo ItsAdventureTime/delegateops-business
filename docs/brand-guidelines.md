@@ -21,7 +21,7 @@ For example, a reader checking a cash advance needs to know what finance does wh
 
 > **Do the receipts add up?**
 >
-> Finance checks the receipts against the advance. If they don’t add up, the team tracks down the difference.
+> Finance checks the receipts against the advance. If the totals differ, the team looks for the expense that explains the gap.
 
 The [Microsoft voice guide](https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human) covers conversational phrasing. The [Australian Government Style Manual](https://www.stylemanual.gov.au/blog/basics-plain-language) explains how readers scan a page. Use [W3C’s writing tips](https://www.w3.org/WAI/tips/writing/) to check headings and link text.
 
@@ -88,7 +88,7 @@ Use [Field notes](../tokens/field-notes.css) for new public pages. The [brand bi
 - Always spell out Approved, Pending review or Needs revision. An illustration can use the same colors without implying a live transaction.
 - Set body copy in Bricolage Grotesque Regular. Use Semibold for navigation, controls and step headings. Use tabular figures for step numbers and amounts. Keep prose within 68 characters per line where space allows.
 - Start a story question in Bricolage Grotesque ExtraBold. Put its closing phrase on a new line in Newsreader Semibold Italic. Keep phrases like “the extra repair?” together when they fit. Let the line wrap on small screens.
-- Use Newsreader Italic for section headings such as “How I can help”. Keep status labels upright. A device’s own monospace face works for record annotations.
+- Use Newsreader Italic for section headings from Projects through Contact. Keep the project names and status labels upright. Use the device’s monospace font for record annotations.
 - Avoid white glare, sepia, pure black, gradients, glows and decorative blur. Check text and controls against each actual surface, following [GOV.UK’s functional color guidance](https://design-system.service.gov.uk/styles/colour/).
 
 For printed proposals, use the clean horizontal signature and the full business name. Show scope, delivery, handover and optional support separately. Include the owner and date. Keep the statement readable in a single ink.
@@ -102,6 +102,8 @@ Draw the object that changes hands. A receipt, a shipment or a work order gives 
 Use the same object in the small project illustration. Keep the background quieter than the foreground. Let the route below the drawing show which step the reader has reached. Keep parallax within the artwork. Leave text and controls in place. A reader who switches off motion should see the same decision and the same next action.
 
 ## 4. Domain boundaries and demo disclosures
+
+**Connect** opens Juan Karlo’s personal profile. Give the link the accessible name **Connect on LinkedIn**. In the light theme, use the blue [LinkedIn mark](https://brand.linkedin.com/downloads) on a pale blue button. In the dark theme, use the white mark on LinkedIn blue. Keep the original proportions and follow [LinkedIn’s logo guidelines](https://brand.linkedin.com/in-logo).
 
 `delegateops.business` represents the business practice and its software portfolio. Keep it separate from Juan Karlo's individual sites:
 

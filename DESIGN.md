@@ -6,7 +6,9 @@ A business owner should be able to follow a shipment from a cash request to a cl
 
 Use the master [logo files](assets/logo/) wherever the name and mark appear together. Keep the original lettering, three bars and open channels. On the website, the approval block follows the story accent. See the [brand guidelines](docs/brand-guidelines.md) for sizes and clear space.
 
-- Keep the main links within reach and underline the current section. On phones, put the links in Menu and keep Contact visible. On landscape phones, keep the record beside the text. On short portrait screens, shrink the drawing. When there’s too little room for both, show the record inside its chapter.
+- Show all five section links and underline the current section. On phones, put them below the logo, theme selector and Contact. Let the header scroll away on short screens so the story has room.
+- Keep the record beside the text on landscape phones. On short portrait screens, shrink the drawing. When there’s too little room for both, show the record inside its chapter.
+- Keep one 46px button in the lower right, clear of the device’s safe area. At the bottom, change its arrow, label and destination in place. Keep keyboard focus on the button so a second press returns to the top. Without JavaScript, offer **Back to top** in the footer.
 - Lead with what Delegate Ops builds and a question from daily work. Set the question beside a large illustration on a muted grey or blue ground. Place the decision and next action within reach of each other. Let the drawing fill the column without a frame.
 - Keep the service description visible above the four industry choices when it no longer fits in the masthead. Give each passage a step count and a question that leads down the page. **View project** opens the matching project from any passage. Include the project name in the link’s accessible text.
 - Keep the drawing beside the passages on desktop and above them on phones. Put four named stops below it so readers can move in either direction. The drawing opens a sample. Keep **Example record** beside the status at every size and put the owner on a separate line. Escape closes it. Keep it open across steps so readers can compare decisions.
@@ -51,7 +53,7 @@ Projects and Process use the sheet color in both themes. Give each story its own
 
 Use Bricolage Grotesque at 400 for paragraphs and 600 for buttons and step titles. Story paragraphs run from 17px on phones to 22px on wide screens, with 1.5 line spacing and a maximum width of 43ch. Longer sections can use up to 68ch. Use tabular figures for the step count. Record annotations use the device’s monospace font.
 
-Newsreader also introduces Services, Process, About and Contact. Keep project names and action labels upright so they stay easy to scan. The [font files and licenses](assets/fonts/) travel with the site and the offline brand bible.
+Newsreader introduces Projects, Services, Process, About and Contact. Keep project names and action labels upright so they stay easy to scan. The [font files and licenses](assets/fonts/) travel with the site and the offline brand bible.
 
 ## How the mark moves
 

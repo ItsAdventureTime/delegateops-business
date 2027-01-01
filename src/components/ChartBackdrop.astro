@@ -1,6 +1,6 @@
 ---
 // A fictional nautical chart. The two banks share the same depth contours.
-const depths = Array.from({ length: 15 }, (_, i) => 1 - i * .052);
+const depths = Array.from({ length: 15 }, (_, i) => (1000 - i * 52) / 1000);
 ---
 <div class="chart" aria-hidden="true">
   <svg class="east" viewBox="0 0 900 560" fill="none" stroke="currentColor" focusable="false">
@@ -62,13 +62,28 @@ const depths = Array.from({ length: 15 }, (_, i) => 1 - i * .052);
   function scheduleChart() {
     if (motionEnabled() && !frame) frame = requestAnimationFrame(updateChart);
   }
-  window.addEventListener("scroll", scheduleChart, { passive: true });
-  reducedMotion.addEventListener("change", scheduleChart);
-  new MutationObserver(scheduleChart).observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
-  scheduleChart();
+  function syncChartMotion() {
+    if (motionEnabled()) {
+      window.addEventListener("scroll", scheduleChart, { passive: true });
+      scheduleChart();
+    } else {
+      window.removeEventListener("scroll", scheduleChart);
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  }
+  reducedMotion.addEventListener("change", syncChartMotion);
+  new MutationObserver(syncChartMotion).observe(document.documentElement, { attributes: true, attributeFilter: ["data-motion"] });
+  syncChartMotion();
 </script>
 
 <style>
+  /* Only the outer SVG moves. Its paths never need the per-frame value. */
+  @property --bank-drift {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+  }
   .chart {
     position: absolute;
     inset: 0 0 auto;

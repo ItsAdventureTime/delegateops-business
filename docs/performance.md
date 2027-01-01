@@ -2,7 +2,36 @@
 
 The homepage starts with Logistics. All four passages are in the page when it loads. As you scroll, the drawing and current stop change. The browser handles the links between passages. With JavaScript off, readers can scroll through all 16 steps.
 
-## What the new type costs
+## Share previews and screenshots
+
+The [share image](../public/social/delegate-ops.png) weighs 95,237 bytes. The page describes it in metadata so a service can fetch it when someone shares a link. The [screenshot gallery](gallery.md) lives in the repository.
+
+The preview tags added 73 compressed bytes to the [first build with the share image](https://github.com/ItsAdventureTime/delegateops-business/commit/9c8b31f).
+
+## Navigation and contact links
+
+The opening download is about 82,751 bytes on mobile and 83,805 bytes on desktop. The HTML weighs 145,741 bytes before compression.
+
+The arrow button uses the scroll tracking that highlights the current section. Its icon and accessible name change in place when the reader reaches or leaves the bottom. The page recalculates that position when the contact section changes height. The LinkedIn button loads its artwork from this site as the reader approaches Contact.
+
+The opening estimate excludes the LinkedIn marks in Contact. The blue file is 8,375 bytes and the white file is 10,621 bytes.
+
+The [full Markdown edition](https://delegateops.business/index.md) is 13,377 bytes before compression. Each [individual project](https://delegateops.business/llms.txt) takes 897 to 2,582 bytes.
+
+## Earlier measurements with the smaller masthead
+
+| Local build | [Original masthead](https://github.com/ItsAdventureTime/delegateops-business/commit/7c2ae07) | Smaller masthead | Saved |
+| --- | ---: | ---: | ---: |
+| Mobile | 82,708 bytes | 82,179 bytes | 529 bytes |
+| Desktop | 85,483 bytes | 83,233 bytes | 2,250 bytes |
+
+The build stores the logo’s curves as short distances between points. The rendering test checks every point against the original artwork. Both fonts keep their existing character sets.
+
+These estimates count gzipped HTML, the favicon, one masthead and both font files. They exclude HTTP headers and the [analytics script Cloudflare adds in production](maintenance.md#check-cloudflare-web-analytics). Check real visits in Web Analytics to see how long the page takes to appear.
+
+Turning motion off removes the chart’s scroll listener. With motion on, browsers that support [registered CSS properties](https://web.dev/blog/at-property-performance) keep each position update on the outer SVG. The paths inside it don’t inherit that changing value.
+
+## Earlier measurements with the new fonts
 
 Both fonts appear in the opening question. Bricolage Grotesque weighs 29,824 bytes and Newsreader Italic adds 16,636. That means one more request on a fresh visit. The smaller [font files](../assets/fonts/) cut the estimated opening download by 2,990 bytes at either screen size.
 
@@ -114,7 +143,7 @@ These are local measurements at two viewport sizes. The test used desktop Chrome
 - The homepage preloads Bricolage Grotesque. The first question brings in Newsreader Italic. Records use the device’s monospace font.
 - The browser selects a compact or horizontal SVG masthead. The lettering stays fixed. The moving mark uses the five original shapes inline, so it needs no separate request.
 - Astro includes the styles in the HTML. This saves a blocking request on the first visit. Returning visitors download the CSS again when they fetch fresh HTML.
-- The contact check loads only after a reader requests the address. Keep third-party code out of the first render.
+- Cloudflare adds Web Analytics to the live page. Turnstile loads separately when a reader asks for the email address.
 
 ## Repeat the checks
 

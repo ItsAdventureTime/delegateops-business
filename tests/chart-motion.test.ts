@@ -23,7 +23,10 @@ describe("Chart motion", () => {
     expect(chart).toContain('translate(530 340)');
     expect(chart).toContain('if (motionEnabled() && !frame)');
     expect(chart).toContain('attributeFilter: ["data-motion"]');
-    expect(chart).toContain('reducedMotion.addEventListener("change", scheduleChart)');
+    expect(chart).toContain('reducedMotion.addEventListener("change", syncChartMotion)');
+    expect(chart).toContain('window.removeEventListener("scroll", scheduleChart)');
+    expect(chart).toContain('cancelAnimationFrame(frame)');
+    expect(chart).toMatch(/@property --bank-drift\s*\{[^}]*inherits: false;/);
     expect(readFileSync("src/styles/ledger.css", "utf8")).toContain('min-height: 0; padding-bottom: 2.5rem');
     expect(chart).toContain("@supports (animation-timeline: scroll(root))");
     expect(reader).toContain('style.setProperty("--story-offset", `${index * 6}px`)');
