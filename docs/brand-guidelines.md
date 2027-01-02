@@ -45,9 +45,7 @@ The rows represent studying the work, building the application and maintaining i
 
 ### Motion on the website
 
-The website keeps the original paths and colors the approval block rust in light mode and apricot in dark mode. Keep the name still. Slide the three bars toward the spine in order, then bring the block into place. Leave the channels open throughout. Use the original paths and finish at the original coordinates.
-
-In About, the pieces travel different distances as the reader scrolls. The rounded edge of each illustration echoes the top of the D. The current stop on the route repeats the approval block. Pair that color with a visible outline and the name of the stop.
+The website keeps the original paths and gives the approval block the color of the selected line. In About, the five pieces travel different distances as the reader scrolls and close up into the original mark. Keep the name still and leave the channels open throughout.
 
 When motion is off, show the complete mark immediately. Use the static lockups in documents and printed material.
 
@@ -81,25 +79,26 @@ Avoid six common mistakes, including two specific to this mark:
 
 ## 3. Color, type and print
 
-Use [Field notes](../tokens/field-notes.css) for new public pages. The [brand bible](brand-bible.html) shows both themes. [DESIGN.md](../DESIGN.md) lists the pairs and contrast ratios. Keep the original exports in `tokens/` for existing application integrations and print matching.
+Use [Through line](../tokens/through-line.css) for new public pages. The [brand bible](brand-bible.html) shows both themes. [DESIGN.md](../DESIGN.md) lists the pairs and contrast ratios. Keep the original exports in `tokens/` for existing application integrations and print matching.
 
-- Use dark ink on linen in light mode and warm text on midnight blue in dark mode. Use the scene color behind illustrations and the contact section. Let Projects follow the reader’s theme.
-- Use cobalt for actions and underline text links. Use rust or apricot for the selected story. Outline the active step and label each stop. Reserve violet for keyboard focus.
-- Always spell out Approved, Pending review or Needs revision. An illustration can use the same colors without implying a live transaction.
-- Set body copy in Bricolage Grotesque Regular. Use Semibold for navigation, controls and step headings. Use tabular figures for step numbers and amounts. Keep prose within 68 characters per line where space allows.
-- Start a story question in Bricolage Grotesque ExtraBold. Put its closing phrase on a new line in Newsreader Semibold Italic. Keep phrases like “the extra repair?” together when they fit. Let the line wrap on small screens.
-- Use Newsreader Italic for section headings from Projects through Contact. Keep the project names and status labels upright. Use the device’s monospace font for record annotations.
+- Give each industry its own line color. Cobalt is Logistics, green is Medical supplies, red is Auto repair and plum is Construction. Iron District uses ink.
+- Use the line color for the route, the buttons and the current link. Set text on it in the matching on-line color.
+- Always spell out Approved, Pending review or Needs revision and give each one its own shape. Never use a line color to mean a status.
+- Set every word in Sofia Sans. Use 900 for questions and titles, 800 for buttons and labels, 400 for reading. Use tabular figures for amounts. Keep prose within 60 characters per line.
+- Put the closing phrase of a story question on a new line. Keep phrases like “the extra repair?” together when they fit.
 - Avoid white glare, sepia, pure black, gradients, glows and decorative blur. Check text and controls against each actual surface, following [GOV.UK’s functional color guidance](https://design-system.service.gov.uk/styles/colour/).
 
 For printed proposals, use the clean horizontal signature and the full business name. Show scope, delivery, handover and optional support separately. Include the owner and date. Keep the statement readable in a single ink.
 
 The print reference is Swiss Cool Platinum (`#ECEFF2`). Gallery Matte Chalk (`#EDEDEB`) and Sage Quartz Mist (`#E9EFEC`) are alternatives. Use CIELAB D50 values from [the original palette](../tokens/palette.json) and request a proof on the intended stock.
 
-### Drawing a workflow
+### Drawing a line
 
-Draw the object that changes hands. A receipt, a shipment or a work order gives the reader something to follow. Label the record and put the decision in words. The illustration can show approval with a check mark, but the record must also say “Approved”.
+Start the line at the left edge and carry it under the question. Bend it at 45 degrees and keep its width the same throughout. Mark every stop with a ringed circle and a name.
 
-Use the same object in the small project illustration. Keep the background quieter than the foreground. Let the route below the drawing show which step the reader has reached. Keep parallax within the artwork. Leave text and controls in place. A reader who switches off motion should see the same decision and the same next action.
+Use one solid sign per industry, such as the truck or the crane. Cut wheels and lamps out of the shape so it reads at 26 pixels. [Pictogram.astro](../src/components/Pictogram.astro) holds all five signs on one 48-unit grid.
+
+Put the decision in words beside the line. A reader who switches off motion should see the same decision and the same next action.
 
 ## 4. Domain boundaries and demo disclosures
 

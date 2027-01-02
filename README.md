@@ -4,22 +4,22 @@ I build websites and web apps for businesses worldwide. This site shows how four
 
 [Visit the website](https://delegateops.business/) · [Browse the screenshots](docs/gallery.md) · [Explore the projects](https://delegateops.business/#work) · [Run a local copy](docs/maintenance.md#run-a-local-copy)
 
-**What did that shipment cost?** Follow one trip from the cash request to the client’s bill. Choose **Who approves it?** to see the truck clear the gate. When you reach Receipts, check how much of the advance the team still needs to account for.
+**What did that shipment cost?** Follow one trip along a colored line, from the cash request to the client’s bill. Choose **Who approves it?** to ride to the next stop. At Receipts, check how much of the advance the team still needs to account for.
 
-Choose **View record** to see who checks the paperwork. Want to show someone the same example? Choose **Copy link**. **View project** takes you to the software behind the story.
+Each step shows an example record with the person who signs it. **Copy link** gives you an address for that record. **View project** opens the software behind the story.
 
-The outlined square on the route marks your current step. Check marks show the earlier stops. For a still page, turn off **Motion** above the story. The site also follows your device’s reduced motion setting.
+Pick another industry from the signs and the page switches to that line and its color. Cobalt is Logistics, green is Medical supplies, red is Auto repair and plum is Construction.
 
-The header links to Stories, Projects, Services, Process and About. The arrow in the lower right takes you to the footer. Tap it again to return to the top.
+The header links to Stories, Projects, Services, Process and About. The arrow in the lower right takes you to the footer and back. For a still page, turn off **Motion** in the header. The site also follows your device’s reduced motion setting.
 
 Have a project in mind? [Find my email address](https://delegateops.business/#inquire) or [connect with me on LinkedIn](https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/).
 
-Try the [linen theme](https://delegateops.business/?theme=light) or the [midnight theme](https://delegateops.business/?theme=dark). Use the theme selector at the top right to save a preference or follow your device setting.
+Try the [light theme](https://delegateops.business/?theme=light) or the [dark theme](https://delegateops.business/?theme=dark). Use the theme selector at the top right to save a preference or follow your device setting.
 
 <a href="https://delegateops.business/#overview">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/homepage-dark.jpg">
-    <img src="docs/homepage.jpg" alt="A truck waits at the port gate above four stops from Budget to Billing">
+    <img src="docs/homepage.jpg" alt="A thick blue line carries a shipment past four stops, from Budget to Billing, beside three thinner lines for the other industries">
   </picture>
 </a>
 
@@ -56,9 +56,9 @@ Astro builds the website and Markdown files from the same stories. Cloudflare ad
 | --- | --- |
 | Read about the work | [Company profile](docs/company-profile.md) |
 | Edit a story or run the tests | [Maintenance guide](docs/maintenance.md) |
-| See how the site loads on small and large screens | [Performance comparison](docs/performance.md) |
+| See what the browser downloads | [Page speed](docs/performance.md) |
 | Understand the layout and motion | [Design guide](DESIGN.md) · [Product brief](PRODUCT.md) |
-| See how the story headings work | [Type samples](docs/brand-bible.html#voice) · [Font files and licenses](assets/fonts/) |
+| See the typeface | [Type samples](docs/brand-bible.html#voice) · [Font file and license](assets/fonts/) |
 | Use the logo, colors or writing guidelines | [Brand guidelines](docs/brand-guidelines.md) · [Brand bible](docs/brand-bible.html) |
 
-Open `docs/brand-bible.html` in a browser from a local checkout to see both themes and the type samples. The guide uses the same local fonts as the website, so you can read it offline.
+Open `docs/brand-bible.html` in a browser from a local checkout to see both themes and the type samples. The guide uses the same local font as the website, so you can read it offline.

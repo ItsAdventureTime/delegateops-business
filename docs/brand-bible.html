@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Delegate Ops Business Support Services | Brand bible</title>
-  <link rel="stylesheet" href="../tokens/field-notes.css">
+  <link rel="stylesheet" href="../tokens/through-line.css">
   <link rel="stylesheet" href="../assets/fonts/faces.css">
   <style>
     * { box-sizing: border-box }
@@ -12,28 +12,30 @@
     header, nav, .tools { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.4rem }
     header { padding: 1.25rem 0; justify-content: space-between }
     header img { width: 12rem }
-    a,button { color: var(--bi-link); text-underline-offset: .2em; min-height: 44px }
+    a,button { color: inherit; text-decoration-color: var(--bi-logistics); text-decoration-thickness: 2px; text-underline-offset: .2em; min-height: 44px }
     nav a { display: grid; align-items: center }
     button { padding: .65rem 1rem; cursor: pointer; background: none; font: inherit; border: 1px solid }
     button:hover { text-decoration: underline }
     :focus-visible { outline: 3px solid var(--bi-focus); outline-offset: 3px }
     h1,h2,h3 { margin: 0; line-height: 1.1; letter-spacing: -.03em; text-wrap: balance }
-    h1 { font-size: clamp(3rem,7vw,6rem); font-weight: 800 }
-    h2 { font-size: clamp(2rem,4vw,3.75rem); font-weight: 750; margin-bottom: 1.5rem }
-    .editorial, .question em { font-family: var(--font-editorial); font-weight: 600; font-style: italic; letter-spacing: -.01em }
-    h3 { font-size: 1.5rem; font-weight: 650 }
-    .question { font: 800 clamp(2rem,4vw,3.75rem)/1.08 var(--font-sans); letter-spacing: -.03em }
-    .question em { display: block; color: var(--bi-accent) }
-    .figures { font-variant-numeric: tabular-nums; color: var(--bi-accent); font-weight: 600 }
+    h1 { font-size: clamp(3rem,9vw,7.5rem); font-weight: 900; line-height: .92 }
+    h2 { font-size: clamp(2rem,4vw,3.75rem); font-weight: 900; line-height: .96; margin-bottom: 1.5rem }
+    h3 { font-size: 1.5rem; font-weight: 800 }
+    .question { font-size: clamp(2rem,4vw,3.75rem) }
+    .question em { display: block; font-style: normal }
+    .figures { font-variant-numeric: tabular-nums; font-weight: 800 }
+    .line { display: block; height: 2.5rem; margin: 1.5rem 0; background: var(--bi-logistics); print-color-adjust: exact }
+    .record { color: var(--bi-on-line); background: var(--bi-logistics); padding: clamp(1rem,3vw,2rem); border-radius: .75rem; print-color-adjust: exact }
+    .record code { color: inherit }
     p { max-width: 62ch }
-    section, footer { border-top: 1px solid var(--bi-border); padding: clamp(2rem,5vw,4.5rem) 0 }
+    section, footer { border-top: 1px solid var(--bi-text-muted); padding: clamp(2rem,5vw,4.5rem) 0 }
     .cover,.pair,.logos,.swatches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem }
     .cover { background: var(--bi-surface-alt); align-items: center; padding: 5%; grid-template-columns: 2fr 1fr }
     .cover img { width: 85%; justify-self: center }
     .swatches { gap: 1rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)) }
-    .swatches button { text-align: left; border-color: var(--bi-border); color: inherit; padding: 0 1rem 1rem }
+    .swatches button { text-align: left; border-color: var(--bi-text-muted); color: inherit; padding: 0 1rem 1rem }
     .sample { display: block; block-size: 5rem; margin: 0 -1rem .75rem; print-color-adjust: exact }
-    code,output { font: 1rem/1.4 var(--font-mono) }
+    code,output { font: 1rem/1.4 ui-monospace, Menlo, monospace }
     small,code { display: block; color: var(--bi-text-muted) }
     figure,.sheet { margin: 0; background: var(--bi-surface); padding: clamp(1rem,3vw,2rem); color: var(--bi-text) }
     figure { color-scheme: light }
@@ -42,7 +44,7 @@
     .wrong img { height: 5rem }
     figcaption { font-size: 1rem }
     table { width: 100%; font-size: 1rem; text-align: left; border-collapse: collapse; font-variant-numeric: tabular-nums }
-    td,th { padding: .65rem .25rem; border-bottom: 1px solid var(--bi-border) }
+    td,th { padding: .65rem .25rem; border-bottom: 1px solid var(--bi-text-muted) }
     @media(max-width: 46rem) {
       .cover,.pair,.logos { grid-template-columns: 1fr }
       .cover img { width: 6rem; grid-row: 1; justify-self: start }
@@ -75,31 +77,26 @@
         <p>Show the work through the people who do it. Start with a decision they make every day.</p>
         <a href="brand-guidelines.md">Editorial and production guidelines</a>
       </div>
-      <img src="../assets/logo/logo-mark.svg" alt="Three slate rows form a D with an emerald block on the middle row" style="background:#dcd5c9;padding:10%">
+      <img src="../assets/logo/logo-mark.svg" alt="Three slate rows form a D with an emerald block on the middle row" style="background:#d9e1e3;padding:10%">
     </section>
     <section id="color">
       <h2>Color by purpose</h2>
-      <p>Cobalt marks an action. Rust on linen and apricot on midnight blue mark the current story and step. The logo uses the same accent on screen. Keep text links underlined and name every status. Use pale rules only to separate items.</p>
+      <p>Each industry has one line color. The selected line colors the route, the buttons and the approval block in the logo. A line color never stands for a status. Name every status and give it a shape, so a reader who can’t tell two colors apart still gets the answer.</p>
       <div class="tools"><span>Choose a swatch to copy its hex value.</span><output id="feedback" aria-live="polite"></output></div>
       <div class="swatches">
-        <button data-role="background" disabled><span class="sample" style="background:var(--bi-background)"></span>Linen / Midnight<code>#DCD5C9 / #151925</code><small>Page</small></button>
-        <button data-role="surface" disabled><span class="sample" style="background:var(--bi-surface)"></span>Sheet<code>#E6DFD3 / #202638</code><small>Example records</small></button>
-        <button data-role="surface-alt" disabled><span class="sample" style="background:var(--bi-surface-alt)"></span>Scene<code>#CDC9C4 / #29354E</code><small>Illustration and contact</small></button>
-        <button data-role="text" disabled><span class="sample" style="background:var(--bi-text)"></span>Ink<code>#191E30 / #E8E4DC</code><small>Headings and body</small></button>
-        <button data-role="text-muted" disabled><span class="sample" style="background:var(--bi-text-muted)"></span>Pencil<code>#434656 / #C0C5D3</code><small>Supporting copy</small></button>
-        <button data-role="primary" disabled><span class="sample" style="background:var(--bi-primary)"></span>Slate<code>#0F172A / #E8E4DC</code><small>Logo</small></button>
-        <button data-role="accent" disabled><span class="sample" style="background:var(--bi-accent)"></span>Rust / Apricot<code>#913611 / #FFB67E</code><small>Logo and story progress</small></button>
-        <button data-role="on-accent" disabled><span class="sample" style="background:var(--bi-on-accent)"></span>On accent<code>#E6DFD3 / #151925</code><small>Selected text</small></button>
-        <button data-role="link" disabled><span class="sample" style="background:var(--bi-link)"></span>Cobalt<code>#1B4095 / #AAC7FF</code><small>Links and buttons</small></button>
-        <button data-role="on-link" disabled><span class="sample" style="background:var(--bi-on-link)"></span>On cobalt<code>#E6DFD3 / #151925</code><small>Button text</small></button>
-        <button data-role="focus" disabled><span class="sample" style="background:var(--bi-focus)"></span>Focus<code>#6724A3 / #E5BAFF</code><small>Keyboard outline</small></button>
-        <button data-role="border" disabled><span class="sample" style="background:var(--bi-border)"></span>Rule<code>#A39E99 / #515971</code><small>Dividers only</small></button>
-        <button data-role="success" disabled><span class="sample" style="background:var(--bi-success)"></span>Approved<code>#283C76 / #B6CAFF</code><small>Approved record</small></button>
-        <button data-role="warning" disabled><span class="sample" style="background:var(--bi-warning)"></span>Review<code>#724000 / #FFD08B</code><small>Pending review</small></button>
-        <button data-role="danger" disabled><span class="sample" style="background:var(--bi-danger)"></span>Revision<code>#922038 / #FFA7B0</code><small>Needs revision or error</small></button>
-        <button data-role="info" disabled><span class="sample" style="background:var(--bi-info)"></span>Demo<code>#1B4095 / #AAC7FF</code><small>Demo label</small></button>
+        <button data-role="background" disabled><span class="sample" style="background:var(--bi-background)"></span>Platform<code>#D9E1E3 / #16212B</code><small>Page</small></button>
+        <button data-role="surface" disabled><span class="sample" style="background:var(--bi-surface)"></span>Enamel<code>#E6ECEC / #202E3A</code><small>Notes and job markers</small></button>
+        <button data-role="surface-alt" disabled><span class="sample" style="background:var(--bi-surface-alt)"></span>Shade<code>#C9D4D8 / #2A3B49</code><small>Step numbers and hover</small></button>
+        <button data-role="text" disabled><span class="sample" style="background:var(--bi-text)"></span>Ink<code>#13203A / #E6ECEC</code><small>Headings, text and station rings</small></button>
+        <button data-role="text-muted" disabled><span class="sample" style="background:var(--bi-text-muted)"></span>Slate<code>#3A475F / #BCCAD2</code><small>Supporting text</small></button>
+        <button data-role="on-line" disabled><span class="sample" style="background:var(--bi-on-line)"></span>On a line<code>#EAF0F1 / #101A24</code><small>Text on any line color</small></button>
+        <button data-role="focus" disabled><span class="sample" style="background:var(--bi-focus)"></span>Focus<code>#13203A / #E6ECEC</code><small>Keyboard outline</small></button>
+        <button data-role="logistics" disabled><span class="sample" style="background:var(--bi-logistics)"></span>Logistics<code>#1C3FB7 / #93B4FF</code><small>Cobalt line</small></button>
+        <button data-role="medical-supplies" disabled><span class="sample" style="background:var(--bi-medical-supplies)"></span>Medical supplies<code>#0A5A43 / #66CFA6</code><small>Green line</small></button>
+        <button data-role="auto-repair" disabled><span class="sample" style="background:var(--bi-auto-repair)"></span>Auto repair<code>#B92E0E / #FFA07F</code><small>Red line</small></button>
+        <button data-role="construction" disabled><span class="sample" style="background:var(--bi-construction)"></span>Construction<code>#7A2A78 / #E3A8E1</code><small>Plum line</small></button>
       </div>
-      <p><a href="../tokens/field-notes.css">Screen colors</a> · <a href="../DESIGN.md">Contrast ratios</a> · <a href="../assets/logo/paper-calibration-board.svg">Print samples</a></p>
+      <p><a href="../tokens/through-line.css">Screen colors</a> · <a href="../DESIGN.md">Contrast ratios</a> · <a href="../assets/logo/paper-calibration-board.svg">Print samples</a></p>
     </section>
     <section id="mark">
       <h2>Leave the channels open</h2>
@@ -118,70 +115,35 @@
       <h2>Help readers follow one decision</h2>
       <div class="pair">
         <div>
-          <h3>Bricolage Grotesque</h3>
-          <p>Start with a question an owner might ask. Set the opening words in extra bold. Use regular for the story and semibold for links and controls.</p>
-          <p>Keep step numbers the same width as people move through the story.</p>
-          <p class="figures">01 / 04 &nbsp; 02 / 04 &nbsp; 03 / 04 &nbsp; 04 / 04</p>
-          <h3 class="editorial">Newsreader Italic</h3>
-          <p>Give the closing phrase its own line. In this example, “shipment cost?” tells the reader which figure to look for. Carry the italic into section headings.</p>
+          <h3>Sofia Sans</h3>
+          <p>One family sets the whole site. Use weight 900 for questions and section titles, 800 for buttons and labels, 400 for reading.</p>
+          <p>Start with a question an owner might ask. Put the closing phrase on its own line, so “shipment cost?” tells the reader which figure to look for.</p>
+          <p>Numbers keep the same width, so totals line up.</p>
+          <p class="figures">1,204.50<br>9,870.00</p>
           <p>Write “I” for what you built and “you” for what the reader can do. Keep each step to one or two sentences.</p>
         </div>
-        <article class="sheet">
+        <div>
           <h2 class="question">What did that <em>shipment cost?</em></h2>
           <h3>Do the receipts add up?</h3>
           <p>Finance checks the receipts against the advance. If the totals differ, the team looks for the expense that explains the gap.</p>
-          <code>Example record · Expense reconciliation</code>
-          <p style="color:var(--bi-warning)">Pending review</p>
-          <a href="https://delegateops.business/#story-logistics-3">Check the expense record</a>
-        </article>
+          <article class="record">
+            <code>Example record · Pending review</code>
+            <h3>Expense reconciliation</h3>
+            <p><a href="https://delegateops.business/#story-logistics-3">Check the expense record</a></p>
+          </article>
+        </div>
       </div>
     </section>
     <section id="motion">
-      <h2>Show what changed</h2>
-      <h3>How the logo moves</h3>
-      <p>Keep the name still. Bring in the bars from top to bottom, then settle the approval block beside the middle bar. The gaps stay open throughout.</p>
-      <p>In the <a href="https://delegateops.business/#practice">About section</a>, scroll back a little to see how the pieces travel. With motion off, the complete mark stays in place.</p>
-      <h3>How the story moves</h3>
-      <p>At Approval the gate opens and the truck moves. At Receipts a slip appears on the container. A line beside the step number points to the current decision.</p>
-      <p>Let the heading settle first, then the paragraph and its link. Keep the words visible throughout. Readers can turn motion off and still follow every step.</p>
-      <div class="pair">
-        <article class="sheet">
-          <h3>Budget</h3>
-          <svg width="100%" viewBox="0 0 336 146" fill="none" stroke="var(--bi-text)" stroke-width="2" aria-hidden="true">
-            <path d="M10 115h316" />
-            <g transform="translate(19 0)">
-              <path d="M5 20h153v79H5Z" fill="var(--bi-link)"/>
-              <path d="M161 98V48h40l22 31v19Z" fill="var(--bi-accent)"/>
-              <path d="M169 56h28l12 18h-40ZM20 37h76v43H20Z" fill="var(--bi-surface)"/>
-              <path d="M27 46h27m-27 7h16m-16 13h27" />
-              <path d="M61 44h28v28H61Z" fill="var(--bi-accent)"/>
-              <g fill="var(--bi-surface)">
-                <circle cx="29" cy="102" r="13"/><circle cx="61" cy="102" r="13"/><circle cx="186" cy="102" r="13"/>
-              </g>
-            </g>
-          </svg>
-          <p>The coordinator estimates port fees and transport costs.</p>
-        </article>
-        <article class="sheet">
-          <h3>Approval</h3>
-          <svg width="100%" viewBox="0 0 336 146" fill="none" stroke="var(--bi-text)" stroke-width="2" aria-hidden="true">
-            <path d="M10 115h316" />
-            <g transform="translate(69 0)">
-              <path d="M5 20h153v79H5Z" fill="var(--bi-accent)"/>
-              <path d="M161 98V48h40l22 31v19Z" fill="var(--bi-accent)"/>
-              <path d="M169 56h28l12 18h-40ZM20 37h76v43H20Z" fill="var(--bi-surface)"/>
-              <path d="M27 46h27m-27 7h16m-16 13h27" />
-              <path d="M61 44h28v28H61Z" fill="var(--bi-accent)"/>
-              <path d="m66 57 7 7 11-13" stroke="var(--bi-on-accent)" stroke-width="4"/>
-              <g fill="var(--bi-surface)">
-                <circle cx="29" cy="102" r="13"/><circle cx="61" cy="102" r="13"/><circle cx="186" cy="102" r="13"/>
-              </g>
-            </g>
-          </svg>
-          <p>The manager approves the request. Finance records the cash release.</p>
-        </article>
-      </div>
-      <p>Keep type still as the scenery moves. When readers switch motion off, show the next state immediately. Always respect the device’s reduced-motion setting.</p>
+      <h2>The line does the moving</h2>
+      <span class="line" aria-hidden="true"></span>
+      <h3>In a story</h3>
+      <p>The line pulls in from the left and its four stops open. A round marker holds the truck, the medical bag, the car or the crane beside the step you’re reading. Choose another industry and the route slides to that column while the page changes color.</p>
+      <h3>As you scroll</h3>
+      <p>The large step number moves slowest, the record moves a little faster and the text keeps the page’s own speed. Project bands pull in from the left. Text stays visible the whole time.</p>
+      <h3>In the logo</h3>
+      <p>Keep the name still. In the <a href="https://delegateops.business/#practice">About section</a> the five pieces settle into the original mark and the gaps stay open.</p>
+      <p>With motion off, every line, record and mark sits in its final place. Always follow the device’s reduced motion setting.</p>
       <a href="https://delegateops.business/#overview">Try the shipment story</a>
     </section>
     <section id="use">

@@ -1,6 +1,6 @@
 # Maintaining the Delegate Ops website
 
-The site uses Astro and TypeScript. Cloudflare serves the built pages and runs the Worker that verifies contact requests. The repository includes the website, illustrations and brand assets. Each demo runs separately.
+The site uses Astro and TypeScript. Cloudflare serves the built pages and runs the Worker that verifies contact requests. The repository includes the website and brand assets. Each demo runs separately.
 
 ## Run a local copy
 
@@ -48,15 +48,15 @@ Before publishing, read the [writing guide](brand-guidelines.md#writing-for-a-qu
 1. Read only the opening question and step headings. The last step should answer the question and link to the project.
 2. Read the full story aloud. Keep one decision per step. Check that the record names the right person and that the next passage answers the question on the link.
 
-Keep each chapter’s stage, owner, decision and record together. Keep the IDs stable. For example, [the third logistics step](https://delegateops.business/#story-logistics-3) opens the expense record. Readers can change steps with the record open or press Escape to return to the illustration.
+Keep each chapter’s stage, owner, decision and record together. Keep the IDs stable. For example, [the third logistics step](https://delegateops.business/#story-logistics-3) opens the expense record.
 
-[HeroApprovalLedger.astro](../src/components/HeroApprovalLedger.astro) renders four passages for each industry. The question links point to `#passage-…` while the drawing is visible. Opening a sample switches them to `#story-…`. Closing it restores the passage address.
+[HeroApprovalLedger.astro](../src/components/HeroApprovalLedger.astro) renders four steps for each industry, with the record beside each one. Links between steps point to `#passage-…`. **Copy link** and the record list in Projects point to `#story-…`. Both open the right line and scroll to the step.
 
-When the reader scrolls with a record open, the drawing and current step follow the page. After [scrollend](https://developer.mozilla.org/en-US/docs/Web/API/Document/scrollend_event), the address follows the visible record. Older browsers use a 150 ms pause. [replaceState](https://developer.mozilla.org/en-US/docs/Web/API/History/replaceState) updates the current entry so Back skips intermediate scroll positions. Leave explicit links to other sections alone.
+An [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) watches the middle of the screen and marks the step there. The page runs no script on scroll.
 
-If you reorder sections, update [HeaderLedger.astro](../src/components/HeaderLedger.astro) and the [next section links](../src/components/NextSection.astro) in page order. The header ends with About. The scroll tracker still measures Contact so it can clear the About underline when readers reach the inquiry options.
+If you reorder sections, update [HeaderLedger.astro](../src/components/HeaderLedger.astro) and the [next section links](../src/components/NextSection.astro) in page order. The header ends with About. The observer also watches Contact so it can clear the current link when readers reach the inquiry options.
 
-Without JavaScript all four stories appear in full, with each example below its explanation. The same example supplies the interactive preview.
+Without JavaScript all four stories appear in full, one line after another.
 
 ## Keep search results and the text version in sync
 
@@ -91,17 +91,17 @@ An accepted request confirms receipt. Each engine decides when to crawl and inde
 | --- | --- |
 | Reorder sections | [index.astro](../src/pages/index.astro) |
 | Change metadata, the font preload or theme selection | [BaseLayout.astro](../src/layouts/BaseLayout.astro) and [HeaderLedger.astro](../src/components/HeaderLedger.astro) |
-| Replace a typeface | Check the [font sources and licenses](../assets/fonts/) and edit [faces.css](../assets/fonts/faces.css) and [type tokens](../tokens/tokens.css). |
-| Move the emphasis in a story question | In [ledger-content.ts](../src/data/ledger-content.ts), put the opening words first and the italic phrase second. The Markdown page joins them with a space. |
-| Adjust the responsive layout | [ledger.css](../src/styles/ledger.css) |
-| Set website and brand bible colors | [field-notes.css](../tokens/field-notes.css) |
-| Change the drawings for each step | [StoryIllustration.astro](../src/components/StoryIllustration.astro) |
-| Update the small project drawings | [ProjectMark.astro](../src/components/ProjectMark.astro) |
-| Change the port shown below Contact and on the [404 page](../src/pages/404.astro) | [Harbor.astro](../src/components/Harbor.astro) |
+| Replace a typeface | Check the [font sources and licenses](../assets/fonts/) and edit [faces.css](../assets/fonts/faces.css) and `--font-sans` in [through-line.css](../tokens/through-line.css). |
+| Move the line break in a story question | In [ledger-content.ts](../src/data/ledger-content.ts), put the opening words first and the closing phrase second. The Markdown page joins them with a space. |
+| Adjust the layout | [site.css](../src/styles/site.css) |
+| Change an animation | [motion.css](../src/styles/motion.css) |
+| Set website and brand bible colors | [through-line.css](../tokens/through-line.css) |
+| Change the industry signs | [Pictogram.astro](../src/components/Pictogram.astro) |
+| Change the line in Contact | [PracticeAndInquiry.astro](../src/components/PracticeAndInquiry.astro) |
 
-[HeroApprovalLedger.astro](../src/components/HeroApprovalLedger.astro) measures section and chapter positions when the layout changes. During a scroll it compares the current position with those measurements. After changing the layout, expand a project, resize the window and try the route links again. Check that the picture matches the step you’re reading.
+The position of the line comes from a few custom properties at the top of [site.css](../src/styles/site.css). `--lines` keeps the last line clear of the page arrow. `--cx` is the distance from the right edge to the middle of the selected line, `--wide` is its width and `--pitch` is the space between lines. The bend is one SVG path that scales with `--wide`.
 
-The final position of a truck, lift or crane comes from `data-step` in the layout stylesheet. [motion.css](../src/styles/motion.css) handles transitions and scroll effects. Browsers without [view timelines](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-timeline) move the scenery at each stop. Motion off keeps it still.
+[motion.css](../src/styles/motion.css) only adds movement. Keep the finished position of every element in `site.css` so the page reads the same with motion off or without support for [view timelines](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/view-timeline).
 
 Edit the [source logos](../assets/logo/) and check the [design rules](../DESIGN.md). Astro loads [sync-assets.mjs](../scripts/sync-assets.mjs) when it reads the project configuration. The script copies the public artwork and produces two transparent mastheads and a browser tab icon with light and dark colors. Run `npm run sync:assets` to refresh them separately.
 
@@ -111,29 +111,29 @@ Edit the [source logos](../assets/logo/) and check the [design rules](../DESIGN.
 
 Open [brand-bible.html](brand-bible.html) from your checkout to check the fonts and colors. When the opening story changes, refresh the [light](homepage.jpg) and [dark](homepage-dark.jpg) README screenshots at 1440 × 836.
 
-For the [gallery](gallery.md), capture each story and section in a desktop browser and a phone viewport. Turn on reduced motion, wait for the fonts to load and keep the email address hidden. Save the screenshots under `docs/` so they stay out of the website build.
+For the [gallery](gallery.md), capture each story and section in a desktop browser and a phone viewport. Turn on reduced motion, wait for the font to load and keep the email address hidden. Save the screenshots under `docs/` so they stay out of the website build.
 
-Use the same [share image](../public/social/delegate-ops.png) for the website and GitHub. Publish it in both places.
+Use the same [share image](../public/social/delegate-ops.png) for the website and GitHub. To change it, edit [share-card.html](share-card.html) and take a screenshot at 1280 × 640. Publish it in both places.
 
 - **Website** — Check the image URL, dimensions and description in [BaseLayout.astro](../src/layouts/BaseLayout.astro). After the site builds, open the [published image](https://delegateops.business/social/delegate-ops.png) and check the page’s [Open Graph tags](https://ogp.me/).
 - **GitHub** — Open the repository’s **Settings**, find **Social preview** and choose **Edit** to upload the PNG. A push alone won’t replace it. [GitHub recommends 1280 × 640 pixels](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/customizing-your-repositorys-social-media-preview) and requires a file under 1 MB.
 
 ## Check the reading paths
 
-Try the following checks with a keyboard and on a narrow screen. Scroll slowly, then reverse direction. Watch how each chapter enters the screen. The heading moves a little, the paragraph a little more and the question link the most. All three should settle near the bottom of the screen. Tab to the question and check that it stays in place.
+Try the following checks with a keyboard and on a narrow screen.
 
-1. Scroll from Budget to Approval. The gate should lift and the truck should move. Look for a check on Budget and an outline around Approval. Go back to Budget. The check should disappear. Try **Who approves it?**.
-2. Open Shipment budget and scroll to Approval. Choose **Copy link** and paste it into a fresh tab. The address should end in `#story-logistics-2` and open Cash release with the manager’s role and the Approved status. Block clipboard access and try again. **Use address bar** should appear and the address should point to the same record. Press Escape, choose Billing and follow **View project**. Return through Expense reconciliation. Check Back and Forward.
-3. Focus the home link and check that the bars move while the name stays still. Scroll to About and check that the pieces settle into the original mark. Switch motion off and reload. The browser saves your choice under `do-motion` when local storage is available. Scroll down to Contact and check that the ship stays still.
-4. With system reduced motion enabled, check that the switch disappears. The full story and project links should still work.
-5. On a phone, check that all five section links appear below the logo and theme selector. Follow Services, Process and About. Choose **Tell me about your project**. At Contact the underline should disappear. Scroll back to About and check that it returns. Repeat with the keyboard and check that focused links stay visible.
-6. At 812 × 375, open [Stock hold](https://delegateops.business/#story-medical-supplies-3). Check that the record sits beside the third step. Advance to Dispatch and reload. The delivery record should still be open.
-7. At 320 × 560, open [Expense reconciliation](https://delegateops.business/#story-logistics-3). Check the record above the passage. At 320 × 480 it should appear inside the passage instead.
-8. Tab to the Color theme selector. Choose Dark, reload and check that Projects stays dark. Repeat for Light. Choose Use device theme and check that changing the system appearance updates the page.
-9. Check every demo in Projects and About. Each pair of links should describe the same task and open the same site. Check the disclosure before each project link.
-10. Open and close a project three times. Reverse direction halfway through a transition. Repeat with **Expand all projects**, both Process panels and **View record**. The plus should turn into a minus on every opening and return on closing. Try Enter and Space, then switch motion off and check that the state changes immediately.
-11. On desktop and mobile, press the arrow in the lower right. Watch that corner throughout the scroll. The same button should stay visible, point up at the bottom and change its accessible name from **Scroll to bottom** to **Back to top**. Press the same spot to return to the top. Repeat with motion off and by scrolling by hand.
-12. Tab to **Skip to footer** and press Enter. Tab once to focus **Back to top**. Press Enter to return to the top, then Space to go back down without tabbing again. Check that the button keeps focus through both trips. With JavaScript disabled, check the footer’s **Back to top** link.
+1. Scroll from Budget to Approval. The marker should stay beside the text, Approval’s ring should fill, then change to a tick as it rises past the marker. Scroll back and check that both changes reverse. Try **Who approves it?**.
+2. Choose each industry sign. The line should draw itself to its own column, and the buttons, header link and Process section should take its color. Check Back and Forward.
+3. In Cash release, choose **Copy link** and paste it into a fresh tab. The address should end in `#story-logistics-2` and open that record. Block clipboard access and try again. **Use address bar** should appear and the address should point to the same record.
+4. Open Medical supplies under Projects and choose **Stock hold**. The page should switch to the green line at the third stop.
+5. Open and close a project three times and reverse halfway through. The plus should turn into a minus on every opening. Repeat with **Expand all projects** and **How I maintain the system**. Try Enter and Space. On a wide screen, check that the remaining lines pass an open project on the right.
+6. Switch **Motion** off. Every line, record and mark should sit in its final place. Reload and check that the choice holds. With system reduced motion on, the switch should disappear.
+7. On a phone, check that the five section links stay at the top while the logo scrolls away. Follow About, then **Tell me about your project**. At Contact no link should be marked. Scroll back and check that About is marked again.
+8. At 320 × 560, go through all four stories. The stop names should alternate above and below the line without touching. At 1060 pixels wide, the question should stay clear of the industry signs.
+9. Tab to the Color theme selector. Choose Dark, reload and check that the page stays dark. Repeat for Light. Choose Use device theme and check that changing the system appearance updates the page.
+10. Check every demo in Projects and About. Each pair of links should describe the same task and open the same site. Check the disclosure before each project link.
+11. Press the arrow in the lower right. The same button should stay in place, point up at the bottom and change its accessible name from **Scroll to bottom** to **Back to top**. Press Enter to return to the top, then Space to go back down without tabbing again.
+12. Turn JavaScript off. All four stories should appear in full and the footer should offer **Back to top**.
 
 Check [W3C’s sticky content example](https://www.w3.org/WAI/WCAG22/Techniques/failures/F110.html) when changing the header or arrow. Follow the [W3C focus and target guidance](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/) and [GOV.UK guidance on optional details](https://design-system.service.gov.uk/components/details/). Use [Core Web Vitals](https://web.dev/articles/vitals) to assess loading, responsiveness and layout stability on the deployed site.
 
@@ -141,7 +141,7 @@ Check [W3C’s sticky content example](https://www.w3.org/WAI/WCAG22/Techniques/
 
 Each project in [ledger-content.ts](../src/data/ledger-content.ts) has a short `demoAction`. The site shows it only when the project also has a `demo` with a verified URL and status label. Medical supplies, Auto repair and Construction already have suggested actions. Check the wording against the working demo before adding its URL.
 
-Use a verb and a task. Leave out client and company names. Update the project disclosure and the expected links in [field-notes.test.ts](../tests/field-notes.test.ts) and [rendering.test.ts](../tests/rendering.test.ts). Confirm that each link works with the keyboard and fits at 320 px.
+Use a verb and a task. Leave out client and company names. Update the project disclosure and the expected links in [stories.test.ts](../tests/stories.test.ts) and [rendering.test.ts](../tests/rendering.test.ts). Confirm that each link works with the keyboard and fits at 320 px.
 
 ## Check Cloudflare Web Analytics
 
@@ -181,6 +181,8 @@ In the Worker’s Variables and Secrets settings, set the following values.
 
 ## What stays local
 
-Git ignores build output, generated logo copies, local environment files, coverage reports, Playwright results and saved browser sessions. It also ignores Serena workspace files, Impeccable previews and generated AntiSlop audit reports.
+Git ignores build output, generated logo copies, local environment files, coverage reports, Playwright results and saved browser sessions. It also ignores Serena workspace files, Impeccable previews and the output of design review tools.
+
+Retired files move to `not-needed-now-2027/`, which Git ignores too. It holds the previous design, its screenshots and old review reports. Delete it when nobody needs them.
 
 Keep the [project instructions](../AGENTS.md), design notes, published screenshots, original logos, lockfile and `.dev.vars.example` under version control.
