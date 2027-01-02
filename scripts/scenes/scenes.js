@@ -148,6 +148,10 @@ export const small = {
     for (const a of [-.25, .25]) K.beam(g, [5.6 + a, 22.3, -3.2], [5.6 + a * .6, 17.2, -3.2], .07, C.ink); K.box(g, 5.3, 16.6, -3.5, .6, .7, .6, C.slate); for (const a of [[-2.2, -.8], [2.2, -.8], [-2.2, .8], [2.2, .8]]) K.beam(g, [5.6, 16.6, -3.2], [5.6 + a[0], 14.2, -3.2 + a[1]], .07, C.ink);
     for (let i = 0; i < 3; i++) K.box(g, 2.6, 13.1 + i * .38, -4.2, 6, .32, 2, C.green);
     K.crate(g, 14.6, 0, -4, C.mid); K.crate(g, 14.6, 1.16, -4, C.white); K.crate(g, 14.6, 0, -2.2, C.pale); K.person(g, 1, 6, C.green); K.person(g, 2.3, 6.4, C.ink); } },
+  // The finished jobs beside the contact form, closer than in their scenes.
+  truck: { view: view(21, [0, 1.8, 0]), build: g => { g.scale.x = -1; K.truck(g, -8, -1.2, 0, C.green); } },
+  forklift: { view: view(7, [0, 1, 0]), build: g => K.forklift(g, -1.6, -.7, C.green) },
+  car: { view: view(7.5, [0, .8, 0]), build: g => K.car(g, -2.2, -.9, C.green) },
   // The three parts of a project.
   mapping: { view: view(15, [0, 1.4, 0]), build: g => { K.board(g, -3.4, .8, -1.6, 3.6, 3.2, ["Request", "Approval", "Payment"]); K.person(g, .7, -1, C.green); K.person(g, -2.4, 1.6, C.ink); K.person(g, -.9, 2, C.slate); K.person(g, .6, 2.1, C.ink); K.box(g, 2.4, .7, -.6, 2, .09, 1.1, C.mid); for (const a of [2.42, 4.28]) K.box(g, a, 0, -.55, .1, .7, 1, C.slate); for (let i = 0; i < 4; i++) K.box(g, 2.6 + i * .42, .8 + i * .005, -.3 + (i % 2) * .15, .36, .02, .5, C.white); } },
   trying: { view: view(15, [.2, 1.4, 0]), build: g => { K.desk(g, -3.6, -.6, C.ink, true); K.person(g, -4.2, 1.6, C.green); K.screen(g, .4, .25, -1.4, 3.1, 3.4, { title: "Test request", rows: [["Receipt", "Missing"], ["Result", "Rejected"]], tone: "#0f172a" }); K.person(g, .2, 1.3, C.slate); K.person(g, 1.7, 1.8, C.ink); } },

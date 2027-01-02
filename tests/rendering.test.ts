@@ -136,7 +136,7 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(md).not.toMatch(/mailto:|@|\/api\/|<script/i);
   });
 
-  it("provides a persistent scroll button and native footer links without changing the story links", () => {
+  it("keeps one scroll button as the only way back to the top", () => {
     const html = read("index.html").toString();
     const nav = html.split('id="page-links"')[1].split("</nav>")[0];
     const header = html.split('<header class="page-head"')[1].split("</header>")[0];
@@ -156,7 +156,7 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(header).not.toMatch(/<a\b[^>]*>\s*Contact\s*<\/a>/i);
     const footer = html.split('<footer id="bottom"')[1].split("</footer>")[0];
     expect(footer).toContain('tabindex="-1"');
-    expect(footer).toContain('<a href="#top">Back to top</a>');
+    expect(footer).not.toContain("<a");
     expect(footer).not.toContain('id="page-end"');
   });
 

@@ -6,18 +6,18 @@ The first view needs six files. They are the HTML, one font, one masthead, the t
 
 | First view | Page and font | Pictures | Total |
 | --- | ---: | ---: | ---: |
-| Phone with a sharp screen | 49,362 bytes | 117,158 bytes | 166,520 bytes |
-| Desktop | 50,429 bytes | 53,323 bytes | 103,752 bytes |
-| Desktop with a sharp screen | 50,429 bytes | 117,158 bytes | 167,587 bytes |
+| Phone with a sharp screen | 49,473 bytes | 117,158 bytes | 166,631 bytes |
+| Desktop | 50,540 bytes | 53,323 bytes | 103,863 bytes |
+| Desktop with a sharp screen | 50,540 bytes | 117,158 bytes | 167,698 bytes |
 
 The totals count gzipped HTML, the masthead and the tab icon, plus the font and pictures as served. They exclude response headers and the [analytics script Cloudflare adds in production](maintenance.md#check-cloudflare-web-analytics). The previous design sent 46,869 bytes to a desktop. The pictures account for most of the difference.
 
-Each model comes in three sizes. The browser picks one for the first view, then swaps in the 4,320-pixel file when the story starts and the camera moves closer. A visitor who scrolls the whole page on a sharp screen downloads about 654 KiB of pictures. Each picture has a day and a night version, and the browser fetches only the one on show.
+Each model comes in three sizes. The browser picks one for the first view, then swaps in the 4,320-pixel file when the story starts and the camera moves closer. A visitor who scrolls the whole page on a sharp screen downloads about 741 KiB of pictures. Each picture has a day and a night version, and the browser fetches only the one on show.
 
 | File | Size |
 | --- | ---: |
-| HTML before compression | 109,850 bytes |
-| HTML with gzip | 25,912 bytes |
+| HTML before compression | 109,912 bytes |
+| HTML with gzip | 26,023 bytes |
 | [Sofia Sans](../assets/fonts/) | 21,424 bytes |
 | Largest picture, the port by day at 4,320 pixels | 179,970 bytes |
 | [Full Markdown edition](https://delegateops.business/index.md) before compression | 15,148 bytes |
@@ -31,7 +31,7 @@ LinkedIn’s mark loads as the reader nears Contact. Turnstile loads when a read
 - An [IntersectionObserver](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) finds the step being read. The story then gets a new step number and the camera transition runs once.
 - One passive scroll listener turns the page arrow near the end of the page. It reads the scroll position and the page height.
 - [CSS view timelines](https://developer.chrome.com/docs/css-ui/scroll-driven-animations) move the project pictures and the models beside the services.
-- Every picture has a fixed size before it loads. A Chromium check scrolled the whole page with motion on and recorded a layout shift of 0.0001 at 1440 × 900 and 0.0007 at 390 × 844.
+- Every picture has a fixed size before it loads. A Chromium check scrolled the whole page with motion on and recorded no layout shift at 1440 × 900 or 390 × 844.
 - Opening a panel does change its height. It takes 350 ms in browsers that can [interpolate the size](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/interpolate-size) and happens at once in others.
 
 These are local build checks. They don’t predict loading time on a real phone or network. Use Web Analytics for that.

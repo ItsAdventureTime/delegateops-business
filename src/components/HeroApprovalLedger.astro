@@ -8,8 +8,8 @@ import Scene from "./Scene.astro";
 
 // Where the camera rests and how far the job has travelled at each step.
 function route(id: string) {
-  const { looks, stops, pins } = places[id];
-  return looks.map(([x, y, zoom], i) => `--x${i + 1}:${x};--y${i + 1}:${y};--z${i + 1}:${zoom};--r${i + 1}:${stops[i][0]};--d${i + 1}:${stops[i][1]};--px${i + 1}:${pins[i][0]};--py${i + 1}:${pins[i][1]}`).join(";");
+  const { job, looks, stops, pins } = places[id];
+  return `--x0:${+(job[0] + job[2] / 2).toFixed(4)};` + looks.map(([x, y, zoom], i) => `--x${i + 1}:${x};--y${i + 1}:${y};--z${i + 1}:${zoom};--r${i + 1}:${stops[i][0]};--d${i + 1}:${stops[i][1]};--px${i + 1}:${pins[i][0]};--py${i + 1}:${pins[i][1]}`).join(";");
 }
 const views: Record<string, string> = {
   logistics: "Scale model of a port with cranes, a container ship and an office. A green truck carries the shipment.",
@@ -253,19 +253,26 @@ const views: Record<string, string> = {
   }, { rootMargin: "-40% 0px -60% 0px" });
   sections.forEach(section => place.observe(section));
 
-  // The button always shows one of its two arrows. Position decides which, so it
-  // also turns when a browser bar or an overscroll keeps the footer out of view.
+  // The button points down until the end of the page, then up until the visitor is
+  // back at the top. Scrolling a little way up must not turn it down again.
   const pageEnd = document.querySelector<HTMLButtonElement>("#page-end")!;
   let queued = false;
+  let up = false;
   function turn() {
     queued = false;
-    const end = root.scrollHeight - innerHeight - scrollY < Math.min(240, innerHeight / 3);
-    if (end !== atEnd || pageEnd.hidden) {
+    const near = Math.min(240, innerHeight / 3);
+    const end = root.scrollHeight - innerHeight - scrollY < near;
+    const next = end || (up && scrollY >= near);
+    if (end !== atEnd) {
       atEnd = end;
-      pageEnd.setAttribute("aria-label", end ? "Back to top" : "Scroll to bottom");
-      pageEnd.toggleAttribute("data-up", end);
-      pageEnd.hidden = false;
       markSection();
+    }
+    if (next !== up || pageEnd.hidden) {
+      up = next;
+      pageEnd.title = up ? "Back to top" : "Scroll to bottom";
+      pageEnd.setAttribute("aria-label", pageEnd.title);
+      pageEnd.toggleAttribute("data-up", up);
+      pageEnd.hidden = false;
     }
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(turn); } };
@@ -273,7 +280,7 @@ const views: Record<string, string> = {
   addEventListener("resize", queue);
   new ResizeObserver(queue).observe(document.body);
   turn();
-  pageEnd.addEventListener("click", () => scrollTo({ top: atEnd ? 0 : root.scrollHeight }));
+  pageEnd.addEventListener("click", () => scrollTo({ top: up ? 0 : root.scrollHeight }));
 
   follow(location.hash, true);
 </script>

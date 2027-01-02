@@ -35,7 +35,7 @@ const screens: Record<string, [alt: string, width: number, height: number]> = {
 </section>
 <section id="inquire" class="contact">
   <div class="arrivals" aria-hidden="true">
-    {["auto-repair", "logistics", "medical-supplies"].map(id => <Model name={id + "-job"} class={id} />)}
+    {["car", "truck", "forklift"].map(id => <Model name={id} class={id} />)}
   </div>
   <div class="contact-intro">
     <h2>What’s slowing you down?</h2>

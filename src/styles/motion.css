@@ -46,7 +46,7 @@
       /* Three finished jobs drive up to the question. */
       & .contact { view-timeline: --contact; }
       & .arrivals .model { animation: pull-up 1ms cubic-bezier(.2, .7, .3, 1) both; animation-timeline: --contact; animation-range: entry 0% cover 48%; }
-      & .arrivals .auto-repair { animation-range: entry 0% cover 40%; }
+      & .arrivals .car { animation-range: entry 0% cover 40%; }
 
       /* The mark comes together from its five original pieces. */
       & .founder { view-timeline: --founder; }

@@ -31,7 +31,7 @@ for (const file of (await readdir(from)).filter(name => name.endsWith(".png")).s
     const { data, raw } = await fadeFloor(join(from, file), floors[name.slice(id.length + 1)]);
     for (const w of [1440, 2880, 4320]) await sharp(data, { raw }).resize(w).avif({ quality: 62, effort: 3 }).toFile(join(to, `${name}-${w}.avif`));
   } else {
-    const w = id.endsWith("-job") ? width : Math.min(width, id.startsWith("project-") ? 1600 : 1000);
+    const w = id.endsWith("-job") ? width : Math.min(width, id.startsWith("project-") ? 1600 : 1400);
     // The faintest rim of a shadow would show as the edge of a box.
     await image.linear([1, 1, 1, 255 / 243], [0, 0, 0, -12]).resize(w).avif({ quality: 64, effort: 4 }).toFile(join(to, name + ".avif"));
     sizes[id] = [w, Math.round(height * w / width)];
