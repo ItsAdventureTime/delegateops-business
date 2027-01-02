@@ -44,6 +44,7 @@ const glimpses: Record<string, number> = { logistics: 1, "medical-supplies": 3, 
             {item.demo && (
               <a class="button" href={item.demo.url}>{item.demoAction}</a>
             )}
+            {"page" in item && <a class="case-link" href={`/projects/${item.id}/`}>Read the full {item.name.toLowerCase()} project</a>}
           </div>
           <div>
             {"chapters" in item && <WorkflowSpecimen project={item} />}

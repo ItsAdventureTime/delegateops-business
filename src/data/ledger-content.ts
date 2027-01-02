@@ -26,11 +26,18 @@ export interface Project {
   disclosure: string;
   demoAction: string;
   demo?: { label: string; url: string };
+  /** The project's own page, for search results and links. */
+  page: { heading: string; description: string; picture: string };
 }
 
 export const commercialSystems: Project[] = [
   {
     id: "logistics",
+    page: {
+      heading: "Shipment cost app for a logistics company",
+      description: "How I built an app that keeps each trip’s budget, approval, receipts and unpaid balance on one record. Follow a sample shipment in the live demo.",
+      picture: "Scale model of a crane that lifts a green container above a truck.",
+    },
     name: "Logistics",
     industry: "Logistics",
     demoAction: "Follow a sample shipment",
@@ -101,6 +108,11 @@ export const commercialSystems: Project[] = [
   },
   {
     id: "medical-supplies",
+    page: {
+      heading: "Lot and expiry tracking for a medical supplier",
+      description: "How I built an app that traces a clinic’s delivery back to its lot, inspection and supplier. Find stock that expires soon in the live demo.",
+      picture: "Scale model of warehouse shelves, a forklift with a green box and a dispatch desk.",
+    },
     name: "Medical supplies",
     industry: "Medical supplies",
     demoAction: "Find stock that expires soon",
@@ -170,6 +182,11 @@ export const commercialSystems: Project[] = [
   },
   {
     id: "auto-repair",
+    page: {
+      heading: "Repair approval app for an auto shop",
+      description: "How I built an app that shows who approved an extra car repair, when they agreed and what it cost. Review a repair estimate in the live demo.",
+      picture: "Scale model of a green car on a lift beside two people and a tool chest.",
+    },
     name: "Auto repair",
     industry: "Auto repair",
     demoAction: "Review a repair estimate",
@@ -239,6 +256,11 @@ export const commercialSystems: Project[] = [
   },
   {
     id: "construction",
+    page: {
+      heading: "Progress billing app for a construction company",
+      description: "How I built an app that compares finished work with the budget and shows what the client owes now. Follow the sample records for one project.",
+      picture: "Scale model of a crane that lowers green beams onto an unfinished building.",
+    },
     name: "Construction",
     industry: "Construction",
     demoAction: "Check a project budget",

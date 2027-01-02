@@ -62,21 +62,38 @@ Without JavaScript all four stories appear in full, one after another. The decis
 
 ## Keep search results and the text version in sync
 
-The [sitemap](../public/sitemap.xml) lists the homepage once. The story links jump to sections of that page. Add another URL only when it leads to a separate public page that should appear in search results.
+Astro builds the [sitemap](../src/pages/sitemap.xml.ts). It lists the homepage and one page for each commercial project. Iron District stays on the homepage because its text is too short for a page of its own. Google advises against [adding pages just to match more searches](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), so add one only when it gives readers something to use.
+
+A [project page](../src/pages/projects/%5Bid%5D.astro) shows the project’s four sample records together. Its heading, search description and picture description are under `page` in [ledger-content.ts](../src/data/ledger-content.ts). Keep the description under 160 characters. When you add a commercial project, add its two `Link` rules to [_headers](../public/_headers).
 
 Astro builds [the full text](https://delegateops.business/index.md) and [individual project files](../src/pages/markdown/%5Bid%5D.md.ts) from the same [project records](../src/data/ledger-content.ts). Edit the [shared template](../src/lib/project-markdown.ts) to change how both editions present a project. The [full edition](../src/pages/index.md.ts) also includes [services and company details](../src/data/site-content.ts). Keep the demo limits next to the links. Send inquiries to the contact section so the email address stays behind Turnstile.
 
-The [agent index](../src/pages/llms.txt.ts) follows the [llms.txt proposal](https://llmstxt.org/). Astro generates the index and all six Markdown files at build time. The homepage advertises `/index.md` in its HTML head and HTTP `Link` header. Keep the visitor navigation and footer free of Markdown links.
+The [agent index](../src/pages/llms.txt.ts) follows the [llms.txt proposal](https://llmstxt.org/). Astro generates the index and all six Markdown files at build time. Each page names its Markdown version in the HTML head and the HTTP `Link` header. Keep the visitor navigation and footer free of Markdown links.
 
-After a release, follow a link from [llms.txt](https://delegateops.business/llms.txt). Check for a `200` response, a `text/markdown` content type and a canonical link to the homepage. Use the explicit Markdown URLs. A request for the homepage can return HTML even with `Accept: text/markdown`.
+### Send Markdown to agents
+
+Cloudflare’s [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/) converts pages on its paid plans. This site gets the same result from [its own Worker](../src/worker.ts). When a request for the homepage or a project page names `text/markdown`, the Worker sends the matching Markdown file from the same address. Browsers don’t name that type, so they get the normal page. [negotiate.ts](../src/lib/negotiate.ts) holds the rule.
+
+Requests for those five pages now run the Worker and [count toward its daily limit](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/). On the free plan, requests above the limit get a `429` error. Pictures, fonts and the Markdown files still load without the Worker. If traffic gets close to the limit, remove `/` and `/projects/*` from `runWorkerFirst` in [cloudflare.config.ts](../cloudflare.config.ts). Agents can still follow the links to the Markdown files.
+
+After a release, run these two requests. The first should answer with `text/markdown` and the second with `text/html`. Both should include `Vary: Accept`.
+
+```sh
+curl -sI -H 'Accept: text/markdown' https://delegateops.business/projects/logistics/
+curl -sI https://delegateops.business/projects/logistics/
+```
+
+Then follow a link from [llms.txt](https://delegateops.business/llms.txt). A project file should name its project page as canonical. The full edition and Iron District should name the homepage.
 
 Check that [robots.txt](https://delegateops.business/robots.txt) points to the sitemap. [Cloudflare can add managed rules](https://developers.cloudflare.com/bots/additional-configurations/managed-robots-txt/) above the repository rules. Search access and training permissions are separate. For example, [OpenAI uses different crawlers](https://developers.openai.com/api/docs/bots) for search and training.
 
+The [repository rules](../public/robots.txt) allow search and AI answers and ask companies not to train on the site. Cloudflare’s dashboard setting decides which training crawlers it blocks. Change both together.
+
 ### Tell search engines about a change
 
-Update `lastmod` in [sitemap.xml](../public/sitemap.xml) when the page’s content, links or structured data change significantly. Use the actual date of the change. Leave the date alone for routine builds.
+Update `updated` in [site-content.ts](../src/data/site-content.ts) when the content, links or structured data change significantly. The sitemap, the structured data and the Markdown files all use that date. Use the actual date of the change. Leave it alone for routine builds.
 
-Once the updated page is live, [IndexNow](https://www.indexnow.org/documentation) can notify participating search engines. The [public verification file](../public/43c81da5a9b84717a62d8deb5a22fbc7.txt) proves control of the host. Keep its filename and contents in sync. Submit the homepage once per significant update.
+Once the updated page is live, [IndexNow](https://www.indexnow.org/documentation) can notify participating search engines. The [public verification file](../public/43c81da5a9b84717a62d8deb5a22fbc7.txt) proves control of the host. Keep its filename and contents in sync. Submit each changed page once per significant update.
 
 ```sh
 curl --fail --show-error --get https://api.indexnow.org/indexnow \

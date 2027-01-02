@@ -4,19 +4,23 @@ const destinations = [
   ["overview", "Stories"], ["work", "Projects"], ["capabilities", "Services"],
   ["method", "Process"], ["practice", "About"],
 ];
+/** On a page of its own, the links lead back to the homepage. */
+interface Props { inside?: boolean }
+const { inside = false } = Astro.props;
+const Title = inside ? "p" : "h1";
 ---
 
 <header class="page-head">
-  <a class="home" href="#top" aria-label="Delegate Ops home"><BrandLockup /></a>
-  <h1 class="service-title">Custom websites and web apps</h1>
+  <a class="home" href={inside ? "/" : "#top"} aria-label="Delegate Ops home"><BrandLockup /></a>
+  <Title class="service-title">Custom websites and web apps</Title>
   <nav id="page-links" aria-label="Main">
-    {destinations.map(([id, name]) => <a data-section href={"#" + id}>{name}</a>)}
+    {destinations.map(([id, name]) => <a data-section={inside ? undefined : ""} href={(inside ? "/#" : "#") + id} aria-current={inside && id === "work" ? "true" : undefined}>{name}</a>)}
   </nav>
   <div class="settings">
-    <button id="motion-switch" type="button" aria-label="Motion" hidden>
+    {!inside && <button id="motion-switch" type="button" aria-label="Motion" hidden>
       <span>Motion</span>
       <span class="motion-track" aria-hidden="true"></span>
-    </button>
+    </button>}
     <label class="theme-picker" hidden>
       <span class="sr-only">Color theme</span>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
@@ -73,14 +77,16 @@ const destinations = [
   });
   syncTheme();
 
-  const motion = document.querySelector<HTMLButtonElement>("#motion-switch")!;
+  // A project page has nothing to animate, so it has no motion switch.
+  const motion = document.querySelector<HTMLButtonElement>("#motion-switch");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 
   function syncMotion() {
+    if (!motion) return;
     motion.hidden = reduced.matches;
     motion.setAttribute("aria-pressed", String(!reduced.matches && root.dataset.motion !== "off"));
   }
-  motion.addEventListener("click", () => {
+  motion?.addEventListener("click", () => {
     const setting = root.dataset.motion === "off" ? "on" : "off";
     root.dataset.motion = setting;
     syncMotion();

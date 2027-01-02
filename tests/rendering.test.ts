@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { commercialSystems, educationalDemo } from "../src/data/ledger-content";
-import { about, inquiry, linkedInUrl, maintenanceIntro, opening, phases, practices, processIntro, projectIntro, services } from "../src/data/site-content";
+import { about, inquiry, linkedInUrl, maintenanceIntro, opening, phases, practices, processIntro, projectIntro, services, site } from "../src/data/site-content";
 
 const assets = ".cloudflare/output/v1/workers/default/assets";
 const built = existsSync(join(assets, "index.html"));
@@ -12,12 +12,16 @@ const compressed = (name: string) => gzipSync(read(name)).byteLength;
 
 // Unit tests also run before the first build. Use npx cf build for these checks.
 describe.skipIf(!built)("Compiled website", () => {
-  it("lists just the canonical homepage and advertises its Markdown alternative", () => {
+  it("lists the homepage and project pages and advertises their Markdown versions", () => {
     const home = "https://delegateops.business/";
     const robots = read("robots.txt").toString();
     expect(robots).toContain("Disallow: /api/");
     expect(robots).toContain(`Sitemap: ${home}sitemap.xml`);
-    expect(read("sitemap.xml").toString().match(/<loc>.*?<\/loc>/g)).toEqual([`<loc>${home}</loc>`]);
+    expect(read("sitemap.xml").toString().match(/<loc>.*?<\/loc>/g)).toEqual([
+      `<loc>${home}</loc>`, ...commercialSystems.map(({ id }) => `<loc>${home}projects/${id}/</loc>`),
+    ]);
+    expect(read("sitemap.xml").toString().match(/<lastmod>.*?<\/lastmod>/g)).toEqual(Array(5).fill(`<lastmod>${site.updated}</lastmod>`));
+    expect(site.updated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(read("llms.txt").toString()).toContain(`${home}index.md`);
     expect(read("index.html").toString()).toContain(`rel="alternate" type="text/markdown" href="${home}index.md"`);
     expect(read("index.html").toString()).toContain(`rel="sitemap" type="application/xml" href="${home}sitemap.xml"`);
@@ -48,9 +52,10 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(schema.hasPart.url).toBe(home);
     expect(schema.hasPart.about["@id"]).toBe(schema.publisher["@id"]);
     expect(schema.hasPart.hasPart).toEqual(commercialSystems.map(project => ({
-      "@type": "WebPageElement",
-      name: project.industry,
-      url: home + "#case-" + project.id,
+      "@type": "WebPage",
+      "@id": `${home}projects/${project.id}/#webpage`,
+      url: `${home}projects/${project.id}/`,
+      name: project.page.heading,
       headline: project.question.join(" "),
     })));
     expect(notFound).toContain('<meta name="robots" content="noindex"');
@@ -90,7 +95,10 @@ describe.skipIf(!built)("Compiled website", () => {
       const path = `markdown/${project.id}.md`;
       expect(index).toContain(`[${project.name}](${home}${path})`);
       const md = read(path).toString();
-      expect(md).toContain(`# [${project.name}](${home}#work-${project.id})`);
+      const url = "page" in project ? `${home}projects/${project.id}/` : home;
+      expect(md).toContain(`# [${project.name}](${"page" in project ? url : `${home}#work-${project.id}`})`);
+      expect(md.startsWith("---\ntitle: ")).toBe(true);
+      expect(md).toContain(`\nurl: "${url}"\nupdated: ${site.updated}\n---\n`);
       expect(md).toContain(home + "index.md");
       expect(md).toContain(project.disclosure);
       expect(md).not.toMatch(/mailto:|@|\/api\/|<script|undefined/i);
@@ -106,6 +114,39 @@ describe.skipIf(!built)("Compiled website", () => {
         expect(html).toContain(`id="${anchor}"`);
       }
     }
+  });
+
+  it("gives each commercial project a page of its own", () => {
+    const home = "https://delegateops.business/";
+    const headers = read("_headers").toString();
+    const index = read("index.html").toString();
+    const seen = new Set<string>();
+    for (const project of commercialSystems) {
+      const url = `${home}projects/${project.id}/`;
+      const md = `${home}markdown/${project.id}.md`;
+      const html = read(`projects/${project.id}/index.html`).toString();
+      const { heading, description, picture } = project.page;
+      expect(index).toContain(`href="/projects/${project.id}/"`);
+      expect(html).toContain(`<title>${heading} | Delegate Ops</title>`);
+      expect(html).toContain(`<meta name="description" content="${description}"`);
+      expect(description.length).toBeLessThanOrEqual(160);
+      expect(html.match(/<h1\b/g)).toHaveLength(1);
+      expect(html).toContain(`<h1>${heading}</h1>`);
+      expect(html).toContain(`rel="canonical" href="${url}"`);
+      expect(html).toContain(`rel="alternate" type="text/markdown" href="${md}"`);
+      expect(html).toContain(`alt="${picture}"`);
+      expect(headers).toContain(`/projects/${project.id}/\n  Link: <${md}>; rel="alternate"; type="text/markdown"`);
+      expect(headers).toContain(`/markdown/${project.id}.md\n  Link: <${url}>; rel="canonical"`);
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+      expect(schema).toMatchObject({ "@type": "WebPage", url, dateModified: site.updated });
+      expect(schema.breadcrumb.itemListElement.map((item: { item: string }) => item.item)).toEqual([home, url]);
+      for (const line of [project.disclosure, ...project.story, ...project.chapters.map(({ text }) => text)]) expect(html).toContain(line);
+      for (const [, hash] of html.matchAll(/href="\/#([\w-]+)"/g)) expect(index).toContain(`id="${hash}"`);
+      if (project.demo) expect(html).toContain(`href="${project.demo.url}"`);
+      expect(html).not.toMatch(/<button\b|mailto:/);
+      seen.add(heading).add(description);
+    }
+    expect(seen.size).toBe(8);
   });
 
   it("publishes the same workflows, demo limits and inquiry instructions in Markdown", () => {

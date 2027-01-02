@@ -81,7 +81,7 @@ i { font-style: normal; }
 svg[width="24"] { width: 1.5rem; height: 1.5rem; }
 svg[width="20"] { width: 1.25rem; height: 1.25rem; }
 .story-picker .pictogram { width: 1.75rem; height: 1.75rem; }
-.service-title { font-size: 1.125rem; line-height: 1.1; letter-spacing: -.01em; max-width: 9.5rem; text-wrap: balance; }
+.service-title { font-size: 1.125rem; font-weight: 800; line-height: 1.1; letter-spacing: -.01em; max-width: 9.5rem; text-wrap: balance; }
 #page-links { display: flex; gap: clamp(0rem, .5vw, .5rem); margin-left: auto; }
 #page-links a {
   display: grid;
@@ -421,6 +421,27 @@ summary:hover .toggle { color: var(--bi-on-accent); background: var(--bi-accent)
 #page-end:hover { color: var(--bi-on-accent); background: var(--bi-accent); }
 #page-end:not([data-up]) .up, #page-end[data-up] .down { display: none; }
 
+/* A project on its own page, with every record in view. */
+.case-link { display: inline-flex; align-items: center; font-weight: 700; }
+.project-body .button + .case-link { margin: 1.5rem 0 0 1.5rem; }
+.case-head { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 2.5vw, 3rem); padding: 1rem var(--gutter) clamp(1rem, 2.5vw, 2.5rem) 0; }
+.case-head h1 { font-size: clamp(2.5rem, 4.2vw, 4.75rem); line-height: 1; letter-spacing: -.032em; }
+.case-place { color: var(--bi-text-muted); }
+.case-place a { display: inline-flex; align-items: center; }
+.case-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); margin-inline: var(--gutter); padding: clamp(1.5rem, 3.5vw, 3.5rem); background: var(--bi-surface); border-radius: .75rem; }
+.case-body h2 { margin-bottom: .75rem; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.02em; }
+.case-body ul + h2 { margin-top: 2rem; }
+.case-body .disclosure { margin-top: 1.5rem; }
+.case-steps, .case-next { padding: var(--section) var(--gutter) 0; }
+.case-steps ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 4vw, 4rem) clamp(1.5rem, 5vw, 5rem); margin-top: clamp(1.5rem, 3vw, 3rem); }
+/* The records in a row start at the same height. */
+.case-steps li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: .75rem; max-width: none; }
+.case-steps .example { margin-top: .5rem; overflow: clip; }
+.case-next h2 { margin-bottom: 1.5rem; }
+.case-next h3 { margin: clamp(2.5rem, 4vw, 4rem) 0 .5rem; }
+.case-next li { max-width: none; }
+.case-next li a { display: inline-flex; align-items: center; font-size: 1.375rem; font-weight: 700; }
+
 .missing { padding: clamp(2rem, 5vw, 5rem) var(--gutter); }
 .missing h1 { font-size: clamp(3rem, 8vw, 8rem); letter-spacing: -.035em; }
 .missing .model { width: min(100%, 46rem); margin-block: 1rem 1.5rem; }
@@ -479,6 +500,10 @@ summary:hover .toggle { color: var(--bi-on-accent); background: var(--bi-accent)
   .glimpse-row:nth-last-child(2) > b { font-size: 1.375rem; }
   .glimpse > .glimpse-note { font-size: 1rem; }
   .project-body { margin-inline: .5rem; padding: 1.5rem .75rem; }
+  .case-head, .case-body, .case-steps ol { grid-template-columns: minmax(0, 1fr); }
+  .case-head { gap: 0; padding: 0; }
+  .case-body { margin-inline: .5rem; padding: 1.5rem .75rem; }
+  .project-body .button + .case-link { margin: .75rem 0 0; }
   .services dl > div, .services dl > div:nth-child(-n + 2) { grid-column: 1 / -1; }
   .services .model, .services dl > div:nth-child(-n + 2) .model { height: clamp(13rem, 62vw, 24rem); }
   .meeting { margin-inline: calc(var(--gutter) * -.8); }
@@ -500,6 +525,7 @@ summary:hover .toggle { color: var(--bi-on-accent); background: var(--bi-accent)
 /* The page arrow floats over the right edge, so figures end beside it. */
 @media (width < 40rem) {
   .figures { font-size: 1.125rem; padding-right: 1.75rem; }
+  .case .figures { padding-right: 0; }
   #page-end { width: 2.75rem; height: 2.75rem; }
   /* A narrow screen starts closer, on the job itself. */
   .stories article[data-step="0"] { --x: var(--x0); --z: 1.35; }

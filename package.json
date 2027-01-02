@@ -11,7 +11,7 @@
     "sync:assets": "node ./scripts/sync-assets.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "cf preview",
+    "preview": "astro preview",
     "deploy": "cf deploy",
     "check": "astro check",
     "test": "vitest run --dir tests"

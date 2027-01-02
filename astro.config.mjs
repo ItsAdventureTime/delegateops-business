@@ -13,7 +13,7 @@ export default defineConfig({
   adapter: cloudflare({
     imageService: "passthrough",
   }),
-  // The site has one main page. Send its small stylesheet with the HTML.
+  // Send the small stylesheet with the HTML, so a first visit needs one request less.
   build: { inlineStylesheets: "always" },
   // Bundle the story reader with the page. Both fonts stay separate.
   vite: { build: { assetsInlineLimit: 8192 } },

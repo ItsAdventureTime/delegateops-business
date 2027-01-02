@@ -1,14 +1,15 @@
 import type { APIRoute } from "astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
-import { projectText } from "../lib/project-markdown";
+import { frontMatter, projectText } from "../lib/project-markdown";
 import {
   about, backgroundUrl, inquiry, linkedInUrl, maintenanceIntro, opening, phases,
-  practices, processIntro, projectIntro, services,
+  practices, processIntro, projectIntro, services, site as info,
 } from "../data/site-content";
 
 export const GET: APIRoute = ({ site }) => {
   const home = new URL("/", site ?? "https://delegateops.business").toString();
   const markdown = [
+    frontMatter(info.title, info.description, home, info.updated),
     "# Delegate Ops",
     "Juan Karlo de Guzman builds custom websites and web apps for businesses worldwide.",
     `${opening.headline} ${opening.text}`,

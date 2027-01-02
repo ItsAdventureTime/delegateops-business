@@ -1,3 +1,8 @@
+# Search engines and AI assistants are welcome. Agents can start at
+# https://delegateops.business/llms.txt or ask any page for text/markdown.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
 Disallow: /api/
+
 Sitemap: https://delegateops.business/sitemap.xml

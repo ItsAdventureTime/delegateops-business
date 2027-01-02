@@ -52,7 +52,13 @@ The [full Markdown edition](https://delegateops.business/index.md) covers all 16
 
 To read just one project, open [Logistics](https://delegateops.business/markdown/logistics.md), [Medical supplies](https://delegateops.business/markdown/medical-supplies.md), [Auto repair](https://delegateops.business/markdown/auto-repair.md), [Construction](https://delegateops.business/markdown/construction.md) or the [Iron District classroom shop](https://delegateops.business/markdown/iron-district.md).
 
-The [agent index](https://delegateops.business/llms.txt) lists all six text files. Astro creates them at build time, so readers can fetch them without a Markdown conversion service. The [sitemap](https://delegateops.business/sitemap.xml) points to the interactive page.
+The [agent index](https://delegateops.business/llms.txt) lists all six text files. Astro creates them at build time. Agents can also ask for `text/markdown` at the normal address of the homepage or a project page:
+
+```sh
+curl -H 'Accept: text/markdown' https://delegateops.business/projects/logistics/
+```
+
+The [sitemap](https://delegateops.business/sitemap.xml) lists the homepage and the four project pages.
 
 ## Inside this repository
 

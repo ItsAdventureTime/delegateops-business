@@ -1,3 +1,10 @@
+/** Change the date when a page's content, links or structured data change. */
+export const site = {
+  title: "Delegate Ops | Custom websites and web apps",
+  description: "Delegate Ops builds custom websites and web apps for businesses worldwide. See how teams track shipment costs, supply lots, repair approvals and construction bills.",
+  updated: "2027-01-03",
+};
+
 export const opening = {
   headline: "See where every job stands.",
   text: "I build custom web apps that keep the budget, the approval and the receipts on one record.",

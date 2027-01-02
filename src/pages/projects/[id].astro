@@ -1,0 +1,71 @@
+---
+import type { GetStaticPaths } from "astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HeaderLedger from "../../components/HeaderLedger.astro";
+import Model from "../../components/Model.astro";
+import RecordWindow from "../../components/RecordWindow.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { commercialSystems, type Project } from "../../data/ledger-content";
+
+export const getStaticPaths = (() =>
+  commercialSystems.map(project => ({ params: { id: project.id }, props: { project } }))) satisfies GetStaticPaths;
+
+const { project } = Astro.props as { project: Project };
+const { page } = project;
+const others = commercialSystems.filter(({ id }) => id !== project.id);
+---
+
+<BaseLayout
+  title={page.heading + " | Delegate Ops"}
+  description={page.description}
+  canonicalPath={`/projects/${project.id}/`}
+  markdownPath={`/markdown/${project.id}.md`}
+  crumb={project.name}
+>
+  <HeaderLedger inside />
+  <main id="main-ledger" class="case">
+    <div class="case-head">
+      <div class="project-view"><Model name={"project-" + project.id} alt={page.picture} /></div>
+      <div class="project-label">
+        <p class="case-place"><a href={`/#work-${project.id}`}>Projects</a> · {project.name}</p>
+        <h1>{page.heading}</h1>
+        <p class="project-task">{project.summary}</p>
+        <div class="project-open">
+          {project.demo && <a class="button" href={project.demo.url}>{project.demoAction}</a>}
+          <a class="case-link" href={`/#case-${project.id}`}>Watch the story on the model</a>
+        </div>
+      </div>
+    </div>
+    <section class="case-body">
+      <div>
+        {project.story.map(text => <p>{text}</p>)}
+        <p class="disclosure"><strong>{project.demo?.label ?? "Project scope"}</strong> {project.disclosure}</p>
+      </div>
+      <div>
+        <h2>What I built</h2>
+        <ul>{project.features.map(feature => <li>{feature}</li>)}</ul>
+        <h2>Tools I used</h2>
+        <p>{project.stack.join(", ")}</p>
+      </div>
+    </section>
+    <section class="case-steps">
+      <h2>{project.question.join(" ")}</h2>
+      <ol>
+        {project.chapters.map((chapter, i) => (
+          <li>
+            <h3>{chapter.title}</h3>
+            <p>{chapter.text}</p>
+            <RecordWindow project={project.id} step={i + 1} chapter={chapter} still />
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="case-next">
+      <h2>Does your team work like this?</h2>
+      <a class="button" href="/#inquire">Tell me about your project</a>
+      <h3>Other projects</h3>
+      <ul>{others.map(({ id, page }) => <li><a href={`/projects/${id}/`}>{page.heading}</a></li>)}</ul>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>

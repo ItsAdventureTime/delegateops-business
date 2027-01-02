@@ -1,8 +1,9 @@
 ---
 import type { Chapter } from "../data/ledger-content";
 
-interface Props { project: string; step: number; chapter: Chapter }
-const { project, step, chapter } = Astro.props;
+/** A still record has no buttons. */
+interface Props { project: string; step: number; chapter: Chapter; still?: boolean }
+const { project, step, chapter, still } = Astro.props;
 const { decision } = chapter;
 ---
 
@@ -17,9 +18,9 @@ const { decision } = chapter;
     {chapter.figures.map(([label, value], i) => <div><dt>{label}</dt><dd data-after={decision?.figures[i][1]}>{value}</dd></div>)}
   </dl>
   <p class="owner">Owner · {chapter.owner}</p>
-  <div class="record-actions">
+  {!still && <div class="record-actions">
     {decision && <button type="button" class="button decide" data-result={decision.result} hidden>{decision.action}</button>}
     <button type="button" class="copy-record-link" hidden>Copy link<span class="sr-only"> to {chapter.record}</span></button>
-  </div>
-  {decision && <p class="result" role="status"></p>}
+  </div>}
+  {decision && !still && <p class="result" role="status"></p>}
 </div>

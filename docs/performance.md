@@ -6,9 +6,9 @@ The first view needs six files. They are the HTML, one font, one masthead, the t
 
 | First view | Page and font | Pictures | Total |
 | --- | ---: | ---: | ---: |
-| Phone with a sharp screen | 50,573 bytes | 117,158 bytes | 167,731 bytes |
-| Desktop | 51,640 bytes | 53,323 bytes | 104,963 bytes |
-| Desktop with a sharp screen | 51,640 bytes | 117,158 bytes | 168,798 bytes |
+| Phone with a sharp screen | 51,031 bytes | 117,158 bytes | 168,189 bytes |
+| Desktop | 52,098 bytes | 53,323 bytes | 105,421 bytes |
+| Desktop with a sharp screen | 52,098 bytes | 117,158 bytes | 169,256 bytes |
 
 The totals count gzipped HTML, the masthead and the tab icon, plus the font and pictures as served. They exclude response headers and the [analytics script Cloudflare adds in production](maintenance.md#check-cloudflare-web-analytics). The previous design sent 46,869 bytes to a desktop. The pictures account for most of the difference.
 
@@ -16,11 +16,11 @@ Each model comes in three sizes. The browser picks one for the first view, then 
 
 | File | Size |
 | --- | ---: |
-| HTML before compression | 115,869 bytes |
-| HTML with gzip | 27,123 bytes |
+| HTML before compression | 118,301 bytes |
+| HTML with gzip | 27,581 bytes |
 | [Sofia Sans](../assets/fonts/) | 21,424 bytes |
 | Largest picture, the port by day at 4,320 pixels | 179,970 bytes |
-| [Full Markdown edition](https://delegateops.business/index.md) before compression | 15,594 bytes |
+| [Full Markdown edition](https://delegateops.business/index.md) before compression | 15,909 bytes |
 | [Share image](../public/social/delegate-ops.png) | 451,441 bytes |
 
 LinkedIn’s mark loads as the reader nears Contact. Turnstile loads when a reader asks for the email address.

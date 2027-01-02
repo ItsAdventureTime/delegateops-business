@@ -2,6 +2,11 @@ import { educationalDemo, type Project } from "../data/ledger-content";
 
 type PortfolioProject = Project | typeof educationalDemo;
 
+/** Facts about the file itself, in the form Cloudflare's converter uses. */
+export function frontMatter(title: string, description: string, url: string, updated: string) {
+  return ["---", ...Object.entries({ title, description, url }).map(([key, value]) => `${key}: ${JSON.stringify(value)}`), `updated: ${updated}`, "---"].join("\n");
+}
+
 export function projectText(project: PortfolioProject, home: string, level = 3) {
   const heading = "#".repeat(level);
   const subheading = "#".repeat(level + 1);
@@ -13,7 +18,9 @@ export function projectText(project: PortfolioProject, home: string, level = 3) 
     "Sample figures\n\n" + chapter.figures.map(([label, value]) => `- ${label}: ${value}`).join("\n"),
   ].join("\n\n")) : [];
   return [
-    `${heading} [${project.name}](${home}#work-${project.id})`,
+    "page" in project
+      ? `${heading} [${project.name}](${home}projects/${project.id}/)`
+      : `${heading} [${project.name}](${home}#work-${project.id})`,
     ...(level === 1 ? [
       `Delegate Ops · ${"chapters" in project ? "Commercial project" : "Classroom project"} by Juan Karlo de Guzman`,
     ] : []),

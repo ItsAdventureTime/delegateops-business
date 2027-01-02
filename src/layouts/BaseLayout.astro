@@ -4,21 +4,28 @@ import "../../tokens/scale-model.css";
 import "../styles/site.css";
 import "../styles/motion.css";
 import { commercialSystems } from "../data/ledger-content";
-import { backgroundUrl, linkedInUrl } from "../data/site-content";
+import { backgroundUrl, linkedInUrl, site } from "../data/site-content";
 
 interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  /** The same content in Markdown. */
+  markdownPath?: string;
+  /** The page's name under the homepage. */
+  crumb?: string;
 }
 
 const {
-  title = "Delegate Ops | Custom websites and web apps",
-  description = "Delegate Ops builds custom websites and web apps for businesses worldwide. See how teams track shipment costs, supply lots, repair approvals and construction bills.",
+  title = site.title,
+  description = site.description,
   canonicalPath = "/",
+  markdownPath = "/index.md",
+  crumb,
 } = Astro.props;
 
 const home = new URL("/", Astro.site ?? "https://delegateops.business").href;
+const indexed = canonicalPath !== "/404";
 const canonicalUrl = new URL(canonicalPath, home).href;
 const socialImage = new URL("social/delegate-ops.png", home).href;
 const socialImageAlt = "Delegate Ops offers custom websites and web apps. A green truck leaves a scale model of a port.";
@@ -57,15 +64,38 @@ const websiteSchema = {
     url: canonicalUrl,
     name: title,
     description,
+    dateModified: site.updated,
     about: { "@id": orgSchema["@id"] },
-    hasPart: commercialSystems.map(({ id, industry, question }) => ({
-      "@type": "WebPageElement",
-      url: home + "#case-" + id,
-      name: industry,
+    hasPart: commercialSystems.map(({ id, page, question }) => ({
+      "@type": "WebPage",
+      "@id": `${home}projects/${id}/#webpage`,
+      url: `${home}projects/${id}/`,
+      name: page.heading,
       headline: question.join(" "),
     })),
   },
 };
+const projectSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": canonicalUrl + "#webpage",
+  url: canonicalUrl,
+  name: title,
+  description,
+  inLanguage: "en",
+  dateModified: site.updated,
+  author: orgSchema.founder,
+  publisher: orgSchema,
+  isPartOf: { "@type": "WebSite", "@id": home + "#website", name: "Delegate Ops", url: home },
+  breadcrumb: {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Delegate Ops", item: home },
+      { "@type": "ListItem", position: 2, name: crumb, item: canonicalUrl },
+    ],
+  },
+};
+const schema = crumb ? projectSchema : websiteSchema;
 ---
 
 <!DOCTYPE html>
@@ -76,12 +106,13 @@ const websiteSchema = {
     <link rel="preload" href={sofiaSans} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {canonicalPath === "/" && <>
+    {indexed && <>
+      <meta name="robots" content="max-image-preview:large" />
       <link rel="canonical" href={canonicalUrl} />
-      <link rel="alternate" type="text/markdown" href={home + "index.md"} />
+      <link rel="alternate" type="text/markdown" href={new URL(markdownPath, home).href} />
       <link rel="sitemap" type="application/xml" href={home + "sitemap.xml"} />
     </>}
-    {canonicalPath === "/404" && <meta name="robots" content="noindex" />}
+    {!indexed && <meta name="robots" content="noindex" />}
 
     <meta name="theme-color" data-scheme="light" content="#E4E8EC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" data-scheme="dark" content="#131C2B" media="(prefers-color-scheme: dark)" />
@@ -128,7 +159,7 @@ const websiteSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
 
-    {canonicalPath === "/" && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema).replace(/</g, "\\u003c")} />}
+    {indexed && <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, "\\u003c")} />}
   </head>
   <body>
     <a class="skip-link" href="#main-ledger">Skip to main content</a>

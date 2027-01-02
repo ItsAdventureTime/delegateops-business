@@ -20,7 +20,33 @@
 
 /markdown/*
   Content-Type: text/markdown; charset=utf-8
+
+/markdown/iron-district.md
   Link: <https://delegateops.business/>; rel="canonical"
+
+/projects/logistics/
+  Link: <https://delegateops.business/markdown/logistics.md>; rel="alternate"; type="text/markdown"
+
+/markdown/logistics.md
+  Link: <https://delegateops.business/projects/logistics/>; rel="canonical"
+
+/projects/medical-supplies/
+  Link: <https://delegateops.business/markdown/medical-supplies.md>; rel="alternate"; type="text/markdown"
+
+/markdown/medical-supplies.md
+  Link: <https://delegateops.business/projects/medical-supplies/>; rel="canonical"
+
+/projects/auto-repair/
+  Link: <https://delegateops.business/markdown/auto-repair.md>; rel="alternate"; type="text/markdown"
+
+/markdown/auto-repair.md
+  Link: <https://delegateops.business/projects/auto-repair/>; rel="canonical"
+
+/projects/construction/
+  Link: <https://delegateops.business/markdown/construction.md>; rel="alternate"; type="text/markdown"
+
+/markdown/construction.md
+  Link: <https://delegateops.business/projects/construction/>; rel="canonical"
 
 /llms.txt
   Content-Type: text/plain; charset=utf-8

@@ -2,8 +2,8 @@
 // A small object from the same model, one picture per theme.
 import { picture, sizes, themes } from "../lib/pictures";
 
-interface Props { name: string; class?: string; only?: "light" | "dark" }
-const { name, class: className, only } = Astro.props;
+interface Props { name: string; class?: string; only?: "light" | "dark"; alt?: string }
+const { name, class: className, only, alt = "" } = Astro.props;
 const [width, height] = sizes[name];
 // The large ones also come at 1,200 pixels for smaller screens.
 const small = (file: string) => (width > 1400 ? `${picture(file + "-1200")} 1200w, ${picture(file)} ${width}w` : undefined);
@@ -11,6 +11,6 @@ const small = (file: string) => (width > 1400 ? `${picture(file + "-1200")} 1200
 
 <span class:list={["model", className]}>
   {(only ? [only] : themes).map(theme => (
-    <img class={only ? undefined : theme} src={picture(`${name}-${theme}`)} srcset={small(`${name}-${theme}`)} sizes={width > 1400 ? "(width < 66rem) 100vw, 56vw" : undefined} width={width} height={height} alt="" loading="lazy" decoding="async" />
+    <img class={only ? undefined : theme} src={picture(`${name}-${theme}`)} srcset={small(`${name}-${theme}`)} sizes={width > 1400 ? "(width < 66rem) 100vw, 56vw" : undefined} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
   ))}
 </span>

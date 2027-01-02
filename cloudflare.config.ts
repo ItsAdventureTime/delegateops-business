@@ -5,10 +5,11 @@ export default defineConfig({
     name: "delegateops-business",
     compatibilityDate: "2026-12-29",
     compatibilityFlags: ["nodejs_compat"],
-    entrypoint: "@astrojs/cloudflare/entrypoints/server",
+    entrypoint: "./src/worker.ts",
     assets: {
       notFoundHandling: "404-page",
-      runWorkerFirst: ["/api/*"],
+      // Pages with a Markdown version. Everything else is served without the Worker.
+      runWorkerFirst: ["/api/*", "/", "/projects/*"],
     },
     env: {
       TURNSTILE_SITE_KEY: bindings.secret(),
