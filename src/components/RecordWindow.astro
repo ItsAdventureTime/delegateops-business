@@ -1,0 +1,25 @@
+---
+import type { Chapter } from "../data/ledger-content";
+
+interface Props { project: string; step: number; chapter: Chapter }
+const { project, step, chapter } = Astro.props;
+const { decision } = chapter;
+---
+
+<div class="example" id={`story-${project}-${step}`} tabindex="-1">
+  <p class="sample-heading">
+    Example record
+    <span class="state" data-status={chapter.status}>{chapter.status}</span>
+  </p>
+  <strong>{chapter.record}</strong>
+  <p>{chapter.check}</p>
+  <dl class="figures">
+    {chapter.figures.map(([label, value], i) => <div><dt>{label}</dt><dd data-after={decision?.figures[i][1]}>{value}</dd></div>)}
+  </dl>
+  <p class="owner">Owner · {chapter.owner}</p>
+  <div class="record-actions">
+    {decision && <button type="button" class="button decide" data-result={decision.result} hidden>{decision.action}</button>}
+    <button type="button" class="copy-record-link" hidden>Copy link<span class="sr-only"> to {chapter.record}</span></button>
+  </div>
+  {decision && <p class="result" role="status"></p>}
+</div>

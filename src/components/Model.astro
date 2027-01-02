@@ -1,0 +1,14 @@
+---
+// A small object from the same model, one picture per theme.
+import { picture, sizes, themes } from "../lib/pictures";
+
+interface Props { name: string; class?: string; only?: "light" | "dark" }
+const { name, class: className, only } = Astro.props;
+const [width, height] = sizes[name];
+---
+
+<span class:list={["model", className]}>
+  {(only ? [only] : themes).map(theme => (
+    <img class={only ? undefined : theme} src={picture(`${name}-${theme}`)} width={width} height={height} alt="" loading="lazy" decoding="async" />
+  ))}
+</span>

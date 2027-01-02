@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BrandLockup from "../components/BrandLockup.astro";
+import Model from "../components/Model.astro";
 ---
 
 <BaseLayout
@@ -13,7 +14,7 @@ import BrandLockup from "../components/BrandLockup.astro";
   </header>
   <main id="main-ledger" class="missing">
     <h1>Page not found</h1>
-    <div class="dead-end" aria-hidden="true"></div>
+    <Model name="closed" />
     <p>Check the link, or pick up a story from the home page.</p>
     <nav aria-label="Other pages">
       <a class="button" href="/">Read the shipment story</a>

@@ -1,0 +1,24 @@
+/* Shared by the public website and the brand bible. */
+:root, .night {
+  color-scheme: light dark;
+  /* The page background is also the floor of every model. Change both together. */
+  --bi-background: light-dark(#e4e8ec, #131c2b);
+  --bi-surface: light-dark(#f1f3f5, #1e2a3c);
+  --bi-surface-alt: light-dark(#d3dae1, #2a384d);
+  --bi-text: light-dark(#0f172a, #e8edf2);
+  --bi-text-muted: light-dark(#3a4658, #b6c2d0);
+  --bi-focus: light-dark(#0f172a, #e8edf2);
+
+  /* One accent. It marks the job being followed and the next action. */
+  --bi-accent: light-dark(#065f46, #4fc79a);
+  --bi-on-accent: light-dark(#eef4f2, #0c1a17);
+
+  --font-sans: "Sofia Sans", "Avenir Next", system-ui, sans-serif;
+}
+/* A night section stays dark in both themes, so it needs its own copy of the colors. */
+.night { color-scheme: dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media print {
+  :root[data-theme], :root, .night { color-scheme: light; }
+}

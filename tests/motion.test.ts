@@ -23,9 +23,15 @@ describe("Motion", () => {
     }
   });
 
-  it("holds a record or project still while it has focus", () => {
-    expect(enabled).toContain(".example:not(:focus-within, :target)");
-    expect(enabled).toContain(".projects summary:focus-visible { animation: none; }");
+  it("moves pictures with the scroll and leaves text and controls where they are", () => {
+    const scroll = enabled.split("@supports (animation-timeline: view())")[1];
+    for (const [, target] of scroll.matchAll(/& ([^{}]+) \{[^}]*animation: /g)) {
+      expect(target).toMatch(/\.(?:world|model|ledger-mark)\b/);
+    }
+  });
+
+  it("moves the camera and the tags with the same timing", () => {
+    expect(enabled).toMatch(/\.stage :is\(\.world, \.tag\) \{ transition: translate [^;]*, scale /);
   });
 
   it("turns the same plus into a minus with motion on or off", () => {

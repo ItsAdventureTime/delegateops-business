@@ -1,0 +1,13 @@
+---
+// One example record, small enough to sit beside a project's model.
+import type { Chapter } from "../data/ledger-content";
+
+interface Props { chapter: Chapter }
+const { chapter } = Astro.props;
+---
+
+<span class="glimpse">
+  <span class="glimpse-bar"><b>{chapter.record}</b> <span class="state" data-status={chapter.status}>{chapter.status}</span></span>
+  {chapter.figures.slice(-3).map(([label, value]) => <span class="glimpse-row"><span>{label}</span> <b>{value}</b></span>)}
+  <span class="glimpse-note">Example record</span>
+</span>

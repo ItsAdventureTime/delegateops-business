@@ -1,39 +1,34 @@
 /* Every rule here is optional. The page reads the same with motion off. */
-@keyframes run-in { from { transform: translateX(-100%); } }
-@keyframes bend-in { from { stroke-dashoffset: 1; } }
-@keyframes drop-in { from { clip-path: inset(0 -2rem 100%); } to { clip-path: inset(0 -2rem); } }
-@keyframes arrive { from { scale: 0; } }
-@keyframes sign-in { from { transform: translateY(.35em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(-20% -5% -20% -5%); } }
-@keyframes board { from { transform: translateY(3rem); } to { transform: translateY(-3rem); } }
-@keyframes pull-in { from { transform: translateX(var(--from)); } }
+@keyframes drive-in { from { translate: calc(var(--w) * (var(--r) - .09)) calc(var(--h) * (var(--d) - .0763)); } }
+@keyframes uncover { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes drift { from { transform: translateY(5%); } to { transform: translateY(-5%); } }
+@keyframes stand { from { transform: translateY(2.5rem) scale(.94); } }
+@keyframes pull-up { from { transform: translate(-46%, -38%); } }
 @keyframes settle { from { transform: translate(var(--from-x, 0), var(--from-y, 0)); } }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   html:not([data-motion="off"]) {
     scroll-behavior: smooth;
 
-    /* Changing lines moves the route to its column while the page changes color. */
-    &[data-switched] { transition: --line .5s ease-out, --i .7s cubic-bezier(.16, 1, .3, 1); }
-    &[data-switched] .stories article[data-current] h2 > *,
-    &[data-switched] .stories article[data-current] h2 { animation: sign-in .5s cubic-bezier(.16, 1, .3, 1) both; }
+    /* One camera move per step. The tags share its timing, so they stay on their spot. */
+    & .stage :is(.world, .tag) { transition: translate 1.1s cubic-bezier(.45, 0, .15, 1), scale 1.1s cubic-bezier(.45, 0, .15, 1); }
+    /* The job sets off with the camera and arrives a little later. */
+    & .stage .job { transition: translate 1.7s cubic-bezier(.4, 0, .15, 1); }
+    & [data-step="0"] .stage .job { animation: drive-in 1.5s cubic-bezier(.16, 1, .3, 1) backwards; }
+    /* The crane load hangs still and the car already stands indoors. */
+    & :is([data-story="construction"], [data-story="auto-repair"])[data-step="0"] .stage .job { animation: none; }
+    &[data-switched] [data-current] .stage .view { animation: uncover .6s cubic-bezier(.16, 1, .3, 1); }
 
-    /* The route draws itself once: along, around the bend, then down. */
-    & .run { animation: run-in .32s cubic-bezier(.4, 0, .9, .7) backwards; }
-    & .bend path { stroke-dasharray: 1 2; animation: bend-in .16s .3s linear backwards; }
-    & .drop { animation: drop-in .36s .45s cubic-bezier(.16, 1, .3, 1) backwards; }
-    & .stages a::after { animation: arrive .35s cubic-bezier(.16, 1, .3, 1) backwards; transition: background-color .25s, scale .25s; }
-    & .stages a:nth-child(1)::after { animation-delay: .1s; }
-    & .stages a:nth-child(2)::after { animation-delay: .18s; }
-    & .stages a:nth-child(3)::after { animation-delay: .26s; }
-    & .stages a:nth-child(4)::after { animation-delay: .34s; }
-
-    & .button, & .story-picker a, & #page-links a { transition: background-color .15s, color .15s; }
+    & .button, & .story-picker a, & #page-links a, & .stages a, & .toggle { transition: background-color .15s, color .15s; }
+    & .button:active, & #page-end:active { transform: scale(.97); }
     & .advance svg, & .next-section svg { transition: translate .25s cubic-bezier(.16, 1, .3, 1); }
     & :is(.advance, .next-section):is(:hover, :focus-visible) svg { translate: 0 .25rem; }
     & .toggle::after, & .motion-track::before { transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
-    & #page-end svg { transition: rotate .3s cubic-bezier(.16, 1, .3, 1); }
     & .ledger-mark .bar { transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
     & .home:is(:hover, :focus-visible) .bar { transform: translateX(3px); }
+    /* Pointing at a project moves the camera in. */
+    & .project-view .model { transition: scale .9s cubic-bezier(.16, 1, .3, 1); }
+    & summary:is(:hover, :focus-visible) .project-view .model { scale: 1.04; }
 
     @supports (interpolate-size: allow-keywords) {
       interpolate-size: allow-keywords;
@@ -41,16 +36,17 @@
       & details[open]::details-content { block-size: auto; }
     }
 
-    /* The record travels a little faster than the text beside it. */
     @supports (animation-timeline: view()) and (animation-range: entry) {
-      & .chapter:not(:first-child) { view-timeline: --chapter; }
-      & .chapter:not(:first-child) .example:not(:focus-within, :target) { animation: board 1ms linear both; animation-timeline: --chapter; }
+      /* The model sits deeper than the text beside it. */
+      & .project-view { view-timeline: --project; }
+      & .project-view .model img { animation: drift 1ms linear both; animation-timeline: --project; }
+      & :is(.services, .phase-groups) .model { view-timeline: --service; }
+      & :is(.services, .phase-groups) .model img { animation: stand 1ms cubic-bezier(.2, .7, .3, 1) both; animation-timeline: --service; animation-range: entry 0% cover 38%; }
 
-      /* Each line arrives from the left at its own pace. */
-      & .projects summary { --from: calc(-10vw - var(--n) * 7vw); animation: pull-in 1ms cubic-bezier(.3, .6, .4, 1) both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
-      & .projects summary:focus-visible { animation: none; }
-      & .terminus { view-timeline: --terminus; }
-      & .arrivals i { --from: calc(-30vw - (3 - var(--n)) * 14vw); animation: pull-in 1ms linear both; animation-timeline: --terminus; animation-range: entry 0% contain 30%; }
+      /* Three finished jobs drive up to the question. */
+      & .contact { view-timeline: --contact; }
+      & .arrivals .model { animation: pull-up 1ms cubic-bezier(.2, .7, .3, 1) both; animation-timeline: --contact; animation-range: entry 0% cover 48%; }
+      & .arrivals .auto-repair { animation-range: entry 0% cover 40%; }
 
       /* The mark comes together from its five original pieces. */
       & .founder { view-timeline: --founder; }

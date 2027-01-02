@@ -7,6 +7,10 @@ export interface Chapter {
   next?: string;
   record: string;
   status: "Approved" | "Pending review" | "Needs revision";
+  /** Sample figures for the example record. The last one is the line that matters. */
+  figures: [label: string, value: string][];
+  /** One decision the visitor can try. It changes the figures on the page and nothing else. */
+  decision?: { action: string; figures: [label: string, value: string][]; result: string };
 }
 
 export interface Project {
@@ -41,6 +45,7 @@ export const commercialSystems: Project[] = [
         check: "How much cash does the team need for this trip?",
         record: "Shipment budget",
         status: "Approved",
+        figures: [["Port and handling", "₱18,600"], ["Trucking", "₱17,500"], ["Fuel and tolls", "₱6,500"], ["Cash requested", "₱42,600"]],
       },
       {
         title: "Will the rate cover the trip?",
@@ -51,6 +56,7 @@ export const commercialSystems: Project[] = [
         check: "Does the client’s rate cover the estimated costs?",
         record: "Cash release",
         status: "Approved",
+        figures: [["Client’s rate", "₱59,000"], ["Trip budget", "₱42,600"], ["Left for the business", "₱16,400"]],
       },
       {
         title: "Do the receipts add up?",
@@ -61,6 +67,12 @@ export const commercialSystems: Project[] = [
         check: "How much of the advance still needs a receipt?",
         record: "Expense reconciliation",
         status: "Pending review",
+        figures: [["Cash released", "₱42,600"], ["Receipts so far", "₱40,100"], ["Still to account for", "₱2,500"]],
+        decision: {
+          action: "Add the missing receipt",
+          figures: [["Cash released", "₱42,600"], ["Receipts so far", "₱42,600"], ["Still to account for", "₱0"]],
+          result: "Every peso has a receipt.",
+        },
       },
       {
         title: "What’s left after costs?",
@@ -70,6 +82,7 @@ export const commercialSystems: Project[] = [
         check: "After credits and payments, how much does the client owe?",
         record: "Statement of account",
         status: "Approved",
+        figures: [["Billed", "₱59,000"], ["Credits and payments", "₱30,500"], ["Client still owes", "₱28,500"]],
       },
     ],
     summary: "Check a shipment’s costs, margin and unpaid balance.",
@@ -102,6 +115,7 @@ export const commercialSystems: Project[] = [
         check: "Which details should match the purchase order?",
         record: "Purchase order",
         status: "Approved",
+        figures: [["Syringes, 5 mL", "60 packs"], ["Gauze pads", "120 packs"], ["Exam gloves", "180 boxes"]],
       },
       {
         title: "Scan the delivery",
@@ -112,6 +126,7 @@ export const commercialSystems: Project[] = [
         check: "Do the lot, serial number and expiry date match the delivery?",
         record: "Receiving inspection",
         status: "Approved",
+        figures: [["Received", "180 of 180 boxes"], ["Expiry date", "March 2029"], ["Lot number", "GL-2207"]],
       },
       {
         title: "One lot expires soon",
@@ -122,6 +137,12 @@ export const commercialSystems: Project[] = [
         check: "Which units should the warehouse set aside?",
         record: "Stock hold",
         status: "Needs revision",
+        figures: [["Lot on hold", "GL-2114"], ["Expires", "February 2027"], ["Set aside", "36 boxes"], ["Lot for the clinic", "Not picked"]],
+        decision: {
+          action: "Pick another lot",
+          figures: [["Lot on hold", "GL-2114"], ["Expires", "February 2027"], ["Set aside", "36 boxes"], ["Lot for the clinic", "GL-2207"]],
+          result: "Lot GL-2207 can go to the clinic.",
+        },
       },
       {
         title: "The clinic calls",
@@ -131,6 +152,7 @@ export const commercialSystems: Project[] = [
         check: "Which cleared lot did the team send to the clinic?",
         record: "Delivery record",
         status: "Approved",
+        figures: [["Quantity", "24 boxes"], ["Expiry date", "March 2029"], ["Lot shipped", "GL-2207"]],
       },
     ],
     summary: "Trace a clinic’s delivery back to the lot and supplier.",
@@ -158,6 +180,7 @@ export const commercialSystems: Project[] = [
         check: "What did the owner report when they brought the car in?",
         record: "Intake checklist",
         status: "Approved",
+        figures: [["Mileage", "68,420 km"], ["Condition", "Scratch on rear door"], ["Concern", "Knocking in front"]],
       },
       {
         title: "Agree on the estimate",
@@ -168,6 +191,7 @@ export const commercialSystems: Project[] = [
         check: "Which repairs did the owner approve at this price?",
         record: "Repair estimate",
         status: "Approved",
+        figures: [["Brake pads", "₱3,200"], ["Oil and filter", "₱2,400"], ["Labor", "₱1,800"], ["Agreed price", "₱7,400"]],
       },
       {
         title: "An extra repair",
@@ -178,6 +202,12 @@ export const commercialSystems: Project[] = [
         check: "Does the owner agree to the extra cost?",
         record: "Additional work",
         status: "Pending review",
+        figures: [["Suspension arm", "₱4,600"], ["Labor", "₱1,500"], ["New total", "₱13,500"], ["Owner’s answer", "Waiting"]],
+        decision: {
+          action: "Approve the extra repair",
+          figures: [["Suspension arm", "₱4,600"], ["Labor", "₱1,500"], ["New total", "₱13,500"], ["Owner’s answer", "Approved"]],
+          result: "The mechanic can fit the part.",
+        },
       },
       {
         title: "Why is the bill higher?",
@@ -187,6 +217,7 @@ export const commercialSystems: Project[] = [
         check: "Did the car pass the road test, and has the owner paid?",
         record: "Vehicle release",
         status: "Approved",
+        figures: [["First estimate", "₱7,400"], ["Approved extra work", "₱6,100"], ["Road test", "Passed"], ["Paid", "₱13,500"]],
       },
     ],
     summary: "Find the price the owner approved for an extra repair.",
@@ -214,6 +245,7 @@ export const commercialSystems: Project[] = [
         check: "How much did you budget for this work package?",
         record: "Project budget",
         status: "Approved",
+        figures: [["Foundations", "₱820,000"], ["Structure", "₱1,450,000"], ["Finishes", "₱930,000"], ["Total budget", "₱3,200,000"]],
       },
       {
         title: "Check the work on site",
@@ -224,6 +256,7 @@ export const commercialSystems: Project[] = [
         check: "What shows that the crew reached this milestone?",
         record: "Progress report",
         status: "Approved",
+        figures: [["Milestone", "Third floor slab"], ["Site photos", "12"], ["Work finished", "65%"]],
       },
       {
         title: "The client changes the plan",
@@ -234,6 +267,12 @@ export const commercialSystems: Project[] = [
         check: "What did the client add, and what will it cost?",
         record: "Variation order",
         status: "Pending review",
+        figures: [["Extra walls", "₱148,000"], ["Days added", "6"], ["Client’s answer", "Waiting"]],
+        decision: {
+          action: "Approve the change",
+          figures: [["Extra walls", "₱148,000"], ["Days added", "6"], ["Client’s answer", "Approved"]],
+          result: "The crew can build the extra walls.",
+        },
       },
       {
         title: "What the client owes now",
@@ -243,6 +282,7 @@ export const commercialSystems: Project[] = [
         check: "How much is due now, and how much will the client hold back?",
         record: "Progress claim",
         status: "Approved",
+        figures: [["Approved work", "₱640,000"], ["Held back, 10%", "₱64,000"], ["Due now", "₱576,000"]],
       },
     ],
     summary: "Separate what’s due now from what the client holds back.",

@@ -1,50 +1,79 @@
 ---
 import { commercialSystems } from "../data/ledger-content";
+import { opening } from "../data/site-content";
+import { places } from "../lib/pictures";
 import Pictogram from "./Pictogram.astro";
+import RecordWindow from "./RecordWindow.astro";
+import Scene from "./Scene.astro";
 
-// The longest line of a question sets its size, so every story fills the sign.
-const chars = (question: string[]) => Math.max(...question.map(line => line.length));
+// Where the camera rests and how far the job has travelled at each step.
+function route(id: string) {
+  const { looks, stops, pins } = places[id];
+  return looks.map(([x, y, zoom], i) => `--x${i + 1}:${x};--y${i + 1}:${y};--z${i + 1}:${zoom};--r${i + 1}:${stops[i][0]};--d${i + 1}:${stops[i][1]};--px${i + 1}:${pins[i][0]};--py${i + 1}:${pins[i][1]}`).join(";");
+}
+const views: Record<string, string> = {
+  logistics: "Scale model of a port with cranes, a container ship and an office. A green truck carries the shipment.",
+  "medical-supplies": "Scale model of a medical warehouse with shelves, an inspection bench and a clinic. A forklift carries a green box.",
+  "auto-repair": "Scale model of a repair shop with three car lifts, a cashier and an exit gate. One car is green.",
+  construction: "Scale model of a building site with a tower crane and a site office. The crane carries a green load.",
+};
 ---
 
 <section id="overview" class="stories" aria-label="Business software examples">
-  <nav class="story-picker" aria-label="Choose a story">
-    {commercialSystems.map((project, index) => (
-      <a href={`#case-${project.id}`} data-line={project.id} style={`--n:${index}`} aria-current={index === 0 ? "true" : undefined}>
-        <Pictogram id={project.id} />
-        {project.industry}
-      </a>
-    ))}
-  </nav>
-  <div class="bundle" aria-hidden="true">
-    {commercialSystems.map((project, index) => <i data-line={project.id} style={`--n:${index}`}></i>)}
+  <div class="opening">
+    <h2>{opening.headline}</h2>
+    <p>{opening.text}</p>
+    <a class="button" id="follow-job" href="#passage-logistics-1">{opening.action}</a>
+    <nav class="story-picker" aria-label="Choose a story">
+      {commercialSystems.map((project, index) => (
+        <a href={`#case-${project.id}`} aria-current={index === 0 ? "true" : undefined}>
+          <Pictogram id={project.id} size={28} />
+          {project.industry}
+        </a>
+      ))}
+    </nav>
   </div>
   {commercialSystems.map((project, storyIndex) => (
-    <article id={"case-" + project.id} data-story={project.id} data-line={project.id} data-current={storyIndex === 0 ? "" : undefined} aria-labelledby={project.id + "-title"}>
-      <h2 tabindex="-1" id={project.id + "-title"} style={`--chars:${chars(project.question)}`}>{project.question[0]} <em>{project.question[1]}</em></h2>
-      <nav class="stages" aria-label={project.name + " story steps"}>
-        {project.chapters.map((chapter, i) => (
-          <a href={`#passage-${project.id}-${i + 1}`} aria-current={i === 0 ? "step" : undefined}>{chapter.stage}</a>
-        ))}
-      </nav>
-      <div class="route" aria-hidden="true">
-        <span class="run"></span>
-        <svg class="bend" viewBox="0 0 260 260" fill="none" stroke="var(--line)" stroke-width="78">
-          <path pathLength="1" d="M-2 39H40Q72 39 95 62L198 165Q221 188 221 220V262" />
-        </svg>
-        <span class="drop"><span class="job"><Pictogram id={project.id} size={52} /></span></span>
+    <article id={"case-" + project.id} data-story={project.id} data-step="0" data-current={storyIndex === 0 ? "" : undefined} aria-labelledby={project.id + "-title"} style={route(project.id)}>
+      <div class="stage">
+        <div class="view" role="img" aria-label={views[project.id]}>
+          <Scene id={project.id} first={storyIndex === 0} />
+          {project.chapters.map((chapter, i) => (
+            <span class="tag" data-below={places[project.id].pins[i][2] ? "" : undefined} style={`--px:var(--px${i + 1});--py:var(--py${i + 1})`}>
+              <b>{chapter.stage}</b> <span>{chapter.figures.at(-1)![1]}</span>
+            </span>
+          ))}
+        </div>
+        <nav class="stages" aria-label={project.name + " story steps"}>
+          {project.chapters.map((chapter, i) => (
+            <a href={`#passage-${project.id}-${i + 1}`} aria-current={i === 0 ? "step" : undefined}>{chapter.stage}</a>
+          ))}
+        </nav>
       </div>
-      <div class="trail">
-        {project.chapters.map((chapter, i) => (
-          <div class="chapter" data-current={i === 0 ? "" : undefined} id={`passage-${project.id}-${i + 1}`} tabindex="-1">
-            <div class="passage">
-              <h3>{chapter.title}</h3>
-              <p>{chapter.text}</p>
+      <div class="over">
+        <div class="hook">
+          <div class="hook-card">
+            <h2 tabindex="-1" id={project.id + "-title"}>{project.question[0]} <em>{project.question[1]}</em></h2>
+            <dl class="figures">
+              {project.chapters[2].figures.slice(-3).map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+            </dl>
+            <p class="sample">Example record</p>
+          </div>
+        </div>
+        <div class="trail">
+          {project.chapters.map((chapter, i) => (
+            <div class="chapter" data-current={i === 0 ? "" : undefined} id={`passage-${project.id}-${i + 1}`} tabindex="-1">
+              <div class="passage">
+                <h3>{chapter.title}</h3>
+                <p>{chapter.text}</p>
+              </div>
+              <RecordWindow project={project.id} step={i + 1} chapter={chapter} />
               <div class="paging">
                 <a class="button advance" data-dossier-jump={!chapter.next || undefined}
                   href={chapter.next ? `#passage-${project.id}-${i + 2}` : "#work-" + project.id}>
                   {chapter.next ?? "View project"}
                   {!chapter.next && <span class="sr-only"> {project.name}</span>}
-                  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
                     <path d="M12 3v16m-7-7 7 7 7-7" />
                   </svg>
                 </a>
@@ -52,19 +81,8 @@ const chars = (question: string[]) => Math.max(...question.map(line => line.leng
                 {i === project.chapters.length - 1 && <a href="#overview">Choose another story</a>}
               </div>
             </div>
-            <div class="example" id={`story-${project.id}-${i + 1}`} tabindex="-1">
-              <p class="sample-heading">
-                Example record
-                <span class="state" data-status={chapter.status}>{chapter.status}</span>
-              </p>
-              <strong>{chapter.record}</strong>
-              <p>{chapter.check}</p>
-              <p class="owner">Owner · {chapter.owner}</p>
-              <button type="button" class="copy-record-link" hidden>Copy link<span class="sr-only"> to {chapter.record}</span></button>
-            </div>
-            <span class="stop" aria-hidden="true">{chapter.stage}</span>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </article>
   ))}
@@ -76,6 +94,7 @@ const chars = (question: string[]) => Math.max(...question.map(line => line.leng
   const stories = Array.from(document.querySelectorAll<HTMLElement>("[data-story]"));
   const choices = Array.from(document.querySelectorAll<HTMLAnchorElement>(".story-picker a"));
   const copyStatus = document.querySelector<HTMLElement>(".copy-record-status")!;
+  const followJob = document.querySelector<HTMLAnchorElement>("#follow-job")!;
   let active = 0;
 
   function mark<T extends HTMLElement>(items: ArrayLike<T>, index: number, value: string) {
@@ -85,31 +104,33 @@ const chars = (question: string[]) => Math.max(...question.map(line => line.leng
     });
   }
 
-  function showStep(story: HTMLElement, step: number) {
+  // The camera moves in from the first step on, and the same picture gets more pixels.
+  function sharpen(story: HTMLElement) {
+    story.querySelectorAll<HTMLImageElement>("img[data-close]").forEach(image => {
+      image.sizes = image.dataset.close!;
+      delete image.dataset.close;
+    });
+  }
+
+  function showStep(story: HTMLElement, step: number, look = step + 1) {
+    if (look) sharpen(story);
+    story.dataset.step = String(look);
     mark(story.querySelectorAll<HTMLAnchorElement>(".stages a"), step, "step");
     story.querySelectorAll<HTMLElement>(".chapter").forEach((chapter, i) => {
       chapter.toggleAttribute("data-current", i === step);
     });
   }
 
-  // The step under the middle of the screen is the one being read. The question
-  // and its route count as the first step.
+  // The step crossing the reading line is the one being read, and the camera goes there.
   const reading = new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting) continue;
       const story = target.closest<HTMLElement>("[data-story]")!;
-      showStep(story, Math.max(0, Array.from(story.querySelectorAll(".chapter")).indexOf(target)));
+      const step = Array.from(story.querySelectorAll(".chapter")).indexOf(target);
+      showStep(story, Math.max(0, step), step + 1);
     }
-  }, { rootMargin: "-50% 0px -50% 0px" });
-  for (const part of document.querySelectorAll("[data-story] > h2, [data-story] > .stages, .chapter")) reading.observe(part);
-
-  // The job marker waits near the middle of the screen. Tick a stop once it rises past it.
-  const passing = new IntersectionObserver(entries => {
-    for (const { target, boundingClientRect: box, rootBounds } of entries) {
-      target.toggleAttribute("data-passed", !!rootBounds && box.height > 0 && box.top < rootBounds.bottom);
-    }
-  }, { rootMargin: "0px 0px -54% 0px" });
-  for (const stop of document.querySelectorAll(".stop")) passing.observe(stop);
+  }, { rootMargin: "-62% 0px -38% 0px" });
+  for (const part of document.querySelectorAll(".hook, .chapter")) reading.observe(part);
 
   function follow(hash: string, initial = false) {
     const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
@@ -120,23 +141,42 @@ const chars = (question: string[]) => Math.max(...question.map(line => line.leng
     if (!switched && !initial) return;
     active = index;
     if (!initial) root.dataset.switched = "";
-    root.dataset.route = story.dataset.story;
     stories.forEach((item, i) => item.toggleAttribute("data-current", i === index));
     mark(choices, index, "true");
+    followJob.hash = `passage-${story.dataset.story}-1`;
     const chapter = target.closest<HTMLElement>(".chapter");
-    showStep(story, chapter ? Array.from(story.querySelectorAll(".chapter")).indexOf(chapter) : 0);
+    const step = chapter ? Array.from(story.querySelectorAll(".chapter")).indexOf(chapter) : -1;
+    showStep(story, Math.max(0, step), step + 1);
     (chapter ?? story.querySelector("h2")!).focus({ preventScroll: true });
-    // A sign above the question changes lines in place. Other links travel.
+    // A name beside the model swaps it in place. Other links travel.
     if (chapter) target.scrollIntoView({ behavior: "instant", block: "center" });
     else if (initial || scrollY > innerHeight) story.scrollIntoView({ behavior: "instant" });
   }
 
-  choices.forEach(link => link.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-    follow(link.hash);
-  }));
+  // Another business waits for its model, so the page never shows an empty floor.
+  function load(story: HTMLElement) {
+    const theme = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const images = Array.from(story.querySelectorAll<HTMLImageElement>(`.world img.${theme}`));
+    return Promise.all(images.map(async image => {
+      image.loading = "eager";
+      await image.decode().catch(() => {});
+    }));
+  }
+
+  let chosen = "";
+  choices.forEach((link, i) => {
+    for (const type of ["pointerenter", "focus"]) link.addEventListener(type, () => void load(stories[i]), { once: true });
+    link.addEventListener("click", async event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      chosen = link.hash;
+      mark(choices, i, "true");
+      await Promise.race([load(stories[i]), new Promise(done => setTimeout(done, 1500))]);
+      if (chosen !== link.hash) return;
+      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+      follow(link.hash);
+    });
+  });
   document.querySelectorAll<HTMLAnchorElement>(".records a").forEach(link => {
     link.addEventListener("click", event => {
       if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) follow(link.hash);
@@ -144,6 +184,27 @@ const chars = (question: string[]) => Math.max(...question.map(line => line.leng
   });
   addEventListener("hashchange", () => follow(location.hash));
   addEventListener("popstate", () => follow(location.hash));
+
+  // One sample decision per story. It changes this page only.
+  document.querySelectorAll<HTMLButtonElement>(".decide").forEach(button => {
+    button.hidden = false;
+    const record = button.closest<HTMLElement>(".example")!;
+    const state = record.querySelector<HTMLElement>(".state")!;
+    const before = { action: button.textContent!, status: state.dataset.status! };
+    const cells = Array.from(record.querySelectorAll<HTMLElement>("dd"), cell => ({ cell, from: cell.textContent!, to: cell.dataset.after! }));
+    let done = false;
+    button.addEventListener("click", () => {
+      done = !done;
+      for (const { cell, from, to } of cells) {
+        cell.textContent = done ? to : from;
+        cell.toggleAttribute("data-changed", done && from !== to);
+      }
+      state.textContent = state.dataset.status = done ? "Approved" : before.status;
+      button.textContent = done ? "Undo" : before.action;
+      record.toggleAttribute("data-done", done);
+      record.querySelector(".result")!.textContent = done ? button.dataset.result! : "";
+    });
+  });
 
   let copyTimer: number | undefined;
   document.querySelectorAll<HTMLButtonElement>(".copy-record-link").forEach(button => {
@@ -192,14 +253,26 @@ const chars = (question: string[]) => Math.max(...question.map(line => line.leng
   }, { rootMargin: "-40% 0px -60% 0px" });
   sections.forEach(section => place.observe(section));
 
+  // The button always shows one of its two arrows. Position decides which, so it
+  // also turns when a browser bar or an overscroll keeps the footer out of view.
   const pageEnd = document.querySelector<HTMLButtonElement>("#page-end")!;
-  new IntersectionObserver(entries => {
-    atEnd = entries.at(-1)!.intersectionRatio > .9;
-    pageEnd.setAttribute("aria-label", atEnd ? "Back to top" : "Scroll to bottom");
-    pageEnd.toggleAttribute("data-up", atEnd);
-    pageEnd.hidden = false;
-    markSection();
-  }, { threshold: [0, .9, 1] }).observe(document.querySelector("#bottom")!);
+  let queued = false;
+  function turn() {
+    queued = false;
+    const end = root.scrollHeight - innerHeight - scrollY < Math.min(240, innerHeight / 3);
+    if (end !== atEnd || pageEnd.hidden) {
+      atEnd = end;
+      pageEnd.setAttribute("aria-label", end ? "Back to top" : "Scroll to bottom");
+      pageEnd.toggleAttribute("data-up", end);
+      pageEnd.hidden = false;
+      markSection();
+    }
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(turn); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  new ResizeObserver(queue).observe(document.body);
+  turn();
   pageEnd.addEventListener("click", () => scrollTo({ top: atEnd ? 0 : root.scrollHeight }));
 
   follow(location.hash, true);

@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { commercialSystems, educationalDemo } from "../src/data/ledger-content";
-import { about, inquiry, linkedInUrl, maintenanceIntro, phases, practices, processIntro, projectIntro, services } from "../src/data/site-content";
+import { about, inquiry, linkedInUrl, maintenanceIntro, opening, phases, practices, processIntro, projectIntro, services } from "../src/data/site-content";
 
 const assets = ".cloudflare/output/v1/workers/default/assets";
 const built = existsSync(join(assets, "index.html"));
@@ -56,7 +56,7 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(notFound).toContain('<meta name="robots" content="noindex"');
     expect(html).toContain('<meta property="og:site_name" content="Delegate Ops"');
     const imageUrl = `${home}social/delegate-ops.png`;
-    const imageAlt = "Delegate Ops offers custom websites and web apps. Four colored lines meet at one station.";
+    const imageAlt = "Delegate Ops offers custom websites and web apps. A green truck leaves a scale model of a port.";
     for (const [property, value] of Object.entries({
       "og:image": imageUrl, "og:image:type": "image/png", "og:image:width": "1280",
       "og:image:height": "640", "og:image:alt": imageAlt,
@@ -121,11 +121,12 @@ describe.skipIf(!built)("Compiled website", () => {
     for (const { chapters, question } of commercialSystems) {
       expect(md).toContain(question.join(" "));
       expect(html).toContain(`${question[0]} <em>${question[1]}</em>`);
-      for (const { title, text, record, owner, check, status } of chapters) {
+      for (const { title, text, record, owner, check, status, figures } of chapters) {
         for (const line of [title, text, record, owner, check, status]) expect(md).toContain(line);
+        for (const [label, value] of figures) expect(md).toContain(`- ${label}: ${value}`);
       }
     }
-    for (const line of [...projectIntro, ...services.flat(), ...processIntro, ...phases, ...practices.flat(), maintenanceIntro, ...about, ...inquiry]) {
+    for (const line of [opening.headline, opening.text, ...projectIntro, ...services.flat(), ...processIntro, ...phases, ...practices.flat(), maintenanceIntro, ...about, ...inquiry]) {
       expect(md).toContain(line);
     }
     const targets = Array.from(md.matchAll(/\(https:\/\/delegateops\.business\/#([\w-]+)\)/g), match => match[1]);
@@ -143,6 +144,9 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(html).toContain('class="skip-link" href="#bottom">Skip to footer</a>');
     expect(html.match(/id="page-end"/g)).toHaveLength(1);
     expect(html.split("</footer>")[1]).toContain('<button type="button" id="page-end" aria-label="Scroll to bottom" hidden>');
+    const arrow = html.split('id="page-end"')[1].split("</button>")[0];
+    expect(arrow).toContain('class="down"');
+    expect(arrow).toContain('class="up"');
     expect(html).not.toContain('id="page-top"');
     expect(nav.match(/data-section/g)).toHaveLength(5);
     expect([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1])).toEqual([
@@ -152,7 +156,7 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(header).not.toMatch(/<a\b[^>]*>\s*Contact\s*<\/a>/i);
     const footer = html.split('<footer id="bottom"')[1].split("</footer>")[0];
     expect(footer).toContain('tabindex="-1"');
-    expect(footer).toContain('<noscript><a href="#top">Back to top</a></noscript>');
+    expect(footer).toContain('<a href="#top">Back to top</a>');
     expect(footer).not.toContain('id="page-end"');
   });
 
@@ -166,10 +170,8 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(contact).toMatch(/class="contact-options"[\s\S]*class="contact-actions"[\s\S]*id="turnstile-widget-slot" hidden[\s\S]*id="revealed-email-container" hidden[\s\S]*id="turnstile-status-msg"[^>]*hidden/);
     expect(read("index.md").toString()).toContain(`[Connect on LinkedIn](${linkedInUrl})`);
     expect(html).not.toMatch(/<(?:script|iframe)\b[^>]*src="[^"]*linkedin/i);
-    for (const name of ["LI-In-Bug.png", "InBug-White.png"]) {
-      expect(contact).toContain(`src="/linkedin/${name}"`);
-      expect(read("linkedin/" + name).length).toBeGreaterThan(0);
-    }
+    expect(contact).toContain('src="/linkedin/InBug-White.png"');
+    expect(read("linkedin/InBug-White.png").length).toBeGreaterThan(0);
   });
 
   it("ships the adaptive tab icon and all three theme choices", () => {
@@ -227,7 +229,9 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(html.match(/class="copy-record-status sr-only" role="status"/g)).toHaveLength(1);
     for (const id of ["logistics", "medical-supplies", "auto-repair", "construction"]) {
       const story = html.split(`data-story="${id}"`)[1].split("</article>")[0];
-      expect(story).toMatch(/<div class="route" aria-hidden="true">/);
+      expect(story).toMatch(/<div class="view" role="img" aria-label="Scale model of [^"]+">/);
+      expect(story.match(/class="tag"/g)).toHaveLength(4);
+      expect(story.match(/class="button decide" data-result="[^"]+" hidden>/g)).toHaveLength(1);
       expect(story.match(/class="copy-record-link" hidden>Copy link/g)).toHaveLength(4);
       expect(html).toContain(`href="#case-${id}"`);
       for (let step = 1; step <= 4; step++) {
@@ -247,11 +251,11 @@ describe.skipIf(!built)("Compiled website", () => {
       chapters.forEach((chapter, index) => {
         const passage = html.split(`id="passage-${id}-${index + 1}"`)[1]
           .split(/class="chapter"|<\/article>/)[0];
-        const example = passage.split('<div class="example"')[1].split("</div>")[0];
+        const example = passage.split('<div class="example"')[1].split('<div class="paging"')[0];
         expect(example).not.toMatch(/^[^>]*hidden/);
         expect(example).toMatch(/class="sample-heading">\s*Example record/);
         expect(example).toContain(`Owner · ${chapter.owner}`);
-        for (const value of [chapter.record, chapter.check, chapter.owner, chapter.status]) {
+        for (const value of [chapter.record, chapter.check, chapter.owner, chapter.status, ...chapter.figures.flat()]) {
           expect(example).toContain(value);
         }
         expect(passage).toContain(`href="#work-${id}"`);
@@ -327,6 +331,33 @@ describe.skipIf(!built)("Compiled website", () => {
         expect(after[i].points.every((value, j) => Math.abs(points[j] - value) <= .050001)).toBe(true);
       });
     }
+  });
+
+  it("ships every picture in a day and a night version and loads only the one on show", () => {
+    for (const page of ["index.html", "404.html"]) {
+      const images = read(page).toString().match(/<img\b[^>]*\/_astro\/[^>]*>/g) ?? [];
+      expect(images.length).toBeGreaterThan(0);
+      for (const image of images) {
+        expect(image).toContain('loading="lazy"');
+        for (const [file] of image.matchAll(/\/_astro\/[\w.-]+\.avif/g)) {
+          expect(read(file.slice(1)).length, file).toBeLessThan(400 * 1024);
+        }
+      }
+      const count = (theme: string) => images.filter(image => image.includes(`class="${theme}"`)).length;
+      expect(count("light")).toBe(count("dark"));
+    }
+  });
+
+  it("shows a real screen from both live demos and a record beside every commercial project", () => {
+    const html = read("index.html").toString();
+    const screens = html.match(/<img class="demo-view"[^>]*>/g) ?? [];
+    expect(screens).toHaveLength(2);
+    for (const screen of screens) {
+      expect(screen).toMatch(/alt="[^"]{20,}"/);
+      expect(read(screen.match(/src="\/([^"]+\.avif)"/)![1]).length).toBeLessThan(200 * 1024);
+    }
+    const glimpses = html.match(/<span class="glimpse">[\s\S]*?Example record/g) ?? [];
+    expect(glimpses).toHaveLength(4);
   });
 
   it("keeps the opening page under 70 KiB with its one font", () => {

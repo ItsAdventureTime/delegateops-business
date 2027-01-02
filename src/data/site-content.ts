@@ -1,3 +1,9 @@
+export const opening = {
+  headline: "See where every job stands.",
+  text: "I build custom web apps that keep the budget, the approval and the receipts on one record.",
+  action: "Follow a sample job",
+};
+
 export const projectIntro = [
   "I built these four apps through one client in July and August 2026.",
   "Open a project to see what the team needed and what I built. You can try the logistics app with sample records.",
@@ -24,6 +30,13 @@ export const phases = [
   "We check the calculations together and try requests the system should accept or reject.",
   "I set up hosting and backups and give you the software and instructions.",
   "If you want support after handover, we agree on what I’ll maintain.",
+];
+
+/** The seven steps in three parts, each with its own model. */
+export const phaseGroups = [
+  { title: "Map the work", model: "mapping", from: 1, to: 2 },
+  { title: "Build it and try it", model: "trying", from: 3, to: 5 },
+  { title: "Hand it over", model: "handover", from: 6, to: 7 },
 ];
 
 export const practices = [

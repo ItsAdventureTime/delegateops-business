@@ -2,41 +2,38 @@
 import NextSection from "./NextSection.astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
 import { projectIntro } from "../data/site-content";
-import Pictogram from "./Pictogram.astro";
+import Model from "./Model.astro";
+import Glimpse from "./Glimpse.astro";
 import WorkflowSpecimen from "./WorkflowSpecimen.astro";
 
-const lines = commercialSystems.map(({ id }) => id);
+// The step whose record says most about each project.
+const glimpses: Record<string, number> = { logistics: 1, "medical-supplies": 3, "auto-repair": 2, construction: 3 };
 ---
 
 <section class="projects" id="work" aria-labelledby="work-title">
   <div class="project-intro">
-    <div class="bundle" aria-hidden="true">
-      {lines.map((id, n) => <i data-line={id} style={`--n:${n}`}></i>)}
-    </div>
     <h2 id="work-title">Custom software for four businesses</h2>
     <div>{projectIntro.map(text => <p>{text}</p>)}</div>
   </div>
   <div class="project-header">
-    <div class="bundle" aria-hidden="true">
-      {lines.map((id, n) => <i data-line={id} style={`--n:${n}`}></i>)}
-    </div>
     <h3>Commercial projects</h3>
     <button type="button" id="toggle-all-dossiers" hidden>Expand all projects</button>
   </div>
-  {[...commercialSystems, educationalDemo].map((item, row) => (
+  {[...commercialSystems, educationalDemo].map(item => (
     <>
       {item === educationalDemo && <h3 class="education">Classroom project</h3>}
-      <div class="band">
-      {/* Later lines pass a project on their way down to their own. */}
-      {row < 3 && <div class="bundle" aria-hidden="true">
-        {lines.slice(row + 1).map((id, i) => <i data-line={id} style={`--n:${row + 1 + i}`}></i>)}
-      </div>}
-      <details id={"work-" + item.id} data-dossier-details data-line={item === educationalDemo ? undefined : item.id} style={`--n:${Math.min(row, 3)}`}>
+      <details id={"work-" + item.id} data-dossier-details>
         <summary>
-          <Pictogram id={item.id} size={72} />
-          <span class="project-name">{item.name}{item.demo && <small>Live demo available</small>}</span>
-          <span class="project-task">{item.summary}</span>
-          <span class="toggle" aria-hidden="true"></span>
+          <span class="project-view" aria-hidden="true">
+            <Model name={"chapters" in item ? "project-" + item.id : "gear"} />
+            {"chapters" in item && <Glimpse chapter={item.chapters[glimpses[item.id]]} />}
+          </span>
+          <span class="project-label">
+            <span class="project-name">{item.name}</span>
+            <span class="project-task">{item.summary}</span>
+            {item.demo && <span class="project-demo">Live demo available</span>}
+            <span class="toggle" aria-hidden="true"></span>
+          </span>
         </summary>
         <div class="project-body">
           <div>
@@ -55,7 +52,6 @@ const lines = commercialSystems.map(({ id }) => id);
           </div>
         </div>
       </details>
-      </div>
     </>
   ))}
   <div class="section-end"><NextSection href="#capabilities" label="See how I can help" /></div>

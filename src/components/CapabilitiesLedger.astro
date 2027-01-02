@@ -1,12 +1,15 @@
 ---
 import NextSection from "./NextSection.astro";
+import Model from "./Model.astro";
 import { services } from "../data/site-content";
+
+const models = ["waiting", "approval", "gatepass", "servers", "moving"];
 ---
 
-<section id="capabilities" class="services railed">
+<section id="capabilities" class="services">
   <h2>How I can help</h2>
   <dl>
-    {services.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+    {services.map(([title, text], i) => <div><Model name={models[i]} /><dt>{title}</dt><dd>{text}</dd></div>)}
   </dl>
   <NextSection href="#method" label="How a project works" />
 </section>

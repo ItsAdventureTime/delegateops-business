@@ -1,18 +1,26 @@
 ---
 import NextSection from "./NextSection.astro";
-import { phases, practices, maintenanceIntro, processIntro } from "../data/site-content";
+import Model from "./Model.astro";
+import { phaseGroups, phases, practices, maintenanceIntro, processIntro } from "../data/site-content";
 ---
 
-<section class="process" id="method">
-  <div>
-    <div class="process-intro">
-      <h2>Who runs the system?</h2>
-      {processIntro.map(text => <p>{text}</p>)}
-    </div>
+<section class="process night" id="method">
+  <div class="process-intro">
+    <h2>Who runs the system?</h2>
+    {processIntro.map(text => <p>{text}</p>)}
   </div>
+  <Model name="meeting" only="dark" class="meeting" />
   <div class="phases">
     <h3>How a project works</h3>
-    <ol>{phases.map((phase) => <li>{phase}</li>)}</ol>
+    <div class="phase-groups">
+      {phaseGroups.map(({ title, model, from, to }) => (
+        <div>
+          <Model name={model} only="dark" />
+          <h4>{title}</h4>
+          <ol start={from} style={`counter-reset:phase ${from - 1}`}>{phases.slice(from - 1, to).map(phase => <li>{phase}</li>)}</ol>
+        </div>
+      ))}
+    </div>
   </div>
   <details id="stewardship">
     <summary>How I maintain the system <span class="toggle" aria-hidden="true"></span></summary>

@@ -31,12 +31,12 @@ await Promise.all(
 // Match the tab to the browser chrome while retaining the original favicon export.
 const favicon = await readFile(resolve(srcDir, "favicon.svg"), "utf8");
 await writeFile(resolve(destDir, "tab-icon.svg"), favicon.replace("</svg>", `  <style>
-    #ground { fill: #d9e1e3; }
-    #verified-micro { fill: #1c3fb7; }
+    #ground { fill: #e4e8ec; }
+    #verified-micro { fill: #065f46; }
     @media (prefers-color-scheme: dark) {
-      #ground { fill: #16212b; }
-      #ledger-micro { fill: #e6ecec; }
-      #verified-micro { fill: #93b4ff; }
+      #ground { fill: #131c2b; }
+      #ledger-micro { fill: #e8edf2; }
+      #verified-micro { fill: #4fc79a; }
     }
   </style>
 </svg>`));
@@ -72,10 +72,10 @@ for (const [source, name, viewBox] of [
   if (!artwork.includes('id="wordmark"')) throw new Error("Missing logo artwork in " + source);
   await writeFile(resolve(destDir, name + ".svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}">
   <style>
-    #descriptor { fill: #3a475f; }
+    #descriptor { fill: #3a4658; }
     @media (prefers-color-scheme: dark) {
-      #wordmark { fill: #e6ecec; }
-      #descriptor { fill: #bccad2; }
+      #wordmark { fill: #e8edf2; }
+      #descriptor { fill: #b6c2d0; }
     }
   </style>
   ${artwork}`);

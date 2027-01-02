@@ -1,11 +1,18 @@
 ---
 import BrandMark from "./BrandMark.astro";
+import Model from "./Model.astro";
 import NextSection from "./NextSection.astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
+import { screen } from "../lib/pictures";
 import { about, backgroundUrl, inquiry, linkedInUrl } from "../data/site-content";
+
+const screens: Record<string, [alt: string, width: number, height: number]> = {
+  logistics: ["Expense record in the demo. Cash released, actual spend and the difference, with an approved request for port storage below.", 1300, 800],
+  "iron-district": ["Product page in the demo shop. Adjustable dumbbells with their price, the stock left and an Add to cart button.", 1300, 800],
+};
 ---
 
-<section id="practice" class="about railed">
+<section id="practice" class="about">
   <h2>About Delegate Ops</h2>
   <div class="founder"><BrandMark /></div>
   <div class="about-text">
@@ -14,33 +21,33 @@ import { about, backgroundUrl, inquiry, linkedInUrl } from "../data/site-content
   </div>
   <div class="demo-list">
     <h3>Try a live demo</h3>
-    {[...commercialSystems, educationalDemo].map(({ demo, demoAction }) => demo && (
-      <p>
-        <a href={demo.url}>{demoAction}</a>
-        <span>{demo.label}</span>
-      </p>
+    {[...commercialSystems, educationalDemo].map(({ id, demo, demoAction }) => demo && (
+      <div>
+        <img class="demo-view" src={screen(id)} alt={screens[id][0]} width={screens[id][1]} height={screens[id][2]} loading="lazy" decoding="async" />
+        <p>
+          <a href={demo.url}>{demoAction}</a>
+          <span>{demo.label}</span>
+        </p>
+      </div>
     ))}
   </div>
   <NextSection href="#inquire" label="Tell me about your project" />
 </section>
 <section id="inquire" class="contact">
-  <div class="contact-intro railed">
+  <div class="arrivals" aria-hidden="true">
+    {["auto-repair", "logistics", "medical-supplies"].map(id => <Model name={id + "-job"} class={id} />)}
+  </div>
+  <div class="contact-intro">
     <h2>What’s slowing you down?</h2>
     <div>{inquiry.map((paragraph) => <p>{paragraph}</p>)}</div>
   </div>
-  <div class="terminus">
-    <div class="arrivals" aria-hidden="true">
-      {commercialSystems.map(({ id }, n) => <i data-line={id} style={`--n:${n}`}></i>)}
-      <span class="interchange"></span>
-    </div>
     <div class="contact-options">
       <p id="turnstile-intro">Cloudflare Turnstile checks for bots before you see my email address.</p>
       <noscript>Enable JavaScript to run the check and see my email address.</noscript>
       <div class="contact-actions">
         <button type="button" class="button" id="activate-turnstile-btn" hidden>Show email address</button>
         <a class="button linkedin" href={linkedInUrl} aria-label="Connect on LinkedIn">
-          <img class="linkedin-blue" src="/linkedin/LI-In-Bug.png" width="635" height="540" alt="" loading="lazy" />
-          <img class="linkedin-white" src="/linkedin/InBug-White.png" width="840" height="779" alt="" loading="lazy" />
+          <img src="/linkedin/InBug-White.png" width="840" height="779" alt="" loading="lazy" />
           Connect
         </a>
       </div>
@@ -51,7 +58,6 @@ import { about, backgroundUrl, inquiry, linkedInUrl } from "../data/site-content
       </div>
       <p id="turnstile-status-msg" role="status" aria-live="polite" hidden></p>
     </div>
-  </div>
 </section>
 
 <script>

@@ -1,0 +1,21 @@
+---
+import { picture, places, themes } from "../lib/pictures";
+
+interface Props { id: string; first?: boolean }
+const { id, first = false } = Astro.props;
+const [left, top, width] = places[id].job;
+const widths = [1440, 2880, 4320];
+// The opening shows the whole model. The story asks for more pixels when the camera moves in.
+const wide = "(width < 66rem) max(100vw, 64vh), max(100vw, 160vh)";
+const close = "(width < 66rem) max(230vw, 147vh), max(230vw, 368vh)";
+---
+
+<div class="world">
+  {themes.map(theme => (
+    <img class={theme} src={picture(`${id}-${theme}-1440`)} srcset={widths.map(w => `${picture(`${id}-${theme}-${w}`)} ${w}w`).join(", ")}
+      sizes={wide} data-close={close} width="1440" height="900" alt="" loading="lazy" decoding={first ? "auto" : "async"} fetchpriority={first ? "high" : undefined} />
+  ))}
+  <span class="job" style={`left:${left * 100}%;top:${top * 100}%;width:${width * 100}%`}>
+    {themes.map(theme => <img class={theme} src={picture(`${id}-job-${theme}`)} alt="" loading="lazy" decoding="async" />)}
+  </span>
+</div>

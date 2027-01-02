@@ -1,6 +1,6 @@
 ---
 import sofiaSans from "../../assets/fonts/sofia-sans-latin-wght-normal.woff2?url";
-import "../../tokens/through-line.css";
+import "../../tokens/scale-model.css";
 import "../styles/site.css";
 import "../styles/motion.css";
 import { commercialSystems } from "../data/ledger-content";
@@ -21,7 +21,7 @@ const {
 const home = new URL("/", Astro.site ?? "https://delegateops.business").href;
 const canonicalUrl = new URL(canonicalPath, home).href;
 const socialImage = new URL("social/delegate-ops.png", home).href;
-const socialImageAlt = "Delegate Ops offers custom websites and web apps. Four colored lines meet at one station.";
+const socialImageAlt = "Delegate Ops offers custom websites and web apps. A green truck leaves a scale model of a port.";
 
 const orgSchema = {
   "@type": "Organization",
@@ -69,7 +69,7 @@ const websiteSchema = {
 ---
 
 <!DOCTYPE html>
-<html lang="en" id="top" data-route="logistics">
+<html lang="en" id="top">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -83,8 +83,8 @@ const websiteSchema = {
     </>}
     {canonicalPath === "/404" && <meta name="robots" content="noindex" />}
 
-    <meta name="theme-color" data-scheme="light" content="#D9E1E3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" data-scheme="dark" content="#16212B" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" data-scheme="light" content="#E4E8EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" data-scheme="dark" content="#131C2B" media="(prefers-color-scheme: dark)" />
     <!-- Choose the theme and motion setting before the first paint. -->
     <script is:inline>
       document.documentElement.classList.add("js");

@@ -2,7 +2,7 @@ import type { APIRoute } from "astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
 import { projectText } from "../lib/project-markdown";
 import {
-  about, backgroundUrl, inquiry, linkedInUrl, maintenanceIntro, phases,
+  about, backgroundUrl, inquiry, linkedInUrl, maintenanceIntro, opening, phases,
   practices, processIntro, projectIntro, services,
 } from "../data/site-content";
 
@@ -11,6 +11,7 @@ export const GET: APIRoute = ({ site }) => {
   const markdown = [
     "# Delegate Ops",
     "Juan Karlo de Guzman builds custom websites and web apps for businesses worldwide.",
+    `${opening.headline} ${opening.text}`,
     `[Interactive website](${home}) · [Individual projects in Markdown](${home}llms.txt)`,
     "## Commercial projects",
     ...projectIntro,

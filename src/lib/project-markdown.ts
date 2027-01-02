@@ -10,6 +10,7 @@ export function projectText(project: PortfolioProject, home: string, level = 3) 
     chapter.text,
     `**Example record** · ${chapter.record} · ${chapter.status} · ${chapter.owner}`,
     chapter.check,
+    "Sample figures\n\n" + chapter.figures.map(([label, value]) => `- ${label}: ${value}`).join("\n"),
   ].join("\n\n")) : [];
   return [
     `${heading} [${project.name}](${home}#work-${project.id})`,
