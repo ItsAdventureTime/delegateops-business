@@ -24,13 +24,14 @@ node_modules/
 !.env.example
 !.dev.vars.example
 
+# Retired files kept on this computer only
+/not-needed-now-2027/
+
 # Local workspace and review files
 /.serena/
-/.taste-skill/look/
-/.unslop-anything/visits/
-/.unslop-anything/wiring.json
-/anti-slop/audit-*.md
-/anti-slop/follow-up-*.md
+/.taste-skill/
+/.unslop-anything/
+/anti-slop/
 /.impeccable/config.local.json
 /.impeccable/hook.cache.json
 /.impeccable/questions/
