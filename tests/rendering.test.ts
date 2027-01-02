@@ -356,7 +356,7 @@ describe.skipIf(!built)("Compiled website", () => {
       expect(screen).toMatch(/alt="[^"]{20,}"/);
       expect(read(screen.match(/src="\/([^"]+\.avif)"/)![1]).length).toBeLessThan(200 * 1024);
     }
-    const glimpses = html.match(/<span class="glimpse">[\s\S]*?Example record/g) ?? [];
+    const glimpses = html.match(/<span class="glimpse" aria-hidden="true">[\s\S]*?Example record/g) ?? [];
     expect(glimpses).toHaveLength(4);
   });
 

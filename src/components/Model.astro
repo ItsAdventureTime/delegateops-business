@@ -5,10 +5,12 @@ import { picture, sizes, themes } from "../lib/pictures";
 interface Props { name: string; class?: string; only?: "light" | "dark" }
 const { name, class: className, only } = Astro.props;
 const [width, height] = sizes[name];
+// The large ones also come at 1,200 pixels for smaller screens.
+const small = (file: string) => (width > 1400 ? `${picture(file + "-1200")} 1200w, ${picture(file)} ${width}w` : undefined);
 ---
 
 <span class:list={["model", className]}>
   {(only ? [only] : themes).map(theme => (
-    <img class={only ? undefined : theme} src={picture(`${name}-${theme}`)} width={width} height={height} alt="" loading="lazy" decoding="async" />
+    <img class={only ? undefined : theme} src={picture(`${name}-${theme}`)} srcset={small(`${name}-${theme}`)} sizes={width > 1400 ? "(width < 66rem) 100vw, 56vw" : undefined} width={width} height={height} alt="" loading="lazy" decoding="async" />
   ))}
 </span>

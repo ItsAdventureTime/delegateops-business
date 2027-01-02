@@ -26,13 +26,15 @@ const glimpses: Record<string, number> = { logistics: 1, "medical-supplies": 3, 
         <summary>
           <span class="project-view" aria-hidden="true">
             <Model name={"chapters" in item ? "project-" + item.id : "gear"} />
-            {"chapters" in item && <Glimpse chapter={item.chapters[glimpses[item.id]]} />}
           </span>
           <span class="project-label">
             <span class="project-name">{item.name}</span>
             <span class="project-task">{item.summary}</span>
-            {item.demo && <span class="project-demo">Live demo available</span>}
-            <span class="toggle" aria-hidden="true"></span>
+            {"chapters" in item && <Glimpse chapter={item.chapters[glimpses[item.id]]} />}
+            <span class="project-open">
+              <span class="project-button"><span class="more">See what I built</span><span class="less">Close</span> <span class="toggle" aria-hidden="true"></span></span>
+              {item.demo && <span class="project-demo">Live demo available</span>}
+            </span>
           </span>
         </summary>
         <div class="project-body">
