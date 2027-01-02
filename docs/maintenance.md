@@ -115,7 +115,7 @@ Edit the [source logos](../assets/logo/) and check the [design rules](../DESIGN.
 1. Get [three.js](https://threejs.org/) and [Playwright](https://playwright.dev/docs/browsers) without adding them to the project: `npm install --no-save three@0.188.0 playwright`. Then run `npx playwright install chromium`.
 2. Render a quick draft of one scene: `node scripts/scenes/shoot.mjs draft 1440 12 auto-repair`. The numbers are the width and the count of light samples.
 3. Render everything at full quality: `node scripts/scenes/shoot.mjs final 4320 110`. Without a graphics card, leave it running for an hour or more.
-4. Convert the pictures: `node scripts/scenes/encode.mjs final`. It writes [assets/scenes](../assets/scenes/) and the positions in [scenes.json](../src/data/scenes.json). The `pins` in a scene set what each tag points at.
+4. Convert the pictures: `node scripts/scenes/encode.mjs final`. It writes [assets/scenes](../assets/scenes/) and the positions in [scenes.json](../src/data/scenes.json). The `pins` in a scene set what each tag points at. The script also fades the empty floor at the top and bottom, so the picture meets the page without an edge. If you change the page background in the color file, update `floors` in the script too.
 
 The two demo pictures in About are cropped screenshots in [assets/screens](../assets/screens/). When a demo changes, take a new screenshot at the same 1300 × 800 size. Crop out the client’s name and logo.
 

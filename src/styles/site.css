@@ -439,7 +439,7 @@ summary:hover .toggle { color: var(--bi-on-accent); background: var(--bi-accent)
   .story-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 40rem; margin-top: 1rem; }
   .story-picker a { min-height: 3rem; padding-inline: .625rem; font-size: 1.0625rem; line-height: 1.1; }
   .stage { z-index: 2; background: var(--bi-background); }
-  .stories article { --ax: .5; --x: .58; }
+  .stories article { --ax: .5; --x: .58; --ay: 0; --y: .05; }
   .stories article:not([data-step="0"]) { --ax: .5; --ay: .6; }
   .view > * { --w: max(100cqw, 160cqh); }
   .tag { font-size: 1rem; translate: clamp(.5rem, var(--left) + var(--w) * var(--z) * var(--px) - 50%, 100cqw - 100% - .5rem) calc(var(--top) + var(--h) * var(--z) * var(--py) - 100% - 1.875rem); }
