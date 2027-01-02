@@ -45,7 +45,7 @@ The rows represent studying the work, building the application and maintaining i
 
 ### Motion on the website
 
-The website keeps the original paths and gives the approval block the color of the selected line. In About, the five pieces travel different distances as the reader scrolls and close up into the original mark. Keep the name still and leave the channels open throughout.
+The website keeps the original paths. Its approval block uses `#065F46` in the light theme and `#4FC79A` in the dark one. In About, the five pieces travel different distances as the reader scrolls and close up into the original mark. Keep the name still and leave the channels open throughout.
 
 When motion is off, show the complete mark immediately. Use the static lockups in documents and printed material.
 
@@ -79,30 +79,31 @@ Avoid six common mistakes, including two specific to this mark:
 
 ## 3. Color, type and print
 
-Use [Through line](../tokens/through-line.css) for new public pages. The [brand bible](brand-bible.html) shows both themes. [DESIGN.md](../DESIGN.md) lists the pairs and contrast ratios. Keep the original exports in `tokens/` for existing application integrations and print matching.
+Use [Scale model](../tokens/scale-model.css) for new public pages. The [brand bible](brand-bible.html) shows both themes. [DESIGN.md](../DESIGN.md) lists the pairs and contrast ratios. Keep the original exports in `tokens/` for existing application integrations and print matching.
 
-- Give each industry its own line color. Cobalt is Logistics, green is Medical supplies, red is Auto repair and plum is Construction. Iron District uses ink.
-- Use the line color for the route, the buttons and the current link. Set text on it in the matching on-line color.
-- Always spell out Approved, Pending review or Needs revision and give each one its own shape. Never use a line color to mean a status.
-- Set every word in Sofia Sans. Use 900 for questions and titles, 800 for buttons and labels, 400 for reading. Use tabular figures for amounts. Keep prose within 60 characters per line.
-- Put the closing phrase of a story question on a new line. Keep phrases like “the extra repair?” together when they fit.
+- Build pages from navy, platinum and steel. Use green for the job being followed, the figure that matters and the next action.
+- Give every business the same palette. Tell them apart by name and by what their model shows.
+- Always spell out Approved, Pending review or Needs revision and give each one its own shape. Never use color alone to mean a status.
+- Set every word in Sofia Sans. Use 800 for titles and buttons, 600 to 700 for labels and links, 400 for reading. Use tabular figures for amounts. Keep prose within 60 characters per line.
 - Avoid white glare, sepia, pure black, gradients, glows and decorative blur. Check text and controls against each actual surface, following [GOV.UK’s functional color guidance](https://design-system.service.gov.uk/styles/colour/).
 
 For printed proposals, use the clean horizontal signature and the full business name. Show scope, delivery, handover and optional support separately. Include the owner and date. Keep the statement readable in a single ink.
 
 The print reference is Swiss Cool Platinum (`#ECEFF2`). Gallery Matte Chalk (`#EDEDEB`) and Sage Quartz Mist (`#E9EFEC`) are alternatives. Use CIELAB D50 values from [the original palette](../tokens/palette.json) and request a proof on the intended stock.
 
-### Drawing a line
+### Showing the work
 
-Start the line at the left edge and carry it under the question. Bend it at 45 degrees and keep its width the same throughout. Mark every stop with a ringed circle and a name.
+Show the place where a decision happens. A port, a warehouse, a repair shop and a building site each have a [scale model](../assets/scenes/), rendered from one set of parts at one angle. Use the light picture on `#E4E8EC` and the dark one on `#131C2B`, because the floor in the picture has the same color as the page.
 
-Use one solid sign per industry, such as the truck or the crane. Cut wheels and lamps out of the shape so it reads at 26 pixels. [Pictogram.astro](../src/components/Pictogram.astro) holds all five signs on one 48-unit grid.
+Keep the job green and everything else white, steel or navy. Put the sample record next to the model and say that it’s an example. Leave client names, logos and real figures out.
 
-Put the decision in words beside the line. A reader who switches off motion should see the same decision and the same next action.
+Draw a small object only when it explains something. The clipboard stands for approvals and the filing cabinet for records. Leave a space empty when no object would help.
+
+Put the decision in words beside the picture. A reader who can’t see the model should get the same decision and the same next action.
 
 ## 4. Domain boundaries and demo disclosures
 
-**Connect** opens Juan Karlo’s personal profile. Give the link the accessible name **Connect on LinkedIn**. In the light theme, use the blue [LinkedIn mark](https://brand.linkedin.com/downloads) on a pale blue button. In the dark theme, use the white mark on LinkedIn blue. Keep the original proportions and follow [LinkedIn’s logo guidelines](https://brand.linkedin.com/in-logo).
+**Connect** opens Juan Karlo’s personal profile. Give the link the accessible name **Connect on LinkedIn**. Use the black [LinkedIn mark](https://brand.linkedin.com/downloads) in the light theme and the white one in the dark theme, on a plain button. Green stays the only accent. Keep the original proportions and follow [LinkedIn’s logo guidelines](https://brand.linkedin.com/in-logo).
 
 `delegateops.business` represents the business practice and its software portfolio. Keep it separate from Juan Karlo's individual sites:
 

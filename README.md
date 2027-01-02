@@ -4,13 +4,13 @@ I build websites and web apps for businesses worldwide. This site shows how four
 
 [Visit the website](https://delegateops.business/) · [Browse the screenshots](docs/gallery.md) · [Explore the projects](https://delegateops.business/#work) · [Run a local copy](docs/maintenance.md#run-a-local-copy)
 
-**What did that shipment cost?** Follow one trip along a colored line, from the cash request to the client’s bill. Choose **Who approves it?** to ride to the next stop. At Receipts, check how much of the advance the team still needs to account for.
+The homepage opens on a scale model of a port. Choose **Follow a sample job** and the camera moves to the office, where a green truck waits for its cash request. Three more steps lead to the client’s bill.
 
-Each step shows an example record with the person who signs it. **Copy link** gives you an address for that record. **View project** opens the software behind the story.
+Each step shows a sample record with the person who signs it. In the third step you make the call. Add a missing receipt and watch the balance change, or approve an extra repair. **Undo** puts the first figures back.
 
-Pick another industry from the signs and the page switches to that line and its color. Cobalt is Logistics, green is Medical supplies, red is Auto repair and plum is Construction.
+Three more models show a medical warehouse, a repair shop and a building site. **View project** opens the software behind each one. The names and figures in the records are made up.
 
-The header links to Stories, Projects, Services, Process and About. The arrow in the lower right takes you to the footer and back. For a still page, turn off **Motion** in the header. The site also follows your device’s reduced motion setting.
+The header links to Stories, Projects, Services, Process and About. The arrow in the lower right takes you to the footer. At the bottom it points up and brings you back to the top. For a still page, turn off **Motion** in the header. The site also follows your device’s reduced motion setting.
 
 Have a project in mind? [Find my email address](https://delegateops.business/#inquire) or [connect with me on LinkedIn](https://www.linkedin.com/in/juan-karlo-de-guzman-51b79517/).
 
@@ -19,7 +19,7 @@ Try the [light theme](https://delegateops.business/?theme=light) or the [dark th
 <a href="https://delegateops.business/#overview">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/homepage-dark.jpg">
-    <img src="docs/homepage.jpg" alt="A thick blue line carries a shipment past four stops, from Budget to Billing, beside three thinner lines for the other industries">
+    <img src="docs/homepage.jpg" alt="A scale model of a port with cranes, a ship and an office, beside a sample record for a shipment budget">
   </picture>
 </a>
 
@@ -57,6 +57,7 @@ Astro builds the website and Markdown files from the same stories. Cloudflare ad
 | Read about the work | [Company profile](docs/company-profile.md) |
 | Edit a story or run the tests | [Maintenance guide](docs/maintenance.md) |
 | See what the browser downloads | [Page speed](docs/performance.md) |
+| Change a model or render it again | [How to render the models](docs/maintenance.md#render-the-models) |
 | Understand the layout and motion | [Design guide](DESIGN.md) |
 | See the typeface | [Type samples](docs/brand-bible.html#voice) · [Font file and license](assets/fonts/) |
 | Use the logo, colors or writing guidelines | [Brand guidelines](docs/brand-guidelines.md) · [Brand bible](docs/brand-bible.html) |
