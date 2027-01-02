@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Harbor from "../components/Harbor.astro";
 import BrandLockup from "../components/BrandLockup.astro";
 ---
 
@@ -9,20 +8,17 @@ import BrandLockup from "../components/BrandLockup.astro";
   description="Find Delegate Ops projects, services and contact details."
   canonicalPath="/404"
 >
-  <header class="wrap masthead">
-    <a href="/" aria-label="Delegate Ops home"><BrandLockup /></a>
+  <header class="page-head">
+    <a class="home" href="/" aria-label="Delegate Ops home"><BrandLockup /></a>
   </header>
-  <main id="main-ledger" class="wrap missing">
-    <span class="folio" aria-hidden="true">404</span>
-    <div>
-      <h1>Page not found</h1>
-      <p>Check the link, or pick up a story from the home page.</p>
-      <nav aria-label="Other pages">
-        <a class="button" href="/">Read the shipment story</a>
-        <a href="/#work">Explore projects</a>
-        <a href="/#inquire">Contact me</a>
-      </nav>
-    </div>
+  <main id="main-ledger" class="missing">
+    <h1>Page not found</h1>
+    <div class="dead-end" aria-hidden="true"></div>
+    <p>Check the link, or pick up a story from the home page.</p>
+    <nav aria-label="Other pages">
+      <a class="button" href="/">Read the shipment story</a>
+      <a href="/#work">Explore projects</a>
+      <a href="/#inquire">Contact me</a>
+    </nav>
   </main>
-  <div class="contact"><Harbor /></div>
 </BaseLayout>

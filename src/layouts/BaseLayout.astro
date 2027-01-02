@@ -1,9 +1,8 @@
 ---
-import bricolageSans from "../../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2?url";
-import "../../tokens/field-notes.css";
-import "../styles/ledger.css";
+import sofiaSans from "../../assets/fonts/sofia-sans-latin-wght-normal.woff2?url";
+import "../../tokens/through-line.css";
+import "../styles/site.css";
 import "../styles/motion.css";
-import ChartBackdrop from "../components/ChartBackdrop.astro";
 import { commercialSystems } from "../data/ledger-content";
 import { backgroundUrl, linkedInUrl } from "../data/site-content";
 
@@ -22,7 +21,7 @@ const {
 const home = new URL("/", Astro.site ?? "https://delegateops.business").href;
 const canonicalUrl = new URL(canonicalPath, home).href;
 const socialImage = new URL("social/delegate-ops.png", home).href;
-const socialImageAlt = "Delegate Ops offers custom websites and web apps. A truck waits at the port gate.";
+const socialImageAlt = "Delegate Ops offers custom websites and web apps. Four colored lines meet at one station.";
 
 const orgSchema = {
   "@type": "Organization",
@@ -70,11 +69,11 @@ const websiteSchema = {
 ---
 
 <!DOCTYPE html>
-<html lang="en" id="top">
+<html lang="en" id="top" data-route="logistics">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preload" href={bricolageSans} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={sofiaSans} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonicalPath === "/" && <>
@@ -84,9 +83,9 @@ const websiteSchema = {
     </>}
     {canonicalPath === "/404" && <meta name="robots" content="noindex" />}
 
-    <meta name="theme-color" data-scheme="light" content="#DCD5C9" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" data-scheme="dark" content="#151925" media="(prefers-color-scheme: dark)" />
-    <!-- Choose the story layout and theme before the first paint. -->
+    <meta name="theme-color" data-scheme="light" content="#D9E1E3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" data-scheme="dark" content="#16212B" media="(prefers-color-scheme: dark)" />
+    <!-- Choose the theme and motion setting before the first paint. -->
     <script is:inline>
       document.documentElement.classList.add("js");
       (function () {
@@ -109,7 +108,7 @@ const websiteSchema = {
     <!-- Favicons & App Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="/logo/png/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/logo/png/favicon-48.png" />
-    <link rel="icon" type="image/svg+xml" href="/logo/field-notes.svg" />
+    <link rel="icon" type="image/svg+xml" href="/logo/tab-icon.svg" />
     <link rel="apple-touch-icon" sizes="512x512" href="/logo/png/logo-icon-512.png" />
 
     <!-- OpenGraph & Social Metadata -->
@@ -132,7 +131,6 @@ const websiteSchema = {
     {canonicalPath === "/" && <script type="application/ld+json" set:html={JSON.stringify(websiteSchema).replace(/</g, "\\u003c")} />}
   </head>
   <body>
-    <ChartBackdrop />
     <a class="skip-link" href="#main-ledger">Skip to main content</a>
     <slot />
   </body>

@@ -14,11 +14,11 @@
     "preview": "cf preview",
     "deploy": "cf deploy",
     "check": "astro check",
-    "test": "vitest run"
+    "test": "vitest run --dir tests"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^15.0.1",
-    "astro": "^7.5.4"
+    "astro": "^7.5.8"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

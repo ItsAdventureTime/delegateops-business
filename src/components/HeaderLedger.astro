@@ -7,33 +7,36 @@ const destinations = [
 ---
 
 <header class="page-head">
-  <div class="wrap masthead">
-  <a href="#top" aria-label="Delegate Ops home"><BrandLockup /></a>
-  <p class="practice-line">Custom websites and web apps</p>
+  <a class="home" href="#top" aria-label="Delegate Ops home"><BrandLockup /></a>
+  <h1 class="service-title">Custom websites and web apps</h1>
   <nav id="page-links" aria-label="Main">
     {destinations.map(([id, name]) => <a data-section href={"#" + id}>{name}</a>)}
   </nav>
-  <label class="theme-picker" hidden>
-    <span class="sr-only">Color theme</span>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true">
-      <path class="system" d="M3 4h18v13H3zM12 17v3m-4 0h8" />
-      <path class="dark" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
-      <path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-    </svg>
-    <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg>
-    <select id="theme-picker">
-      <option value="system">Use device theme</option>
-      <option value="light">Light</option>
-      <option value="dark">Dark</option>
-    </select>
-  </label>
+  <div class="settings">
+    <button id="motion-switch" type="button" aria-label="Motion" hidden>
+      <span>Motion</span>
+      <span class="motion-track" aria-hidden="true"></span>
+    </button>
+    <label class="theme-picker" hidden>
+      <span class="sr-only">Color theme</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+        <path class="system" d="M2 3h20v14H2zm2.500 2.500v9h15v-9zM8 19h8v2.500H8z" />
+        <path class="dark" d="M21.500 14.500A10 10 0 1 1 9.500 2.500a8 8 0 0 0 12 12Z" />
+        <path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM10.800 1h2.400v4h-2.400zm0 18h2.400v4h-2.400zM1 10.800h4v2.400H1zm18 0h4v2.400h-4zM3.400 5l1.700-1.700 2.800 2.800-1.700 1.700zm12.700 12.700 1.700-1.700 2.800 2.800-1.700 1.700zM3.400 19l2.800-2.800 1.700 1.700-2.800 2.800zM16.100 6.300l2.800-2.800 1.700 1.700-2.800 2.800z" />
+      </svg>
+      <select id="theme-picker">
+        <option value="system">Use device theme</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
   </div>
 </header>
 
 <script>
+  const root = document.documentElement;
   const picker = document.querySelector<HTMLSelectElement>("#theme-picker")!;
   const label = picker.closest("label")!;
-  const root = document.documentElement;
   const darkMedia = matchMedia("(prefers-color-scheme: dark)");
   const bars = document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]');
 
@@ -69,4 +72,22 @@ const destinations = [
     if (!root.dataset.theme) syncTheme();
   });
   syncTheme();
+
+  const motion = document.querySelector<HTMLButtonElement>("#motion-switch")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function syncMotion() {
+    motion.hidden = reduced.matches;
+    motion.setAttribute("aria-pressed", String(!reduced.matches && root.dataset.motion !== "off"));
+  }
+  motion.addEventListener("click", () => {
+    const setting = root.dataset.motion === "off" ? "on" : "off";
+    root.dataset.motion = setting;
+    syncMotion();
+    try {
+      localStorage.setItem("do-motion", setting);
+    } catch { /* The switch still works for this visit. */ }
+  });
+  reduced.addEventListener("change", syncMotion);
+  syncMotion();
 </script>

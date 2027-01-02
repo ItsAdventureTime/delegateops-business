@@ -2,56 +2,56 @@
 import BrandMark from "./BrandMark.astro";
 import NextSection from "./NextSection.astro";
 import { commercialSystems, educationalDemo } from "../data/ledger-content";
-import Harbor from "./Harbor.astro";
 import { about, backgroundUrl, inquiry, linkedInUrl } from "../data/site-content";
 ---
 
-<section id="practice" class="wrap split">
-  <div class="founder">
-    <h2>About Delegate Ops</h2>
-    <BrandMark />
-  </div>
-  <div>
+<section id="practice" class="about railed">
+  <h2>About Delegate Ops</h2>
+  <div class="founder"><BrandMark /></div>
+  <div class="about-text">
     {about.map((paragraph) => <p>{paragraph}</p>)}
-    <a href={backgroundUrl}>My engineering background</a>
-    <div class="demo-list">
-      <h3>Try a live demo</h3>
-      {[...commercialSystems, educationalDemo].map(({ demo, demoAction }) => demo && (
-        <p>
-          <a href={demo.url}>{demoAction}</a>
-          <span>{demo.label}</span>
-        </p>
-      ))}
-    </div>
-    <NextSection href="#inquire" label="Tell me about your project" />
+    <p><a href={backgroundUrl}>My engineering background</a></p>
   </div>
+  <div class="demo-list">
+    <h3>Try a live demo</h3>
+    {[...commercialSystems, educationalDemo].map(({ demo, demoAction }) => demo && (
+      <p>
+        <a href={demo.url}>{demoAction}</a>
+        <span>{demo.label}</span>
+      </p>
+    ))}
+  </div>
+  <NextSection href="#inquire" label="Tell me about your project" />
 </section>
 <section id="inquire" class="contact">
-  <div class="wrap split">
+  <div class="contact-intro railed">
     <h2>What’s slowing you down?</h2>
-    <div>
-      {inquiry.map((paragraph) => <p>{paragraph}</p>)}
+    <div>{inquiry.map((paragraph) => <p>{paragraph}</p>)}</div>
+  </div>
+  <div class="terminus">
+    <div class="arrivals" aria-hidden="true">
+      {commercialSystems.map(({ id }, n) => <i data-line={id} style={`--n:${n}`}></i>)}
+      <span class="interchange"></span>
+    </div>
+    <div class="contact-options">
       <p id="turnstile-intro">Cloudflare Turnstile checks for bots before you see my email address.</p>
       <noscript>Enable JavaScript to run the check and see my email address.</noscript>
-      <div class="contact-options">
-        <div class="contact-actions">
-          <button type="button" class="button" id="activate-turnstile-btn" hidden>Show email address</button>
-          <a class="button linkedin" href={linkedInUrl} aria-label="Connect on LinkedIn">
-            <img class="linkedin-blue" src="/linkedin/LI-In-Bug.png" width="635" height="540" alt="" loading="lazy" />
-            <img class="linkedin-white" src="/linkedin/InBug-White.png" width="840" height="779" alt="" loading="lazy" />
-            Connect
-          </a>
-        </div>
-        <div id="turnstile-widget-slot" hidden></div>
-        <div id="revealed-email-container" hidden>
-          <a id="revealed-email-link" href="#"></a>
-          <button type="button" class="button" id="copy-email-btn">Copy email</button>
-        </div>
-        <p id="turnstile-status-msg" role="status" aria-live="polite" hidden></p>
+      <div class="contact-actions">
+        <button type="button" class="button" id="activate-turnstile-btn" hidden>Show email address</button>
+        <a class="button linkedin" href={linkedInUrl} aria-label="Connect on LinkedIn">
+          <img class="linkedin-blue" src="/linkedin/LI-In-Bug.png" width="635" height="540" alt="" loading="lazy" />
+          <img class="linkedin-white" src="/linkedin/InBug-White.png" width="840" height="779" alt="" loading="lazy" />
+          Connect
+        </a>
       </div>
+      <div id="turnstile-widget-slot" hidden></div>
+      <div id="revealed-email-container" hidden>
+        <a id="revealed-email-link" href="#"></a>
+        <button type="button" class="button" id="copy-email-btn">Copy email</button>
+      </div>
+      <p id="turnstile-status-msg" role="status" aria-live="polite" hidden></p>
     </div>
   </div>
-  <Harbor />
 </section>
 
 <script>

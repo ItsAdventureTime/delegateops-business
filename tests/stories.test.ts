@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { commercialSystems, educationalDemo } from "../src/data/ledger-content";
 
-describe("Field notes", () => {
+describe("Stories", () => {
   it("keeps existing project links and the classroom project separate", () => {
     expect(commercialSystems.map(({ id }) => id)).toEqual([
       "logistics", "medical-supplies", "auto-repair", "construction",

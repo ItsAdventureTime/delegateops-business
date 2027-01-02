@@ -1,0 +1,24 @@
+/* Shared by the public website and the brand bible. */
+:root {
+  color-scheme: light dark;
+  --bi-background: light-dark(#d9e1e3, #16212b);
+  --bi-surface: light-dark(#e6ecec, #202e3a);
+  --bi-surface-alt: light-dark(#c9d4d8, #2a3b49);
+  --bi-text: light-dark(#13203a, #e6ecec);
+  --bi-text-muted: light-dark(#3a475f, #bccad2);
+  --bi-on-line: light-dark(#eaf0f1, #101a24);
+  --bi-focus: light-dark(#13203a, #e6ecec);
+
+  /* One color per industry. A color never stands for a status. */
+  --bi-logistics: light-dark(#1c3fb7, #93b4ff);
+  --bi-medical-supplies: light-dark(#0a5a43, #66cfa6);
+  --bi-auto-repair: light-dark(#b92e0e, #ffa07f);
+  --bi-construction: light-dark(#7a2a78, #e3a8e1);
+
+  --font-sans: "Sofia Sans", "Avenir Next", system-ui, sans-serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media print {
+  :root[data-theme], :root { color-scheme: light; }
+}

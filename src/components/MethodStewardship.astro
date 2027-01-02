@@ -4,41 +4,20 @@ import { phases, practices, maintenanceIntro, processIntro } from "../data/site-
 ---
 
 <section class="process" id="method">
-  <div class="wrap split">
-    <div class="handover">
+  <div>
+    <div class="process-intro">
       <h2>Who runs the system?</h2>
-      <svg class="handoff" width="352" height="154" viewBox="0 0 352 154" aria-hidden="true" fill="none"
-        stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-        <path stroke="var(--bi-border)" d="M89 38h172a20 20 0 0 1 20 20v4M89 78h162M89 118h172a20 20 0 0 0 20-20v-4" />
-        <g fill="var(--bi-surface-alt)">
-          <circle cx="57" cy="52" r="21"/>
-          <path d="M17 118V97q0-18 19-18h42q19 0 19 18v21ZM35 118v-14m44 0v14" />
-          <path d="M263 34h71v84h-71z" fill="var(--bi-background)" />
-          <path d="M274 48h49m-49 12h49m-49 12h49m-49 12h21"/>
-        </g>
-        <g class="transfer">
-          <path d="M143 36h40l21 21v61h-61z" fill="var(--bi-link)" stroke="var(--bi-link)"/>
-          <path d="M183 36v21h21" fill="var(--bi-surface-alt)" stroke="var(--bi-surface-alt)"/>
-          <path d="M154 70h35m-35 10h25m-25 22h15" stroke="var(--bi-on-link)" stroke-width="4"/>
-        </g>
-        <g class="signoff">
-          <rect x="305" y="90" width="37" height="37" rx="6" fill="var(--bi-accent)" stroke="var(--bi-accent)"/>
-          <path d="m314 109 6 6 13-14" stroke="var(--bi-on-accent)" stroke-width="4"/>
-        </g>
-      </svg>
-    </div>
-    <div>
       {processIntro.map(text => <p>{text}</p>)}
-      <details>
-        <summary>How a project works <span class="toggle" aria-hidden="true"></span></summary>
-        <ol>{phases.map((phase) => <li>{phase}</li>)}</ol>
-      </details>
-      <details id="stewardship">
-        <summary>How I maintain the system <span class="toggle" aria-hidden="true"></span></summary>
-        <p>{maintenanceIntro}</p>
-        <dl>{practices.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
-      </details>
-      <NextSection href="#practice" label="Meet the founder" />
     </div>
   </div>
+  <div class="phases">
+    <h3>How a project works</h3>
+    <ol>{phases.map((phase) => <li>{phase}</li>)}</ol>
+  </div>
+  <details id="stewardship">
+    <summary>How I maintain the system <span class="toggle" aria-hidden="true"></span></summary>
+    <p>{maintenanceIntro}</p>
+    <dl>{practices.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}</dl>
+  </details>
+  <NextSection href="#practice" label="Meet the founder" />
 </section>

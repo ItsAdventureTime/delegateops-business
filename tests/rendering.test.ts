@@ -56,7 +56,7 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(notFound).toContain('<meta name="robots" content="noindex"');
     expect(html).toContain('<meta property="og:site_name" content="Delegate Ops"');
     const imageUrl = `${home}social/delegate-ops.png`;
-    const imageAlt = "Delegate Ops offers custom websites and web apps. A truck waits at the port gate.";
+    const imageAlt = "Delegate Ops offers custom websites and web apps. Four colored lines meet at one station.";
     for (const [property, value] of Object.entries({
       "og:image": imageUrl, "og:image:type": "image/png", "og:image:width": "1280",
       "og:image:height": "640", "og:image:alt": imageAlt,
@@ -174,8 +174,8 @@ describe.skipIf(!built)("Compiled website", () => {
 
   it("ships the adaptive tab icon and all three theme choices", () => {
     const html = read("index.html").toString();
-    expect(html).toContain("/logo/field-notes.svg");
-    expect(read("logo/field-notes.svg").toString()).toContain("prefers-color-scheme: dark");
+    expect(html).toContain("/logo/tab-icon.svg");
+    expect(read("logo/tab-icon.svg").toString()).toContain("prefers-color-scheme: dark");
     const picker = html.match(/<select id="theme-picker"[^>]*>(.*?)<\/select>/s)?.[1];
     for (const value of ["system", "light", "dark"]) {
       expect(picker).toContain(`value="${value}"`);
@@ -224,12 +224,11 @@ describe.skipIf(!built)("Compiled website", () => {
     const html = read("index.html").toString();
     const motion = html.split('id="motion-switch"')[1].split("</button>")[0];
     expect(motion).toContain('class="motion-track" aria-hidden="true"');
+    expect(html.match(/class="copy-record-status sr-only" role="status"/g)).toHaveLength(1);
     for (const id of ["logistics", "medical-supplies", "auto-repair", "construction"]) {
       const story = html.split(`data-story="${id}"`)[1].split("</article>")[0];
-      expect(story.includes("<template>")).toBe(id !== "logistics");
-      expect(story).toContain('<svg class="drawing"');
-      expect(story).toMatch(/<\/button>\s*<div [^>]*class="record"[^>]*><\/div>\s*<button type="button" class="copy-record-link" hidden>Copy link<\/button>/);
-      expect(story).toContain('class="copy-record-status sr-only" role="status"');
+      expect(story).toMatch(/<div class="route" aria-hidden="true">/);
+      expect(story.match(/class="copy-record-link" hidden>Copy link/g)).toHaveLength(4);
       expect(html).toContain(`href="#case-${id}"`);
       for (let step = 1; step <= 4; step++) {
         expect(story).toContain(`id="passage-${id}-${step}"`);
@@ -248,8 +247,8 @@ describe.skipIf(!built)("Compiled website", () => {
       chapters.forEach((chapter, index) => {
         const passage = html.split(`id="passage-${id}-${index + 1}"`)[1]
           .split(/class="chapter"|<\/article>/)[0];
-        const example = passage.split('<div class="example">')[1].split("</div>")[0];
-        expect(example).not.toContain("hidden");
+        const example = passage.split('<div class="example"')[1].split("</div>")[0];
+        expect(example).not.toMatch(/^[^>]*hidden/);
         expect(example).toMatch(/class="sample-heading">\s*Example record/);
         expect(example).toContain(`Owner · ${chapter.owner}`);
         for (const value of [chapter.record, chapter.check, chapter.owner, chapter.status]) {
@@ -330,25 +329,18 @@ describe.skipIf(!built)("Compiled website", () => {
     }
   });
 
-  it("keeps the opening page under 90 KiB including both visible fonts", () => {
+  it("keeps the opening page under 70 KiB with its one font", () => {
     const html = read("index.html").toString();
-    const fonts = new Set(html.match(/\/_astro\/[\w.-]+\.woff2/g));
-    expect(fonts.size).toBe(2);
-    const fontBytes = [...fonts].reduce((sum, font) => sum + read(font).length, 0);
-    const logo = Math.max(compressed("logo/masthead.svg"), compressed("logo/masthead-compact.svg"));
+    const fonts = [...new Set(html.match(/\/_astro\/[\w.-]+\.woff2/g))];
+    expect(fonts).toHaveLength(1);
+    expect(fonts[0]).toContain("sofia-sans");
+    expect(html.match(/<link rel="preload" href="[^"]+\.woff2"/g)).toHaveLength(1);
+    expect(read("fonts/sofia-sans-OFL.txt").toString()).toContain("SIL Open Font License");
     expect(html).not.toMatch(/<link[^>]+rel="stylesheet"/);
-    const earlyFonts = [...html.matchAll(/<link rel="preload" href="([^"]+\.woff2)"/g)];
-    expect(earlyFonts).toHaveLength(1);
-    expect(earlyFonts[0][1]).toContain("bricolage-grotesque");
-    expect([...fonts].some(font => font.includes("newsreader-latin-600-italic"))).toBe(true);
-    for (const family of ["bricolage-grotesque", "newsreader"]) {
-      expect(read(`fonts/${family}-OFL.txt`).toString()).toContain("SIL Open Font License");
-    }
-    const scripts = new Set(html.match(/\/_astro\/[\w.-]+\.js\b/g));
-    expect(scripts.size, "the story reader should travel with the HTML").toBe(0);
+    expect(html, "the story reader should travel with the HTML").not.toMatch(/\/_astro\/[\w.-]+\.js\b/);
     expect(html).toContain("do-motion");
-    const scriptBytes = [...scripts].reduce((sum, path) => sum + compressed(path), 0);
-    const base = compressed("index.html") + logo + compressed("logo/field-notes.svg") + scriptBytes;
-    expect(base + fontBytes).toBeLessThan(90 * 1024);
+    const logo = Math.max(compressed("logo/masthead.svg"), compressed("logo/masthead-compact.svg"));
+    const total = compressed("index.html") + logo + compressed("logo/tab-icon.svg") + read(fonts[0]).length;
+    expect(total).toBeLessThan(70 * 1024);
   });
 });

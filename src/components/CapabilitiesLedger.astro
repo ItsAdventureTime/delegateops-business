@@ -3,31 +3,8 @@ import NextSection from "./NextSection.astro";
 import { services } from "../data/site-content";
 ---
 
-<section id="capabilities" class="wrap services">
-  <div class="services-intro">
-    <h2>How I can help</h2>
-    <svg class="paperwork" viewBox="0 0 380 224" width="380" height="224" aria-hidden="true"
-      stroke="var(--bi-text)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill="none">
-      <g class="receipt">
-        <path fill="var(--bi-surface)" d="M13 42h95v136l-8-6-10 6-10-6-10 6-10-6-10 6-10-6-10 6-10-6-7 6Z"/>
-        <path stroke-width="5" d="M29 59h30m-30 63h19m24 0h18"/>
-        <path d="M29 78h32m17 0h12m-61 10h32m17 0h12m-61 10h32m17 0h12M29 109h61"/>
-        <path stroke="var(--bi-link)" stroke-width="14" stroke-dasharray="3 2 1 2 2 3" d="M29 145h61"/>
-      </g>
-      <path stroke-dasharray="3 6" d="M113 113h49m106 0h54" />
-      <path d="m132 107 6 6-6 6m153-12 6 6-6 6"/>
-      <g class="ledger-book">
-        <path d="M152 29h84l31 32v132H152Z" fill="var(--bi-link)" />
-        <path d="M236 29v32h31" fill="var(--bi-surface-alt)" />
-        <path stroke="var(--bi-on-link)" d="M170 52h35M170 63h21m-21 21h77v58h-77Zm0 18h77m-77 20h77m-19-38v57m-40-57v57"/>
-        <path stroke="var(--bi-on-link)" stroke-width="5" d="M170 161h39m15 0h23"/>
-      </g>
-      <g class="seal">
-        <circle cx="338" cy="113" r="35" fill="var(--bi-accent)"/>
-        <path d="m321 113 12 12 22-26" class="seal-check" stroke="var(--bi-on-accent)" stroke-width="6"/>
-      </g>
-    </svg>
-  </div>
+<section id="capabilities" class="services railed">
+  <h2>How I can help</h2>
   <dl>
     {services.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
   </dl>

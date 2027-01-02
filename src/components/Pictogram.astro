@@ -1,0 +1,23 @@
+---
+// Solid signs on a 48-unit grid. Wheels and lamps are cut out with --cut.
+interface Props { id: string; size?: number }
+const { id, size = 32 } = Astro.props;
+const shapes: Record<string, { body: string; cuts?: [number, number, number][] }> = {
+  logistics: {
+    body: "M2 11h27v23H2zM31 17h8l7 9v8H31zM34 20v6h8l-4.6-6z",
+    cuts: [[11, 35, 5], [37, 35, 5]],
+  },
+  "medical-supplies": { body: "M5 15h38v27H5zM15 7h18v8h-4v-4H19v4h-4zM21 19v6h-6v6h6v6h6v-6h6v-6h-6v-6z" },
+  "auto-repair": {
+    body: "M3 27l4-3 4-12q1-3 4-3h18q3 0 4 3l4 12 4 3v11h-4v4h-7v-4H14v4H7v-4H3zM14.500 13l-3.500 10h26l-3.500-10z",
+    cuts: [[11, 31, 2.5], [37, 31, 2.5]],
+  },
+  construction: { body: "M11 9l3.500-7L18 9h27v6h-7v8h6v9H29v-9h6v-8H18v25h5v4H6v-4h5V15H3V9z" },
+  "iron-district": { body: "M2 20h5v8H2zM8 13h7v22H8zM16 21h16v6H16zM33 13h7v22h-7zM41 20h5v8h-5z" },
+};
+const { body, cuts = [] } = shapes[id];
+---
+<svg class="pictogram" viewBox="0 0 48 48" width={size} height={size} fill="currentColor" fill-rule="evenodd" aria-hidden="true" focusable="false">
+  <path d={body} />
+  {cuts.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} stroke="var(--cut)" stroke-width="2.5" fill={r < 3 ? "var(--cut)" : undefined} />)}
+</svg>

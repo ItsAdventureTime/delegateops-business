@@ -6,10 +6,10 @@ const paths = Array.from(master.matchAll(/ d="([^"]+)"/g), match => match[1]);
 const [spine, top, middle, bottom] = paths[0].split(/ (?=M )/);
 if (!bottom || !paths[1]) throw new Error("Check the master logo paths");
 ---
-<svg class="ledger-mark" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false" fill="var(--bi-primary)">
+<svg class="ledger-mark" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true" focusable="false" fill="var(--bi-text)">
   <path d={spine}/>
   <path class="bar upper" d={top}/>
   <path class="bar middle" d={middle}/>
   <path class="bar lower" d={bottom}/>
-  <path class="approval" d={paths[1]} fill="var(--bi-accent)"/>
+  <path class="approval" d={paths[1]} fill="var(--line)"/>
 </svg>
