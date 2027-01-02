@@ -57,7 +57,7 @@ Astro builds the website and Markdown files from the same stories. Cloudflare ad
 | Read about the work | [Company profile](docs/company-profile.md) |
 | Edit a story or run the tests | [Maintenance guide](docs/maintenance.md) |
 | See what the browser downloads | [Page speed](docs/performance.md) |
-| Understand the layout and motion | [Design guide](DESIGN.md) · [Product brief](PRODUCT.md) |
+| Understand the layout and motion | [Design guide](DESIGN.md) |
 | See the typeface | [Type samples](docs/brand-bible.html#voice) · [Font file and license](assets/fonts/) |
 | Use the logo, colors or writing guidelines | [Brand guidelines](docs/brand-guidelines.md) · [Brand bible](docs/brand-bible.html) |
 

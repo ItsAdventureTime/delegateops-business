@@ -20,30 +20,25 @@ function collectFiles(dir: string, exts: string[]): string[] {
 }
 
 describe("Brand, privacy, and hard-ban guardrails", () => {
-  it("keeps city-level location and unverified DTI dates out of public source & docs", () => {
+  // The phrases stay on the owner's computer, since listing them here would publish them.
+  const privatePhrases = resolve(rootDir, "tests/private-phrases.local.json");
+  it.skipIf(!existsSync(privatePhrases))("keeps private details out of public source and docs", () => {
+    const phrases: string[] = JSON.parse(readFileSync(privatePhrases, "utf8"));
+    expect(phrases.length).toBeGreaterThan(0);
     const files = [
       resolve(rootDir, "README.md"),
-      resolve(rootDir, "PRODUCT.md"),
       resolve(rootDir, "DESIGN.md"),
       ...collectFiles(resolve(rootDir, "docs"), [".md", ".html"]),
-      ...collectFiles(resolve(rootDir, "src"), [".ts", ".astro", ".css"]),
+      ...collectFiles(resolve(rootDir, "src"), [".ts", ".astro", ".css", ".json"]),
+      ...collectFiles(resolve(rootDir, "scripts"), [".js", ".mjs", ".html"]),
+      ...collectFiles(resolve(rootDir, "tests"), [".ts"]),
+      ...collectFiles(resolve(rootDir, ".cloudflare/output/v1"), [".html", ".md", ".txt"]),
     ];
-
     for (const file of files) {
       const content = readFileSync(file, "utf8");
-      expect(content, `City leak in ${file}`).not.toMatch(/Marikina/i);
-      expect(content, `Metro Manila leak in ${file}`).not.toMatch(
-        /Metro Manila/i
-      );
-      expect(content, `DTI date leak in ${file}`).not.toMatch(
-        /August 17,\s*2025/i
-      );
-      expect(content, `DTI validity leak in ${file}`).not.toMatch(
-        /August 17,\s*2030/i
-      );
-      expect(content, `Historical pricing leak in ${file}`).not.toMatch(
-        /60,000|PHP\s*2,000/i
-      );
+      phrases.forEach((phrase, i) => {
+        expect(new RegExp(phrase, "i").test(content), `Private phrase ${i + 1} in ${file}`).toBe(false);
+      });
     }
   });
 
@@ -126,7 +121,6 @@ describe("Brand, privacy, and hard-ban guardrails", () => {
       expect(content, `Direction contract leaked in ${file}`).not.toMatch(
         /Direction contract|unreviewed and undocumented is unfinished/i
       );
-      expect(content, `City leaked in ${file}`).not.toMatch(/Marikina/i);
       expect(content, `whoisjk.me leaked in ${file}`).not.toMatch(
         /whoisjk\.me/i
       );

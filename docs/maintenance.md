@@ -181,8 +181,16 @@ In the Worker’s Variables and Secrets settings, set the following values.
 
 ## What stays local
 
-Git ignores build output, generated logo copies, local environment files, coverage reports, Playwright results and saved browser sessions. It also ignores Serena workspace files, Impeccable previews and the output of design review tools.
+The [ignore rules](../.gitignore) keep these out of the public repository:
 
-Retired files move to `not-needed-now-2027/`, which Git ignores too. It holds the previous design, its screenshots and old review reports. Delete it when nobody needs them.
+- Build output, generated logo copies, coverage and browser test results
+- Secrets such as `.env`, `.dev.vars` and key files
+- The product brief, and any file with `.local.` in its name
+- Instructions, settings, memories and reports of AI assistants and their plugins
+- Retired files in `not-needed-now-2027/`, including the previous design. Delete the folder when nobody needs it.
 
-Keep the [project instructions](../AGENTS.md), design notes, published screenshots, original logos, lockfile and `.dev.vars.example` under version control.
+A rule only works for files Git doesn’t track yet. If a private file was committed, [stop tracking it first](https://docs.github.com/en/get-started/git-basics/ignoring-files) with `git rm --cached`. Earlier commits still show it. If it held a password or key, replace that first, then follow [GitHub’s steps for removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+
+One guardrail test reads `tests/private-phrases.local.json`, a list of patterns that must not appear in the source or docs. Git skips that file, and the test is skipped without it. Keep a copy when you move to another computer.
+
+Keep the design guide, published screenshots, original logos, lockfile and `.dev.vars.example` under version control.

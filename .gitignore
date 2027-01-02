@@ -12,33 +12,72 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+.playwright-mcp/
 
 # scripts/sync-assets.mjs recreates these from assets/logo/.
 /public/logo/
 
-# Local environment files, including per-environment Cloudflare secrets
+# Secrets. Only the examples with test values belong in Git.
 .env
 .env.*
 .dev.vars
 .dev.vars.*
 !.env.example
 !.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Private notes, and the phrases tests/brand-guardrails.test.ts keeps off the site
+*.local.*
+/private/
+/PRODUCT.md
 
 # Retired files kept on this computer only
 /not-needed-now-2027/
 
-# Local workspace and review files
-/.serena/
-/.taste-skill/
-/.unslop-anything/
+# AI assistants: instructions, settings, memories, skills and plugins
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+GEMINI.md
+HANDOFF.md
+GATES.md
+/docs/agent/
+.agent/
+.agents/
+.aider*
+.antigravity/
+.claude/
+.cline/
+.clinerules
+.codex/
+.continue/
+.cursor/
+.cursorignore
+.cursorrules
+.gemini/
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.lean-ctx/
+.mcp.json
+.opencode/
+opencode.json
+.roo/
+.serena/
+.windsurf/
+.windsurfrules
+.impeccable/
+.antislop-pixel/
+.taste-skill/
+.unslop-anything/
+.unslopovich/
 /anti-slop/
-/.impeccable/config.local.json
-/.impeccable/hook.cache.json
-/.impeccable/questions/
-/.impeccable/review/
-/.impeccable/mocks/
-/.impeccable/build/
 
-# OS files and logs
+# Editors, OS files and logs
+.idea/
+.vscode/
 .DS_Store
 *.log
