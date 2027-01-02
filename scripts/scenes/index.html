@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Scene renderer</title>
+<script type="module">
+import * as T from "./three.module.js";
+import { scenes, small } from "./scenes.js";
+import { bounds, cutout, png, project, render } from "./render.js";
+
+document.fonts.add(await new FontFace("Sofia Sans", "url(/font.woff2)", { weight: "1 1000" }).load());
+const round = n => Math.round(n * 1e4) / 1e4;
+window.place = (id, size, passes) => stage(id, size, passes, false);
+window.job = (id, size, passes) => stage(id, size, passes, true);
+async function stage(id, width, passes, moving) {
+  const { build, view, flip, job, looks, pins, area, air } = scenes[id], height = width / 1.6, v = { ...view, width, height, passes, area };
+  const scene = new T.Scene(), g = new T.Group(); scene.add(g); if (flip) g.scale.x = -1;
+  const at = (x, y, z) => project([flip ? -x : x, y, z], v), origin = at(0, 0, 0);
+  if (!moving) { build(g); return { image: png(await render(scene, v), width, height), looks: looks.map(([x, y, z, zoom]) => [...at(x, y, z).map(round), zoom]), pins: pins.map(([x, y, z, below]) => [...at(x, y, z).map(round), ...(below ? [1] : [])]), stops: job.stops.map(s => at(s, 0, 0).map((n, i) => round(n - origin[i]))) }; }
+  job.build(g); const px = air ? await render(scene, v) : await cutout(scene, g, v), box = bounds(px, width, height);
+  return { image: png(px, width, height, box), box: box.map((n, i) => round(n / (i % 2 ? height : width))) };
+}
+window.item = async (id, width, passes) => {
+  const height = Math.round(width * .8), v = { ...small[id].view, width, height, passes, area: 22 }, scene = new T.Scene(), g = new T.Group(); scene.add(g); small[id].build(g);
+  const px = await cutout(scene, g, v), box = bounds(px, width, height); return { image: png(px, width, height, box), size: box.slice(2) };
+};
+window.names = { places: Object.keys(scenes), items: Object.keys(small) }; window.ready = true;
+</script>
