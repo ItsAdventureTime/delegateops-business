@@ -6,21 +6,21 @@ The first view needs six files. They are the HTML, one font, one masthead, the t
 
 | First view | Page and font | Pictures | Total |
 | --- | ---: | ---: | ---: |
-| Phone with a sharp screen | 50,220 bytes | 117,158 bytes | 167,378 bytes |
-| Desktop | 51,287 bytes | 53,323 bytes | 104,610 bytes |
-| Desktop with a sharp screen | 51,287 bytes | 117,158 bytes | 168,445 bytes |
+| Phone with a sharp screen | 50,573 bytes | 117,158 bytes | 167,731 bytes |
+| Desktop | 51,640 bytes | 53,323 bytes | 104,963 bytes |
+| Desktop with a sharp screen | 51,640 bytes | 117,158 bytes | 168,798 bytes |
 
 The totals count gzipped HTML, the masthead and the tab icon, plus the font and pictures as served. They exclude response headers and the [analytics script Cloudflare adds in production](maintenance.md#check-cloudflare-web-analytics). The previous design sent 46,869 bytes to a desktop. The pictures account for most of the difference.
 
-Each model comes in three sizes. The browser picks one for the first view, then swaps in the 4,320-pixel file when the story starts and the camera moves closer. A visitor who scrolls the whole page on a sharp desktop screen downloads about 841 KiB of pictures, or 728 KiB on a phone. Each picture has a day and a night version, and the browser fetches only the one on show.
+Each model comes in three sizes. The browser picks one for the first view, then swaps in the 4,320-pixel file when the story starts and the camera moves closer. A visitor who scrolls the whole page on a sharp desktop screen downloads about 932 KiB of pictures, or 820 KiB on a phone. Each picture has a day and a night version, and the browser fetches only the one on show.
 
 | File | Size |
 | --- | ---: |
-| HTML before compression | 114,435 bytes |
-| HTML with gzip | 26,770 bytes |
+| HTML before compression | 115,869 bytes |
+| HTML with gzip | 27,123 bytes |
 | [Sofia Sans](../assets/fonts/) | 21,424 bytes |
 | Largest picture, the port by day at 4,320 pixels | 179,970 bytes |
-| [Full Markdown edition](https://delegateops.business/index.md) before compression | 15,148 bytes |
+| [Full Markdown edition](https://delegateops.business/index.md) before compression | 15,594 bytes |
 | [Share image](../public/social/delegate-ops.png) | 451,441 bytes |
 
 LinkedIn’s mark loads as the reader nears Contact. Turnstile loads when a reader asks for the email address.

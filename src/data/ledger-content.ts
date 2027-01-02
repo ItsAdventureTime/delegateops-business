@@ -103,7 +103,7 @@ export const commercialSystems: Project[] = [
     id: "medical-supplies",
     name: "Medical supplies",
     industry: "Medical supplies",
-    demoAction: "Trace a delivery by lot number",
+    demoAction: "Find stock that expires soon",
     question: ["Which lot went", "to the clinic?"],
     chapters: [
       {
@@ -162,7 +162,11 @@ export const commercialSystems: Project[] = [
     ],
     features: ["Supplier and product records", "Receiving inspections", "Lot, serial and expiry tracking", "Barcode and QR scanning", "Quotes, orders and picking", "Dispatch, billing and collections"],
     stack: ["Next.js", "React", "TypeScript", "Go", "Chi", "PostgreSQL", "GORM"],
-    disclosure: "The preview simulates some staff roles and the QuickBooks export queue. I make no claim of medical certification.",
+    disclosure: "All records are made up. Every visitor sees your changes, so leave out real names and details. You can switch between staff roles. The QuickBooks list doesn’t connect to QuickBooks. I make no claim of medical certification.",
+    demo: {
+      label: "Shared demo, no password",
+      url: "https://accustandard.delegateops.business/?view=inventory",
+    },
   },
   {
     id: "auto-repair",
@@ -227,7 +231,11 @@ export const commercialSystems: Project[] = [
     ],
     features: ["Vehicle intake and inspections", "Estimates and additional work", "Technician assignments and work orders", "Parts and supplier costs", "Quality checks, collections and release history"],
     stack: ["Next.js", "React", "TypeScript", "Go", "PostgreSQL", "sqlc"],
-    disclosure: "I documented a working local app. I haven’t verified public hosting, external file storage or production sign-in.",
+    disclosure: "Customers, cars and amounts are made up. Every visitor sees your changes, so leave out real names and details. The sample data resets an hour after the last change. I haven’t verified external file storage or production sign-in.",
+    demo: {
+      label: "Shared demo, no password",
+      url: "https://lemans.delegateops.business",
+    },
   },
   {
     id: "construction",

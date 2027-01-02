@@ -116,4 +116,6 @@ On the portfolio, describe what visitors can try. Use the same short action in P
 On the demo sites themselves and in screenshots of those sites, keep the endorsement and status label visible together.
 
 - `pimascor.delegateops.business`: **PIMASCOR | by Delegate Ops** with badge `Synthetic demo workspace`
+- `accustandard.delegateops.business`: a banner that starts with `Shared demo`. Delegate Ops labels this link `Shared demo, no password`
+- `lemans.delegateops.business`: an entry screen that says the records are made up. Delegate Ops labels this link `Shared demo, no password`
 - `irondistrict.delegateops.business`: **Iron District | by Delegate Ops** with badge `Educational storefront demo` (kept separate from the four commercial applications built through one client relationship)

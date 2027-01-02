@@ -117,7 +117,7 @@ Edit the [source logos](../assets/logo/) and check the [design rules](../DESIGN.
 3. Render everything at full quality: `node scripts/scenes/shoot.mjs final 4320 110`. Without a graphics card, leave it running for an hour or more.
 4. Convert the pictures: `node scripts/scenes/encode.mjs final`. It writes [assets/scenes](../assets/scenes/), with a 1,200-pixel copy of each large project model for phones, and the positions in [scenes.json](../src/data/scenes.json). The `pins` in a scene set what each tag points at. The script also fades the empty floor at the top and bottom, so the picture meets the page without an edge. If you change the page background in the color file, update `floors` in the script too.
 
-The two demo pictures in About are cropped screenshots in [assets/screens](../assets/screens/). When a demo changes, take a new screenshot at the same 1300 × 800 size. Crop out the client’s name and logo.
+The four demo pictures in About are cropped screenshots in [assets/screens](../assets/screens/). When a demo changes, take a new screenshot at the same 1300 × 800 size. Crop out the client’s name and logo.
 
 Commit the AVIF files and the JSON together. Delete the folders with the PNG files. A draft of one scene writes positions for that scene only, so convert from a folder that holds all of them.
 
@@ -153,7 +153,9 @@ Check [W3C’s sticky content example](https://www.w3.org/WAI/WCAG22/Techniques/
 
 ### Publish a demo
 
-Each project in [ledger-content.ts](../src/data/ledger-content.ts) has a short `demoAction`. The site shows it only when the project also has a `demo` with a verified URL and status label. Medical supplies, Auto repair and Construction already have suggested actions. Check the wording against the working demo before adding its URL.
+Each project in [ledger-content.ts](../src/data/ledger-content.ts) has a short `demoAction`. The site shows it only when the project also has a `demo` with a verified URL and status label. Construction has a suggested action and no public demo yet. Check the wording against the working demo before adding its URL. If the link names a task, point it at the screen where that task starts when the demo allows it. Medical supplies opens on the stock list.
+
+The Medical supplies and Auto repair demos are shared, so a visitor’s changes stay until the data is reset. Auto repair resets an hour after the last change. In Medical supplies, choose **More tools**, then **Reset sample data**.
 
 Use a verb and a task. Leave out client and company names. Update the project disclosure and the expected links in [stories.test.ts](../tests/stories.test.ts) and [rendering.test.ts](../tests/rendering.test.ts). Confirm that each link works with the keyboard and fits at 320 px.
 

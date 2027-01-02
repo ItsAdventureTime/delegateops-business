@@ -38,6 +38,12 @@ I’m Juan Karlo de Guzman. I founded Delegate Ops in the Philippines in Decembe
 
 [Follow a sample shipment](https://pimascor.delegateops.business) from the trip budget to billing. The demo has its own sign-in, uses sample data and simulates email delivery.
 
+[Find stock that expires soon](https://accustandard.delegateops.business/?view=inventory) in the medical supplies app. Open a lot to see where it’s stored and how many units are reserved.
+
+[Review a repair estimate](https://lemans.delegateops.business) in the auto repair app. Choose General Manager, then open a quotation that needs approval.
+
+Neither app asks for a password. The records are made up and every visitor sees your changes, so leave out real names and details.
+
 [Browse training gear](https://irondistrict.delegateops.business) and see how the total changes when you adjust a quantity. I built this storefront for a college class at no charge. It takes no real orders or payments.
 
 ## Read the site as text

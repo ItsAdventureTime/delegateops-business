@@ -4,7 +4,7 @@ Delegate Ops builds custom websites and web apps and welcomes inquiries from bus
 
 Juan Karlo de Guzman founded Delegate Ops in the Philippines in December 2024. As Founder and Product Engineer, he worked directly with the people who requested purchases, approved expenses and prepared bills. He wrote the software and managed the servers.
 
-This profile covers work through August 2026.
+This profile covers work through August 2026. The demo links were checked in January 2027.
 
 ## Four applications for four companies
 
@@ -28,7 +28,7 @@ When a clinic asks about a batch, staff can trace the delivery back to the sales
 
 At receiving, staff scan barcodes or QR codes and record the lot, serial number and expiry date. They also use the app for quotes, stock adjustments and collections.
 
-Some screens simulate staff roles. The QuickBooks export queue is a simulation. The case study makes no claim of medical certification.
+[Find stock that expires soon](https://accustandard.delegateops.business/?view=inventory). The demo needs no password and uses made-up records. Visitors can switch between staff roles, and everyone sees the changes. Its QuickBooks list doesn’t connect to QuickBooks. The case study makes no claim of medical certification.
 
 **Technology** · Next.js, React, TypeScript, Go, Chi, PostgreSQL and GORM.
 
@@ -38,7 +38,7 @@ The owner approves extra work before the mechanic fits a part. At pickup, the ad
 
 The job history shows who inspected the car, which technician worked on it and what the parts cost. Staff record quality checks, billing and release.
 
-The case study documents a working local app. Public routing, external file storage and production sign-in remain unverified.
+[Review a repair estimate](https://lemans.delegateops.business). The demo needs no password. Customers, cars and amounts are made up, and everyone sees the changes. The sample data resets an hour after the last change. External file storage and production sign-in remain unverified.
 
 **Technology** · Next.js, React, TypeScript, Go, PostgreSQL and `sqlc`.
 

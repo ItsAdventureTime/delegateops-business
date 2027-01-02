@@ -6,7 +6,7 @@ export const opening = {
 
 export const projectIntro = [
   "I built these four apps through one client in July and August 2026.",
-  "Open a project to see what the team needed and what I built. You can try the logistics app with sample records.",
+  "Open a project to see what the team needed and what I built. You can try three of them with sample records: logistics, medical supplies and auto repair.",
 ];
 
 export const services = [

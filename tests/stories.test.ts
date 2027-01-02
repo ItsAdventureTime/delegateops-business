@@ -57,19 +57,21 @@ describe("Stories", () => {
     }
   });
 
-  it("links to both demos and names their limits", () => {
+  it("links to all four demos and names their limits", () => {
     const projects = [...commercialSystems, educationalDemo];
     expect(projects.flatMap(({ demo }) => demo ?? [])).toEqual([
       { label: "Synthetic demo workspace", url: "https://pimascor.delegateops.business" },
+      { label: "Shared demo, no password", url: "https://accustandard.delegateops.business/?view=inventory" },
+      { label: "Shared demo, no password", url: "https://lemans.delegateops.business" },
       { label: "Educational storefront demo", url: "https://irondistrict.delegateops.business" },
     ]);
     for (const project of projects) expect(project.disclosure.trim()).toBeTruthy();
   });
 
-  it("describes what visitors can try, including projects without a public demo yet", () => {
+  it("describes what visitors can try, including the project without a public demo", () => {
     expect([...commercialSystems, educationalDemo].map(project => project.demoAction)).toEqual([
       "Follow a sample shipment",
-      "Trace a delivery by lot number",
+      "Find stock that expires soon",
       "Review a repair estimate",
       "Check a project budget",
       "Browse training gear",

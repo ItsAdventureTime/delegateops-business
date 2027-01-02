@@ -196,11 +196,13 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(practice).not.toContain("<details");
     expect(practice).toContain('href="#inquire"');
     expect(read("index.md").toString()).toMatch(/\[My engineering background\]\([^)]+\)\s+## What’s slowing you down\?/);
-    for (const [host, text] of [
-      ["pimascor", "Follow a sample shipment"],
-      ["irondistrict", "Browse training gear"],
+    for (const [address, text] of [
+      ["pimascor.delegateops.business", "Follow a sample shipment"],
+      ["accustandard.delegateops.business/?view=inventory", "Find stock that expires soon"],
+      ["lemans.delegateops.business", "Review a repair estimate"],
+      ["irondistrict.delegateops.business", "Browse training gear"],
     ]) {
-      const link = `href="https://${host}.delegateops.business">${text}</a>`;
+      const link = `href="https://${address}">${text}</a>`;
       expect(projects).toContain(link);
       expect(about).toContain(link);
     }
@@ -348,10 +350,10 @@ describe.skipIf(!built)("Compiled website", () => {
     }
   });
 
-  it("shows a real screen from both live demos and a record beside every commercial project", () => {
+  it("shows a real screen from all four live demos and a record beside every commercial project", () => {
     const html = read("index.html").toString();
     const screens = html.match(/<img class="demo-view"[^>]*>/g) ?? [];
-    expect(screens).toHaveLength(2);
+    expect(screens).toHaveLength(4);
     for (const screen of screens) {
       expect(screen).toMatch(/alt="[^"]{20,}"/);
       expect(read(screen.match(/src="\/([^"]+\.avif)"/)![1]).length).toBeLessThan(200 * 1024);
