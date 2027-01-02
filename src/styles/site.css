@@ -525,7 +525,6 @@ summary:hover .toggle { color: var(--bi-on-accent); background: var(--bi-accent)
 /* The page arrow floats over the right edge, so figures end beside it. */
 @media (width < 40rem) {
   .figures { font-size: 1.125rem; padding-right: 1.75rem; }
-  .case .figures { padding-right: 0; }
   #page-end { width: 2.75rem; height: 2.75rem; }
   /* A narrow screen starts closer, on the job itself. */
   .stories article[data-step="0"] { --x: var(--x0); --z: 1.35; }

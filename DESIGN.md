@@ -68,7 +68,7 @@ Amounts and counts use tabular figures.
 - **Fill a large window with content before adding space.** A screen of Projects holds the model, the name, the record, its question and the button. [Nielsen Norman Group’s study of spread-out pages](https://www.nngroup.com/articles/content-dispersion/) explains why. Section padding stops at 5.5rem.
 - **Large windows get larger type.** Above 1440px the base size grows from 16px to at most 24px, and buttons, records and spacing grow with it. The window height limits the growth, so the first view still fits. Side margins stay at 4.5% of the width up to about 3400px.
 - **Keep the theme selector at the top right.** The header holds Stories, Projects, Services, Process and About. On phones those links stay at the top while the logo scrolls away. Clear the current link at Contact, which readers reach through **Tell me about your project**.
-- **Keep one arrow in the lower right.** It points down until the visitor reaches the end of the page. Then it points up, and it keeps pointing up while they scroll, until they are back at the top. It keeps keyboard focus. The footer has no second link for this.
+- **Keep one arrow in the lower right.** It points down until the visitor reaches the end of the page. Then it points up, and it keeps pointing up while they scroll, until they are back at the top. It keeps keyboard focus, and it stays in view at both ends of the page. Project pages have the same arrow. The footer has no second link for this.
 
 Use the [original logo artwork](assets/logo/) and its open gaps. See the [brand guidelines](docs/brand-guidelines.md) for sizes and clear space.
 

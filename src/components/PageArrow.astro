@@ -1,0 +1,39 @@
+---
+// The name is text on purpose. Ad blockers hide elements whose aria-label or title is "Back to top".
+---
+
+<button type="button" id="page-end" hidden>
+  <span class="down sr-only">Scroll to bottom</span>
+  <span class="up sr-only">Back to top</span>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3">
+    <path class="down" d="M12 3v17m-7-7 7 7 7-7" />
+    <path class="up" d="M12 21V4m-7 7 7-7 7 7" />
+  </svg>
+</button>
+
+<script>
+  // The button points down until the end of the page, then up until the visitor is
+  // back at the top. Scrolling a little way up must not turn it down again.
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>("#page-end")!;
+  let queued = false;
+  let atEnd = false;
+  let up = false;
+  function turn() {
+    queued = false;
+    const near = Math.min(240, innerHeight / 3);
+    const end = root.scrollHeight - innerHeight - scrollY < near;
+    if (end !== atEnd) {
+      atEnd = end;
+      document.dispatchEvent(new CustomEvent("page-end", { detail: atEnd }));
+    }
+    up = end || (up && scrollY >= near);
+    button.toggleAttribute("data-up", up);
+    button.hidden = false;
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(turn); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  new ResizeObserver(queue).observe(document.body);
+  button.addEventListener("click", () => scrollTo({ top: up ? 0 : root.scrollHeight }));
+</script>

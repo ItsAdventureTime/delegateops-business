@@ -3,6 +3,7 @@ import type { GetStaticPaths } from "astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import HeaderLedger from "../../components/HeaderLedger.astro";
 import Model from "../../components/Model.astro";
+import PageArrow from "../../components/PageArrow.astro";
 import RecordWindow from "../../components/RecordWindow.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { commercialSystems, type Project } from "../../data/ledger-content";
@@ -68,4 +69,5 @@ const others = commercialSystems.filter(({ id }) => id !== project.id);
     </section>
   </main>
   <SiteFooter />
+  <PageArrow />
 </BaseLayout>

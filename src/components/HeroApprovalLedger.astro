@@ -253,34 +253,11 @@ const views: Record<string, string> = {
   }, { rootMargin: "-40% 0px -60% 0px" });
   sections.forEach(section => place.observe(section));
 
-  // The button points down until the end of the page, then up until the visitor is
-  // back at the top. Scrolling a little way up must not turn it down again.
-  const pageEnd = document.querySelector<HTMLButtonElement>("#page-end")!;
-  let queued = false;
-  let up = false;
-  function turn() {
-    queued = false;
-    const near = Math.min(240, innerHeight / 3);
-    const end = root.scrollHeight - innerHeight - scrollY < near;
-    const next = end || (up && scrollY >= near);
-    if (end !== atEnd) {
-      atEnd = end;
-      markSection();
-    }
-    if (next !== up || pageEnd.hidden) {
-      up = next;
-      pageEnd.title = up ? "Back to top" : "Scroll to bottom";
-      pageEnd.setAttribute("aria-label", pageEnd.title);
-      pageEnd.toggleAttribute("data-up", up);
-      pageEnd.hidden = false;
-    }
-  }
-  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(turn); } };
-  addEventListener("scroll", queue, { passive: true });
-  addEventListener("resize", queue);
-  new ResizeObserver(queue).observe(document.body);
-  turn();
-  pageEnd.addEventListener("click", () => scrollTo({ top: up ? 0 : root.scrollHeight }));
+  // A short Contact section may never reach the reading line, so the end of the page counts too.
+  document.addEventListener("page-end", event => {
+    atEnd = (event as CustomEvent<boolean>).detail;
+    markSection();
+  });
 
   follow(location.hash, true);
 </script>

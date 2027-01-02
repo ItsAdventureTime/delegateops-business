@@ -143,7 +143,9 @@ describe.skipIf(!built)("Compiled website", () => {
       for (const line of [project.disclosure, ...project.story, ...project.chapters.map(({ text }) => text)]) expect(html).toContain(line);
       for (const [, hash] of html.matchAll(/href="\/#([\w-]+)"/g)) expect(index).toContain(`id="${hash}"`);
       if (project.demo) expect(html).toContain(`href="${project.demo.url}"`);
-      expect(html).not.toMatch(/<button\b|mailto:/);
+      expect(html.match(/<button\b/g)).toHaveLength(1);
+      expect(html).toContain('id="page-end" hidden>');
+      expect(html).not.toContain("mailto:");
       seen.add(heading).add(description);
     }
     expect(seen.size).toBe(8);
@@ -184,10 +186,13 @@ describe.skipIf(!built)("Compiled website", () => {
     expect(html).not.toContain("jump-menu");
     expect(html).toContain('class="skip-link" href="#bottom">Skip to footer</a>');
     expect(html.match(/id="page-end"/g)).toHaveLength(1);
-    expect(html.split("</footer>")[1]).toContain('<button type="button" id="page-end" aria-label="Scroll to bottom" hidden>');
+    expect(html.split("</footer>")[1]).toContain('<button type="button" id="page-end" hidden>');
     const arrow = html.split('id="page-end"')[1].split("</button>")[0];
-    expect(arrow).toContain('class="down"');
-    expect(arrow).toContain('class="up"');
+    expect(arrow).toContain('<span class="down sr-only">Scroll to bottom</span>');
+    expect(arrow).toContain('<span class="up sr-only">Back to top</span>');
+    // Ad blockers hide elements by these attributes. See PageArrow.astro.
+    expect(arrow).not.toMatch(/aria-label|title=/);
+    expect(read("index.html").toString() + commercialSystems.map(({ id }) => read(`projects/${id}/index.html`)).join("")).not.toMatch(/(?:aria-label|title)="[^"]*\btop"/i);
     expect(html).not.toContain('id="page-top"');
     expect(nav.match(/data-section/g)).toHaveLength(5);
     expect([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1])).toEqual([
